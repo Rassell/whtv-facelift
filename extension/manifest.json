@@ -3,7 +3,7 @@
   "name": "Warhammer TV Facelift",
   "short_name": "WHTV Facelift",
   "version": "1.0.0",
-  "description": "Una biblioteca limpia y ordenada para Warhammer TV: catálogo completo, búsqueda, series, episodios y progreso. Mantiene tu sesión y el reproductor oficial.",
+  "description": "Biblioteca ordenada para Warhammer TV: catálogo, búsqueda, series, episodios y progreso. Usa tu sesión y el reproductor oficial.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

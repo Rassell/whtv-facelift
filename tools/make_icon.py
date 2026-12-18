@@ -132,6 +132,12 @@ def main():
         write_png(OUT / f"icon{size}.png", size, render(size))
         print("wrote", OUT / f"icon{size}.png")
 
+    # Store listing logo (Edge recommends 300x300, minimum 128x128)
+    store_dir = ROOT / "store" / "assets"
+    store_dir.mkdir(parents=True, exist_ok=True)
+    write_png(store_dir / "logo-300.png", 300, render(300))
+    print("wrote", store_dir / "logo-300.png")
+
 
 if __name__ == "__main__":
     main()

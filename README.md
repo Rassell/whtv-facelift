@@ -109,18 +109,55 @@ whtv-facelift/
 │   ├── content.js             # Generado por build.mjs (código + estilos)
 │   └── icons/                 # icon16/48/128.png
 ├── dist/
-│   └── whtv-facelift.user.js  # Userscript autocontenido (Tampermonkey/Violentmonkey)
+│   ├── whtv-facelift.user.js  # Userscript autocontenido (Tampermonkey/Violentmonkey)
+│   └── whtv-facelift-extension-<version>.zip  # Paquete para la tienda (manifest en la raíz)
 ├── src/
 │   ├── meta.txt               # Cabecera ==UserScript==
 │   ├── styles.css             # Diseño (se inyecta en un Shadow DOM aislado)
 │   └── app.js                 # Lógica: sync, catálogo, router por hash, vistas, player helper
 ├── tools/
 │   ├── dev-server.mjs         # Servidor estático local con CORS (puerto 8787)
-│   └── make_icon.py           # Genera los iconos PNG (stdlib, supersampling)
-├── preview/                   # Capturas de la interfaz
+│   ├── make_icon.py           # Genera iconos PNG e icono de tienda 300×300
+│   └── package-extension.sh   # Reconstruye y empaqueta el zip de la tienda
+├── store/
+│   ├── partner-center.md      # Textos y respuestas listas para Partner Center
+│   ├── screenshots/           # Capturas 1280×800 para el listado
+│   └── assets/logo-300.png    # Logo 300×300 para el listado
+├── preview/                   # Capturas de la interfaz (uso interno)
+├── PRIVACY.md                 # Política de privacidad (para publicar en URL pública)
 ├── build.mjs                  # Genera dist/whtv-facelift.user.js y extension/content.js
 └── README.md
 ```
+
+## Publicación en la tienda (Microsoft Edge Add-ons)
+
+Guía detallada y textos listos para copiar/pegar: [`store/partner-center.md`](store/partner-center.md).
+
+Resumen:
+
+1. **Cuenta de desarrollador**: entra en
+   [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login) con una
+   cuenta Microsoft (o GitHub) y regístrate en el programa Microsoft Edge. Es gratis.
+2. **Paquete**: `bash tools/package-extension.sh` genera
+   `dist/whtv-facelift-extension-1.0.0.zip` con `manifest.json` en la raíz. La descripción del
+   manifest está limitada a 132 caracteres para que pase la validación de la tienda.
+3. **Política de privacidad**: aloja `PRIVACY.md` en una URL pública (GitHub Pages, gist público
+   o web propia) y pégala en Partner Center.
+4. **Crear extensión** en Partner Center → subir el zip → rellenar Availability (se recomienda
+   `Hidden` al principio), Properties, Privacy (single purpose, justificación del content script,
+   "no remote code", data usage) y Store listing (descripción ≥250 caracteres, logo 300×300,
+   capturas 1280×800, hasta 7 términos de búsqueda).
+5. **Notas para certificación** (incluidas en `store/partner-center.md`): explica cómo probar la
+   extensión sin cuenta (catálogo, búsqueda, filas "Gratis para todos", reproductor oficial) y
+   por qué las funciones de cuenta (Continuar viendo / Mi lista / contenido premium) requieren
+   una suscripción real de Warhammer TV.
+6. **Enviar** y esperar la certificación (hasta 7 días laborables). Para actualizar: sube
+   `version` en `extension/manifest.json`, ejecuta `tools/package-extension.sh` y sube el zip.
+
+> Aviso: "Warhammer TV" y el arte del catálogo son marcas/contenido de Games Workshop. La
+> política 2.2 de Edge Add-ons exige contenido propio o licenciado; revisa las recomendaciones
+> de `store/partner-center.md` (nombre neutro, visibilidad `Hidden`, descargo de no afiliación)
+> antes de publicar en modo público.
 
 ## Cómo funciona por dentro
 

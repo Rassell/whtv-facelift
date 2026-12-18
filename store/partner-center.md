@@ -1,0 +1,168 @@
+# Ficha para Microsoft Edge Add-ons (Partner Center)
+
+Material listo para copiar/pegar en Partner Center. Ajusta lo que quieras antes de enviar.
+
+## Antes de enviar: decisión importante sobre el nombre
+
+El nombre actual, **Warhammer TV Facelift**, y las capturas contienen contenido y marcas de
+Games Workshop. La política 2.2 de Edge Add-ons exige que los nombres, logos y contenido del
+listado sean propios o estén licenciados, y la 1.1.2 prohíbe sugerir representación de otra
+entidad sin permiso.
+
+Recomendaciones para reducir riesgo de rechazo o de retirada por parte de Games Workshop:
+
+- Publicar como **Hidden** (no listado públicamente, solo accesible por enlace) en lugar de
+  Public, al menos al principio.
+- Añadir el descargo "Proyecto no oficial, no afiliado a Games Workshop" en la descripción del
+  listado (ya incluido abajo).
+- Valorar un nombre neutro para la tienda (p. ej. **WHTV Facelift**, que ya es el `short_name`)
+  y un logo neutro (el monograma "W" actual no usa el logo de Warhammer).
+- Las capturas muestran la interfaz de la extensión sobre `warhammertv.com` con pósters del
+  catálogo; son necesarias para describir la funcionalidad, pero evita usar arte oficial en
+  tiles promocionales o en el logo.
+
+## Datos de la ficha (español)
+
+- **Nombre de la extensión (manifest):** `Warhammer TV Facelift` · `short_name`: `WHTV Facelift`
+- **Descripción corta (manifest, 128/132 car.):**
+  `Biblioteca ordenada para Warhammer TV: catálogo, búsqueda, series, episodios y progreso. Usa tu sesión y el reproductor oficial.`
+- **Idioma:** Español (es-ES). Opcional: añadir English (en-US) con la sección English de abajo.
+- **Categoría sugerida:** Entretenimiento (o Productividad si no está disponible).
+- **Contenido para adultos:** No (la extensión es una interfaz; el contenido lo sirve Warhammer TV
+  con sus propias clasificaciones por edad).
+- **Sitio web / soporte:** opcional (puede ser la URL del repositorio o un correo).
+- **Términos de búsqueda (máx. 7 términos, máx. 21 palabras, cada uno ≤ 30 car.):**
+  `Warhammer TV`, `biblioteca`, `catálogo`, `episodios`, `progreso`, `reproductor`, `búsqueda`
+- **Logo (300×300):** `store/assets/logo-300.png`
+- **Capturas (1280×800):** `store/screenshots/01-inicio.png`, `02-series.png`, `03-ficha.png`,
+  `04-busqueda.png` (máx. 6; opcional subir también `05-continuar.png`)
+- **URL de política de privacidad:** pendiente de alojar `PRIVACY.md` en una URL pública
+  (por ejemplo GitHub Pages, un gist público o una página propia). Debe ser accesible sin login.
+
+### Descripción larga (ES) — mínimo 250 caracteres
+
+```text
+Warhammer TV Facelift es una interfaz alternativa y no oficial para suscriptores de Warhammer TV. Convierte warhammertv.com en una biblioteca ordenada y fácil de usar, manteniendo tu sesión y el reproductor oficial de Warhammer TV.
+
+¿Qué puedes hacer?
+• Inicio tipo plataforma de streaming: Continúa viendo, Mi lista, Nuevos estrenos, Top 10 de la semana, Exclusivos Warhammer+, Animaciones originales, Episodios de animación, Charlas y programas, Gratis para todos y Tráilers.
+• Catálogo completo indexado y ordenado en 6 categorías: Animaciones, Pintura y modelismo, Batallas y partidas, Lore y libros, Charlas y programas y Bandas sonoras.
+• Búsqueda instantánea de series y episodios (pulsa "/" para buscar).
+• Fichas de serie con póster, sinopsis, año, clasificación por edad, pestañas de temporada y lista de episodios con miniatura, duración, descripción y progreso.
+• Retoma lo que estabas viendo: "Continuar viendo" y "Mi lista" leen tu progreso y tus favoritos reales de Warhammer TV y abren el reproductor oficial en el punto guardado.
+• En el reproductor oficial se añaden solo dos botones discretos: "Biblioteca" y "Episodios".
+
+Qué NO hace:
+• No descarga vídeos ni elude el sistema de suscripción, DRM o paywall. Para ver contenido premium necesitas tu propia suscripción activa de Warhammer TV.
+• No recopila, transmite ni vende datos personales. No hay anuncios, analítica ni rastreadores.
+• No modifica tu cuenta, tus favoritos ni tu suscripción.
+
+La extensión solo actúa en warhammertv.com, lee el catálogo y tus datos de usuario directamente de la propia web con tu sesión (igual que la web original) y guarda una caché local en tu navegador para abrir al instante. La primera sincronización tarda unos segundos.
+
+Proyecto personal no oficial. No está afiliado, patrocinado ni respaldado por Games Workshop. "Warhammer", "Warhammer TV" y sus logotipos son marcas de sus respectivos propietarios.
+```
+
+### English listing (optional, for en-US)
+
+**Short description (manifest, ≤132 chars):**
+`Organized library UI for Warhammer TV: catalog, search, series, episodes and progress. Keeps your session and the official player.` (126 chars)
+
+**Long description (EN):**
+
+```text
+Warhammer TV Facelift is an unofficial companion interface for Warhammer TV subscribers. It turns warhammertv.com into a clean, organized streaming-style library while keeping your existing session and the official Warhammer TV player.
+
+What you can do:
+• Home with Continue watching, My list, New releases, Top 10, Exclusive Warhammer+ shows, Original animations, Animation episodes, Talk shows, Free to watch and Trailers.
+• The whole catalog organized in 6 categories: Animation, Painting & hobby, Battles & tabletop, Lore & books, Talk shows and Soundtracks.
+• Instant search across series and episodes (press "/").
+• Rich series pages with poster, synopsis, year, age rating, season tabs and episode lists with thumbnails, duration, description and progress.
+• Pick up where you left off: Continue watching and My list read your real Warhammer TV progress and favorites, and resume in the official player at the saved position.
+• On the official player, two discreet buttons are added: Library and Episodes.
+
+What it does NOT do:
+• It does not download videos or bypass the subscription, DRM or paywall. Premium playback requires your own active Warhammer TV subscription.
+• It does not collect, transmit or sell personal data. No ads, analytics or trackers.
+• It does not change your account, favorites or subscription.
+
+The extension only runs on warhammertv.com, reads the catalog and your user data directly from the site using your existing session (just like the original site), and caches the catalog locally in your browser for instant loading.
+
+Unofficial personal project. Not affiliated with, sponsored or endorsed by Games Workshop. Warhammer, Warhammer TV and their logos are trademarks of their respective owners.
+```
+
+## Privacidad (página Privacy de Partner Center)
+
+- **Single Purpose (EN):**
+  `Provide an alternative, organized library interface for Warhammer TV (catalog browsing by category, search, series pages with seasons and episodes, and shortcuts for the user's own Continue Watching and favorites) while keeping Warhammer TV's official session and video player.`
+- **Permission justification:** la extensión no declara `permissions` ni `host_permissions`; solo
+  un content script con `matches` en `https://warhammertv.com/*` y `https://www.warhammertv.com/*`.
+  Justificación: `Required to run the replacement UI on Warhammer TV, read its public catalog and the user's own watch progress and favorites through the site's same-origin API, and open the official player. No other websites are accessed.`
+- **Are you using remote code?** `No, I am not using remote code.` (todo el JS va en
+  `content.js`; las peticiones de datos al sitio no son código remoto).
+- **Data usage:** la extensión no envía datos al desarrollador; todo el procesamiento es local.
+  Si Partner Center obliga a declarar categorías de datos a las que accede, las más honestas son
+  contenido del sitio / actividad del usuario / información de autenticación (solo para las
+  peticiones same-origin con la sesión del usuario), dejando claro en la política que **no se
+  recopilan ni transmiten**. Certifica las casillas de no venta/transferencia y uso limitado.
+- **Privacy policy URL:** aloja `PRIVACY.md` en una URL pública y pégala aquí.
+
+## Availability
+
+- **Visibility:** `Hidden` (recomendado inicialmente; no aparece en búsquedas, solo por enlace)
+  o `Public`.
+- **Markets:** todos (o España y mercados donde opere Warhammer TV).
+
+## Packages
+
+- Subir `dist/whtv-facelift-extension-1.0.0.zip` (generado con `tools/package-extension.sh`).
+  Contiene `manifest.json` en la raíz, `content.js` e `icons/`.
+- Para futuras versiones: subir `version` en `extension/manifest.json`, reconstruir con
+  `tools/package-extension.sh` y subir el zip nuevo. La versión anterior se sustituye.
+
+## Notes for certification (EN — puede ir en inglés)
+
+```text
+Warhammer TV Facelift is an unofficial UI layer for https://warhammertv.com. It does not bypass
+the site's subscription, authentication, DRM or player; it only reorganizes the catalog browsing
+experience using the site's own same-origin API and existing session cookies.
+
+How to test (no account needed for most features):
+1. Open https://warhammertv.com/ in Microsoft Edge. The extension replaces the page with its
+   library UI. No login is needed to load the public catalog.
+2. Browse "Series" (46 series / 869 episodes), use the category filters and the search box
+   (press "/" or click the search bar at the top) — e.g. search "astartes".
+3. Open any series page, switch season tabs and inspect the episode list.
+4. To test playback, use the "Gratis para todos" (Free to watch) row on the Home screen or a
+   free episode, which opens the official Warhammer TV player in a new page load and plays
+   through the site's own player. On the player page the extension only adds two small floating
+   buttons ("Biblioteca" / "Episodios").
+5. "Ver la web original" (sidebar, bottom) switches back to the original site in that tab; a
+   small "Activar Facelift" button brings the extension UI back.
+
+Account-specific features:
+- "Continuar viendo" (resume progress) and "Mi lista" (favorites) read the user's own data from
+  Warhammer TV's user-data endpoints using the user's existing browser session. They stay empty
+  when not logged in.
+- Premium playback and those account features require an active Warhammer TV subscription. We
+  cannot provide a paid subscription test account because it is tied to a personal paid
+  subscription; the extension never bypasses the site's login or paywall. All catalog browsing,
+  search, filters, series pages and free playback can be fully tested without credentials.
+
+Other details:
+- No remote code: all JavaScript is bundled in content.js.
+- No data is sent to the developer; no analytics, ads or trackers.
+- No permissions other than running on https://warhammertv.com/*.
+- Single purpose: alternative library UI for Warhammer TV.
+- "Warhammer" and "Warhammer TV" are trademarks of Games Workshop; this is an unofficial
+  personal project and not affiliated with or endorsed by Games Workshop.
+```
+
+## Lista de comprobación final
+
+- [ ] Cuenta de Partner Center (Microsoft Edge program) verificada — gratis.
+- [ ] `PRIVACY.md` alojado en URL pública y puesta en Partner Center.
+- [ ] `dist/whtv-facelift-extension-1.0.0.zip` subido (manifest en la raíz).
+- [ ] Logo 300×300 y capturas 1280×800 subidos.
+- [ ] Descripción ES (≥250 caracteres) y short description del manifest (≤132) revisadas.
+- [ ] Notas para certificación rellenadas (test sin cuenta + explicación de cuenta premium).
+- [ ] Revisión de Partner Center (hasta 7 días laborables) y respuesta a posibles cambios.
