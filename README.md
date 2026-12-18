@@ -58,7 +58,7 @@ del sitio y se cachean en tu navegador (IndexedDB).
 1. Abre Edge y ve a `edge://extensions`.
 2. Activa **Modo de desarrollador** (interruptor de la izquierda).
 3. Pulsa **Cargar descomprimida** y elige la carpeta:
-   `~/Documents/programacion/random/whtv-facelift/extension`
+   `~/Documents/programacion/GitHub/whtv-facelift/extension`
 4. Recarga `https://warhammertv.com/` (o abre una pestaña nueva).
 5. Verás la interfaz nueva. Si quieres desactivarla, apaga la extensión en `edge://extensions`
    o pulsa "Ver la web original" dentro de la app.
@@ -73,7 +73,7 @@ del sitio y se cachean en tu navegador (IndexedDB).
    aviso, activa "Permitir scripts de usuario" en los detalles de la extensión.
 2. Sirve el archivo en local y ábrelo en Edge:
    ```bash
-   cd ~/Documents/programacion/random/whtv-facelift
+   cd ~/Documents/programacion/GitHub/whtv-facelift
    node tools/dev-server.mjs 8787
    ```
    Abre `http://127.0.0.1:8787/dist/whtv-facelift.user.js` → Tampermonkey mostrará la pantalla
@@ -153,7 +153,7 @@ whtv-facelift/
 ## Desarrollo
 
 ```bash
-cd ~/Documents/programacion/random/whtv-facelift
+cd ~/Documents/programacion/GitHub/whtv-facelift
 node build.mjs                 # reconstruye dist/ y extension/content.js
 node --check dist/whtv-facelift.user.js
 node tools/dev-server.mjs 8787 # servidor local (http://127.0.0.1:8787)
