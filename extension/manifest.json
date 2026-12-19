@@ -11,13 +11,8 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "https://warhammertv.com/*",
-        "https://www.warhammertv.com/*"
-      ],
-      "js": [
-        "content.js"
-      ],
+      "matches": ["https://warhammertv.com/*", "https://www.warhammertv.com/*"],
+      "js": ["content.js"],
       "run_at": "document_start",
       "world": "MAIN"
     }

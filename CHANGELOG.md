@@ -6,10 +6,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [1.1.1](https://github.com/Rassell/whtv-facelift/compare/v1.1.0...v1.1.1) (2026-12-19)
 
-
 ### Fixed
 
-* **extension:** mount UI after React hydration and follow SPA routes ([e1993ac](https://github.com/Rassell/whtv-facelift/commit/e1993ac345641416cbfb5b229b65820cd81fcc0c))
+- **extension:** mount UI after React hydration and follow SPA routes ([e1993ac](https://github.com/Rassell/whtv-facelift/commit/e1993ac345641416cbfb5b229b65820cd81fcc0c))
 
 ## [Unreleased]
 
