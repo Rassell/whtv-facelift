@@ -104,6 +104,22 @@ La extensión y el userscript hacen exactamente lo mismo; instala solo uno de lo
 
 ```text
 whtv-facelift/
+├── .husky/                    # Hooks de git (pre-commit y commit-msg)
+├── .editorconfig              # Estilo de edición común (UTF-8, LF, 2 espacios)
+├── .nvmrc / .node-version     # Node fijado (22.19.0)
+├── .npmrc                     # engine-strict, save-exact, fund=false
+├── .prettierrc.json           # Formato de código (Prettier)
+├── .prettierignore
+├── .stylelintrc.json          # Reglas de CSS (Stylelint)
+├── .stylelintignore
+├── .commitlintrc.json         # Conventional Commits (Commitlint)
+├── .lintstagedrc.json         # Comprobaciones de archivos en staging
+├── .gitmessage                # Plantilla de mensaje de commit
+├── .gitattributes
+├── eslint.config.js           # ESLint flat config
+├── package.json / package-lock.json
+├── CONTRIBUTING.md            # Guía de entorno, estilo, commits y changelog
+├── CHANGELOG.md               # Keep a Changelog + SemVer
 ├── extension/                 # Extensión Edge lista para "Cargar descomprimida"
 │   ├── manifest.json          # MV3, content script en document_start (world: MAIN)
 │   ├── content.js             # Generado por build.mjs (código + estilos)
@@ -189,15 +205,33 @@ Resumen:
 
 ## Desarrollo
 
+Requisitos: **Node 22.19.0** y **npm 10.9.3** (fijados en `.nvmrc`, `.node-version`, `package.json`
+y `.npmrc`). La guía completa de entorno, estilo, commits y changelog está en
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ```bash
 cd ~/Documents/programacion/GitHub/whtv-facelift
-node build.mjs                 # reconstruye dist/ y extension/content.js
-node --check dist/whtv-facelift.user.js
-node tools/dev-server.mjs 8787 # servidor local (http://127.0.0.1:8787)
-python3 tools/make_icon.py     # regenera iconos
+nvm use                        # Node 22.19.0
+npm ci                         # instala devDependencies y activa los hooks de Husky
+npm run dev                    # servidor local (http://127.0.0.1:8787)
+npm run build                  # reconstruye dist/ y extension/content.js
+npm run package                # build + zip de la tienda
+npm run check                  # ESLint + Stylelint + Prettier + node --check
+npm run fix                    # arreglos automáticos de estilo
+python3 tools/make_icon.py     # regenera iconos PNG y logo 300×300
 ```
 
-- No hay dependencias npm: todo es JS/CSS plano y Node solo se usa para concatenar y servir.
+- **Tooling y estilo**: Prettier (`.prettierrc.json`), ESLint (`eslint.config.js`, flat config),
+  Stylelint (`.stylelintrc.json`), EditorConfig (`.editorconfig`) y `.gitattributes`.
+- **Commits estructurados (forzados)**: Conventional Commits con Commitlint (`.commitlintrc.json`)
+  - Husky (`.husky/commit-msg` rechaza cabeceras inválidas) + lint-staged
+    (`.husky/pre-commit` pasa ESLint, Stylelint y Prettier a los archivos en staging). Plantilla de
+    mensaje opcional: `git config commit.template .gitmessage`.
+- **Changelog y versionado**: [`CHANGELOG.md`](CHANGELOG.md) sigue Keep a Changelog + SemVer. Anota
+  los cambios en `[Unreleased]`; al publicar una versión actualiza también la versión en
+  `package.json`, `extension/manifest.json` y `src/meta.txt`, y regenera con `npm run package`.
+- **Generados**: no edites a mano `dist/**` ni `extension/content.js`; se reconstruyen con
+  `npm run build` o `npm run package` y se commitean junto a `src/`.
 - Para probar sin instalar: abre `warhammertv.com` en Edge, abre DevTools → Console y pega el
   contenido completo de `dist/whtv-facelift.user.js`. El script se puede reinyectar varias veces
   (se limpia solo con `window.__whtvfxTeardown`).
