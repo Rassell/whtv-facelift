@@ -2,15 +2,15 @@
 
 Resumen de la investigación sobre el resto de tiendas de extensiones (diciembre de 2026).
 
-| Tienda                       | Navegadores                                             | Estado en este repo                                                                                        | Automatización posible                                                                                              |
-| ---------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Microsoft Edge Add-ons       | Microsoft Edge                                          | **Automatizado** con Publish API v1.1 (`publish-edge.yml`). 1.0.0 Live (Hidden), 1.1.1 In review (Public). | **Sí**, ya funcionando en cada release.                                                                             |
-| Chrome Web Store             | Chrome, Brave, Vivaldi, Arc y demás basados en Chromium | **En revisión** desde el 19 dic 2026 (1.1.1, `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); automatización lista.    | **Sí**, ya configurada en cada release vía API v2 con service account.                                              |
-| Firefox Add-ons (AMO)        | Firefox escritorio y Android                            | No implementado; investigación completada.                                                                 | **Sí**, con `web-ext sign --channel listed --amo-metadata` y credenciales API de AMO. Requiere ajustes de manifest. |
-| Opera Add-ons                | Opera                                                   | No implementado.                                                                                           | **No fiable**: sin API pública; solo endpoints internos no documentados y cookies de sesión efímeras.               |
-| Safari / Safari iOS          | Safari (macOS/iOS)                                      | No implementado.                                                                                           | **Complejo**: convertir con Xcode y publicar vía App Store Connect (Apple Developer Program, firma, revisión).      |
-| Brave / Vivaldi / Arc / etc. | Navegadores basados en Chromium                         | Cubiertos por Chrome Web Store.                                                                            | Se instalan desde la ficha de Chrome Web Store; no requieren envío adicional.                                       |
-| Samsung Internet             | Samsung Internet (móvil)                                | No aplica al foco de escritorio.                                                                           | Tienda propia (Galaxy Store); revisión manual aparte.                                                               |
+| Tienda                       | Navegadores                                             | Estado en este repo                                                                                              | Automatización posible                                                                                              |
+| ---------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Microsoft Edge Add-ons       | Microsoft Edge                                          | **Automatizado** con Publish API v1.1 (`publish-edge.yml`). 1.1.1 Live (`v1.1.1`, endpoint público de detalles). | **Sí**, ya funcionando en cada release.                                                                             |
+| Chrome Web Store             | Chrome, Brave, Vivaldi, Arc y demás basados en Chromium | **En revisión** desde el 19 dic 2026 (1.1.1, `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); automatización lista.          | **Sí**, ya configurada en cada release vía API v2 con service account.                                              |
+| Firefox Add-ons (AMO)        | Firefox escritorio y Android                            | No implementado; investigación completada.                                                                       | **Sí**, con `web-ext sign --channel listed --amo-metadata` y credenciales API de AMO. Requiere ajustes de manifest. |
+| Opera Add-ons                | Opera                                                   | No implementado.                                                                                                 | **No fiable**: sin API pública; solo endpoints internos no documentados y cookies de sesión efímeras.               |
+| Safari / Safari iOS          | Safari (macOS/iOS)                                      | No implementado.                                                                                                 | **Complejo**: convertir con Xcode y publicar vía App Store Connect (Apple Developer Program, firma, revisión).      |
+| Brave / Vivaldi / Arc / etc. | Navegadores basados en Chromium                         | Cubiertos por Chrome Web Store.                                                                                  | Se instalan desde la ficha de Chrome Web Store; no requieren envío adicional.                                       |
+| Samsung Internet             | Samsung Internet (móvil)                                | No aplica al foco de escritorio.                                                                                 | Tienda propia (Galaxy Store); revisión manual aparte.                                                               |
 
 ## Chrome Web Store (Chrome y derivados)
 
@@ -25,6 +25,9 @@ Resumen de la investigación sobre el resto de tiendas de extensiones (diciembre
   `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); la revisión de `1.1.0` se canceló con `cancelSubmission`
   antes de subir `1.1.1`. El script `tools/publish-chrome.mjs` repite ese paso automáticamente
   cuando una release nueva coincide con una revisión pendiente.
+- El workflow programado `Store status` (`.github/workflows/store-status.yml`, cada 6 horas)
+  consulta `fetchStatus` y el endpoint público de Edge, guarda `store/status.json` y actualiza
+  README y la web con las versiones publicadas (y el estado pendiente de Chrome).
 - Secretos configurados: `CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID` y
   `CHROME_EXTENSION_ID`.
 - Detalles y textos: [`chrome-web-store.md`](chrome-web-store.md).

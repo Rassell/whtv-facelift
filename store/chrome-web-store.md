@@ -8,6 +8,7 @@ ahí, las actualizaciones se publican automáticamente desde GitHub Actions.
 ## Estado (19 dic 2026)
 
 - **Estado:** **En revisión** — versión `1.1.1` subida y enviada a revisión el 19 de diciembre de 2026 con publicación automática al aprobarse.
+- **Seguimiento automático:** el workflow `Store status` (cada 6 horas) consulta `:fetchStatus`, actualiza `store/status.json`, README y la web cuando cambian las versiones publicadas o pendientes.
 - **Historial de envíos:** la `1.1.0` estuvo pendiente de revisión desde el 19 dic 2026; al publicarse la release `v1.1.1` (fix de montaje tras la hidratación de React y rutas SPA), `tools/publish-chrome.mjs` canceló automáticamente esa revisión con `cancelSubmission` y subió/envíó la `1.1.1`.
 - **Extension ID:** `ilgbphnfmbodndekpkpcbnbcelkmnnhg`
 - **URL de la ficha:** https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg (pública cuando se apruebe).
