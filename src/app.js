@@ -11,10 +11,8 @@
   } catch (e) {}
 
   const STYLES = typeof __WHTVFX_STYLES__ !== 'undefined' ? __WHTVFX_STYLES__ : '';
-  const VERSION = '1.0.0';
   const CACHE_VERSION = 4;
   const CACHE_KEY = 'catalog';
-  const CACHE_TTL = 12 * 60 * 60 * 1000; // background refresh if catalog older than 12h
   const SERIES_STALE = 24 * 60 * 60 * 1000; // individual series re-sync after 24h
   const QUICK_REFRESH = 3 * 60 * 1000; // refresh playlists + user feeds after 3 min
   const ORIGIN = location.origin;
@@ -25,40 +23,163 @@
   /* ---------------------------------------------------------------- */
 
   const SEED_SERIES = [
-    '31276', '31316', '31273', '25865', '25858', '25756', '25852', '25843', '25828', '25832', '25830', '25791',
-    '25758', '25749', '25647', '25010', '24992', '25780', '25751', '25054', '24988', '25401', '24905', '25089',
-    '25161', '25526', '25244', '31474', '25352', '25542', '25502', '31947', '25337', '25354', '31477', '25799',
-    '31726', '31675', '31917', '31467', '25163', '25242', '31925', '31961', '25113', '29989', '31793', '25871',
+    '31276',
+    '31316',
+    '31273',
+    '25865',
+    '25858',
+    '25756',
+    '25852',
+    '25843',
+    '25828',
+    '25832',
+    '25830',
+    '25791',
+    '25758',
+    '25749',
+    '25647',
+    '25010',
+    '24992',
+    '25780',
+    '25751',
+    '25054',
+    '24988',
+    '25401',
+    '24905',
+    '25089',
+    '25161',
+    '25526',
+    '25244',
+    '31474',
+    '25352',
+    '25542',
+    '25502',
+    '31947',
+    '25337',
+    '25354',
+    '31477',
+    '25799',
+    '31726',
+    '31675',
+    '31917',
+    '31467',
+    '25163',
+    '25242',
+    '31925',
+    '31961',
+    '25113',
+    '29989',
+    '31793',
+    '25871',
   ];
 
   const CATEGORIES = [
-    { id: 'animations', name: 'Animaciones', label: 'Animación', icon: 'star', blurb: 'Series animadas originales de Warhammer+', keywords: 'animation animated animacion animaciones anime original' },
-    { id: 'painting', name: 'Pintura y modelismo', label: 'Pintura', icon: 'brush', blurb: 'Masterclass, técnicas, proyectos y hobby', keywords: 'painting paint hobby modelismo pintura miniatures masterclass colour color conversion' },
-    { id: 'battles', name: 'Batallas y partidas', label: 'Batalla', icon: 'dice', blurb: 'Battle Reports, tácticas y campañas de mesa', keywords: 'battle report gaming game batallas partidas tabletop campaign arena' },
-    { id: 'lore', name: 'Lore y libros', label: 'Lore', icon: 'book', blurb: 'Historia, personajes y Black Library', keywords: 'lore books reading black library novel historia libros autores' },
-    { id: 'shows', name: 'Charlas y programas', label: 'Programa', icon: 'mic', blurb: 'Talk shows, concursos y detrás de las cámaras', keywords: 'talk show podcast trivia quiz entrevistas programas trailers' },
-    { id: 'scores', name: 'Bandas sonoras', label: 'Banda sonora', icon: 'music', blurb: 'Scores originales de las animaciones', keywords: 'score soundtrack music banda sonora original score tracks' },
+    {
+      id: 'animations',
+      name: 'Animaciones',
+      label: 'Animación',
+      icon: 'star',
+      blurb: 'Series animadas originales de Warhammer+',
+      keywords: 'animation animated animacion animaciones anime original',
+    },
+    {
+      id: 'painting',
+      name: 'Pintura y modelismo',
+      label: 'Pintura',
+      icon: 'brush',
+      blurb: 'Masterclass, técnicas, proyectos y hobby',
+      keywords: 'painting paint hobby modelismo pintura miniatures masterclass colour color conversion',
+    },
+    {
+      id: 'battles',
+      name: 'Batallas y partidas',
+      label: 'Batalla',
+      icon: 'dice',
+      blurb: 'Battle Reports, tácticas y campañas de mesa',
+      keywords: 'battle report gaming game batallas partidas tabletop campaign arena',
+    },
+    {
+      id: 'lore',
+      name: 'Lore y libros',
+      label: 'Lore',
+      icon: 'book',
+      blurb: 'Historia, personajes y Black Library',
+      keywords: 'lore books reading black library novel historia libros autores',
+    },
+    {
+      id: 'shows',
+      name: 'Charlas y programas',
+      label: 'Programa',
+      icon: 'mic',
+      blurb: 'Talk shows, concursos y detrás de las cámaras',
+      keywords: 'talk show podcast trivia quiz entrevistas programas trailers',
+    },
+    {
+      id: 'scores',
+      name: 'Bandas sonoras',
+      label: 'Banda sonora',
+      icon: 'music',
+      blurb: 'Scores originales de las animaciones',
+      keywords: 'score soundtrack music banda sonora original score tracks',
+    },
   ];
   const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
   const SERIES_CATEGORY = {
     // Animations
-    '24988': 'animations', '25401': 'animations', '24905': 'animations', '25089': 'animations', '25526': 'animations',
-    '31474': 'animations', '25542': 'animations', '25502': 'animations', '31947': 'animations', '25337': 'animations',
-    '31477': 'animations', '25799': 'animations', '31726': 'animations', '31675': 'animations', '25113': 'animations',
-    '29989': 'animations', '31793': 'animations',
+    24988: 'animations',
+    25401: 'animations',
+    24905: 'animations',
+    25089: 'animations',
+    25526: 'animations',
+    31474: 'animations',
+    25542: 'animations',
+    25502: 'animations',
+    31947: 'animations',
+    25337: 'animations',
+    31477: 'animations',
+    25799: 'animations',
+    31726: 'animations',
+    31675: 'animations',
+    25113: 'animations',
+    29989: 'animations',
+    31793: 'animations',
     // Original scores
-    '25161': 'scores', '25244': 'scores', '25352': 'scores', '25354': 'scores', '31917': 'scores', '25163': 'scores',
-    '25242': 'scores', '31925': 'scores', '31961': 'scores',
+    25161: 'scores',
+    25244: 'scores',
+    25352: 'scores',
+    25354: 'scores',
+    31917: 'scores',
+    25163: 'scores',
+    25242: 'scores',
+    31925: 'scores',
+    31961: 'scores',
     // Painting & hobby
-    '24992': 'painting', '25751': 'painting', '25758': 'painting', '25858': 'painting', '31467': 'painting',
-    '25791': 'painting', '25865': 'painting',
+    24992: 'painting',
+    25751: 'painting',
+    25758: 'painting',
+    25858: 'painting',
+    31467: 'painting',
+    25791: 'painting',
+    25865: 'painting',
     // Battles & tabletop
-    '31316': 'battles', '31273': 'battles', '25749': 'battles', '25647': 'battles', '25843': 'battles',
+    31316: 'battles',
+    31273: 'battles',
+    25749: 'battles',
+    25647: 'battles',
+    25843: 'battles',
     // Lore & books
-    '25010': 'lore', '31276': 'lore', '25830': 'lore', '25780': 'lore',
+    25010: 'lore',
+    31276: 'lore',
+    25830: 'lore',
+    25780: 'lore',
     // Talks & shows
-    '25054': 'shows', '25852': 'shows', '25828': 'shows', '25832': 'shows', '25756': 'shows', '25871': 'shows',
+    25054: 'shows',
+    25852: 'shows',
+    25828: 'shows',
+    25832: 'shows',
+    25756: 'shows',
+    25871: 'shows',
   };
 
   const HOME_PLAYLISTS = [
@@ -72,10 +193,14 @@
     { pid: 20, title: 'Tráilers cinematográficos' },
   ].map((f) => ({
     ...f,
-    url: 'https://zapp-gw.web.app/beacon/filtered-playlists/' + f.pid + '/assets?layout_id=444&loadPlaylist=true&subscription=context-entry&include_total=true&limit=100',
+    url:
+      'https://zapp-gw.web.app/beacon/filtered-playlists/' +
+      f.pid +
+      '/assets?layout_id=444&loadPlaylist=true&subscription=context-entry&include_total=true&limit=100',
   }));
 
-  const CW_FEED = 'https://zapp-gw.web.app/beacon/user-data/bookmarks?layout_id=374&asset_type=movies,series,episodes,channels&overrideFeedTitle=Continue%20Watching&loadPlaylist=true';
+  const CW_FEED =
+    'https://zapp-gw.web.app/beacon/user-data/bookmarks?layout_id=374&asset_type=movies,series,episodes,channels&overrideFeedTitle=Continue%20Watching&loadPlaylist=true';
   const FAV_FEED = 'https://zapp-gw.web.app/beacon/user-data/favorites?layout_id=363&asset_type=movies,series,seasons,episodes,channels,';
 
   /* ---------------------------------------------------------------- */
@@ -90,7 +215,9 @@
   const pctOf = (p) => Math.round(clamp(Number(p) || 0, 0, 1) * 100);
 
   function clean(s) {
-    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return String(s == null ? '' : s)
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function normText(s) {
@@ -140,7 +267,13 @@
   /* ---------------------------------------------------------------- */
 
   const svg = (body, size) =>
-    '<svg width="' + (size || 18) + '" height="' + (size || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+    '<svg width="' +
+    (size || 18) +
+    '" height="' +
+    (size || 18) +
+    '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    body +
+    '</svg>';
 
   const ICONS = {
     home: svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>'),
@@ -148,8 +281,12 @@
     playCircle: svg('<circle cx="12" cy="12" r="9"/><path d="m10 8.3 5.6 3.7-5.6 3.7z" fill="currentColor" stroke="none"/>'),
     bookmark: svg('<path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.4L5.5 21V4a1 1 0 0 1 1-1z"/>'),
     star: svg('<path d="m12 3 2.3 6.1L20.5 12l-6.2 2.9L12 21l-2.3-6.1L3.5 12l6.2-2.9z"/>'),
-    brush: svg('<path d="M18.7 3.3c-3.1.6-7.8 4.5-10 8.2l2.8 2.8c3.7-2.2 7.6-6.9 8.2-10z"/><path d="M8.9 14.1c-2 .1-3.3 1.1-4.2 2.5-.6 1-1.2 1.8-2.1 2.4 2.5.9 5.5.5 7.1-1.3"/>'),
-    dice: svg('<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/>'),
+    brush: svg(
+      '<path d="M18.7 3.3c-3.1.6-7.8 4.5-10 8.2l2.8 2.8c3.7-2.2 7.6-6.9 8.2-10z"/><path d="M8.9 14.1c-2 .1-3.3 1.1-4.2 2.5-.6 1-1.2 1.8-2.1 2.4 2.5.9 5.5.5 7.1-1.3"/>',
+    ),
+    dice: svg(
+      '<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/>',
+    ),
     book: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>'),
     mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3M8.5 21h7"/>'),
     music: svg('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
@@ -157,7 +294,10 @@
     play: svg('<path d="M7.5 4.8v14.4L19.5 12z" fill="currentColor" stroke="none"/>', 15),
     playSmall: svg('<path d="M8 5.2v13.6L18.8 12z" fill="currentColor" stroke="none"/>', 12),
     playOutline: svg('<circle cx="12" cy="12" r="9"/><path d="m10 8.3 5.6 3.7-5.6 3.7z" fill="currentColor" stroke="none"/>', 15),
-    refresh: svg('<path d="M20 11a8 8 0 0 0-14.6-4.2L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.2L20 16"/><path d="M20 20v-4h-4"/>', 15),
+    refresh: svg(
+      '<path d="M20 11a8 8 0 0 0-14.6-4.2L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.2L20 16"/><path d="M20 20v-4h-4"/>',
+      15,
+    ),
     chevronLeft: svg('<path d="m14.5 5-7 7 7 7"/>', 18),
     chevronRight: svg('<path d="m9.5 5 7 7-7 7"/>', 18),
     arrowLeft: svg('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>', 15),
@@ -283,7 +423,7 @@
     };
   }
 
-  function normalizeEpisode(entry, season) {
+  function normalizeEpisode(entry) {
     const ext = entry.extensions || {};
     const imgs = pickImgs(entry.media_group);
     let webLink = entry._webLink || '';
@@ -306,7 +446,12 @@
 
   function autoSummary(series) {
     const label = CATEGORY_BY_ID[SERIES_CATEGORY[series.id] || ''] || null;
-    if (label && label.id === 'scores') return 'Banda sonora original de ' + series.title.replace(/\s*[-–—]?\s*original score\s*$/i, '') + ', disponible para escuchar en Warhammer TV.';
+    if (label && label.id === 'scores')
+      return (
+        'Banda sonora original de ' +
+        series.title.replace(/\s*[-–—]?\s*original score\s*$/i, '') +
+        ', disponible para escuchar en Warhammer TV.'
+      );
     return '';
   }
 
@@ -317,15 +462,33 @@
     const series = normalizeSeriesAsset(entry, now);
     if (!series.seasons.length) {
       // Unknown/new series without a seasons array: try the first season endpoint as a fallback.
-      const f = await fetchFeed('https://zapp-gw.web.app/beacon/series/' + encodeURIComponent(id) + '/episodes?seasonNum=1&layout_id=363&loadPlaylist=true&include_total=true&limit=100', false);
+      const f = await fetchFeed(
+        'https://zapp-gw.web.app/beacon/series/' +
+          encodeURIComponent(id) +
+          '/episodes?seasonNum=1&layout_id=363&loadPlaylist=true&include_total=true&limit=100',
+        false,
+      );
       if ((f.entry || []).length) {
-        series.seasons.push({ index: 1, id: '', number: 1, title: clean(f.title) || 'Episodios', episodes: (f.entry || []).map((e) => normalizeEpisode(e, { number: 1 })) });
+        series.seasons.push({
+          index: 1,
+          id: '',
+          number: 1,
+          title: clean(f.title) || 'Episodios',
+          episodes: (f.entry || []).map((e) => normalizeEpisode(e)),
+        });
       }
     }
     for (const season of series.seasons) {
       try {
-        const f = await fetchFeed('https://zapp-gw.web.app/beacon/series/' + encodeURIComponent(id) + '/episodes?seasonNum=' + season.index + '&layout_id=363&loadPlaylist=true&include_total=true&limit=100', false);
-        season.episodes = (f.entry || []).map((e) => normalizeEpisode(e, season));
+        const f = await fetchFeed(
+          'https://zapp-gw.web.app/beacon/series/' +
+            encodeURIComponent(id) +
+            '/episodes?seasonNum=' +
+            season.index +
+            '&layout_id=363&loadPlaylist=true&include_total=true&limit=100',
+          false,
+        );
+        season.episodes = (f.entry || []).map((e) => normalizeEpisode(e));
       } catch (e) {
         season.episodes = season.episodes || [];
       }
@@ -357,7 +520,7 @@
       title: clean(e.title),
       summary: clean(e.summary || ext.description || ''),
       img: imgs.image_base || imgs.backdrop || imgs.poster || '',
-      seriesId: m ? m[1] : (type === 'series' ? String(e.id) : ''),
+      seriesId: m ? m[1] : type === 'series' ? String(e.id) : '',
       length: ext.length || '',
       age: (ext.age_rating && ext.age_rating.name) || '',
       free: !!ext.free,
@@ -432,8 +595,7 @@
   };
 
   let sh = null; // shadow root
-  let els = {}; // cached elements
-  let cleanups = [];
+  const cleanups = [];
   let searchTimer = null;
 
   /* ---------------------------------------------------------------- */
@@ -486,7 +648,7 @@
                 const entries = (j.entry || []).map(normalizePlaylistEntry);
                 if (entries.length) next.playlists[f.pid] = { title: f.title, entries };
               } catch (e) {}
-            })()
+            })(),
           );
         }
         jobs.push(
@@ -495,7 +657,7 @@
               const j = await fetchFeed(CW_FEED, true);
               next.user.cw = (j.entry || []).map(normalizeUserEntry);
             } catch (e) {}
-          })()
+          })(),
         );
         jobs.push(
           (async () => {
@@ -503,7 +665,7 @@
               const j = await fetchFeed(FAV_FEED, true);
               next.user.fav = (j.entry || []).map(normalizeUserEntry);
             } catch (e) {}
-          })()
+          })(),
         );
         const settled = await Promise.allSettled(jobs);
         const okCount = settled.filter((x) => x.status === 'fulfilled').length;
@@ -526,7 +688,13 @@
         let done = 0;
         const total = toSync.length;
         const computePct = () => (total ? 8 + Math.round((done / total) * 86) : 94);
-        setSyncMeta({ label: 'Sincronizando series', phase: total ? 'Sincronizando series… 0/' + total : 'Preparando catálogo…', done: 0, total, pct: total ? 8 : 94 });
+        setSyncMeta({
+          label: 'Sincronizando series',
+          phase: total ? 'Sincronizando series… 0/' + total : 'Preparando catálogo…',
+          done: 0,
+          total,
+          pct: total ? 8 : 94,
+        });
 
         await mapPool(toSync, 6, async (id) => {
           if (state.dead) return;
@@ -622,7 +790,11 @@
       s.episodeCount = n;
       s.seasonCount = s.seasons.length;
       s._nTitle = normText(s.title);
-      s._nHay = normText([s.title, s.summary, s.genres, catMeta ? catMeta.name : '', catMeta ? catMeta.label : '', catMeta ? catMeta.keywords : ''].join(' '));
+      s._nHay = normText(
+        [s.title, s.summary, s.genres, catMeta ? catMeta.name : '', catMeta ? catMeta.label : '', catMeta ? catMeta.keywords : ''].join(
+          ' ',
+        ),
+      );
       state.episodesBySeries.set(s.id, eps);
       // Series with no playable episodes in the catalog are kept in cache but hidden from the library.
       if (n > 0) {
@@ -728,14 +900,30 @@
   /* ---------------------------------------------------------------- */
 
   const navItem = (key, href, icon, label, extra) =>
-    '<a class="nav-item" data-nav="' + esc(key) + '" href="' + href + '">' + icon + '<span>' + esc(label) + '</span>' + (extra || '') + '</a>';
+    '<a class="nav-item" data-nav="' +
+    esc(key) +
+    '" href="' +
+    href +
+    '">' +
+    icon +
+    '<span>' +
+    esc(label) +
+    '</span>' +
+    (extra || '') +
+    '</a>';
 
   function rowScroll(inner) {
     return (
       '<div class="row-scroll">' +
-      '<button class="row-arrow left" type="button" data-scroll="-1" aria-label="Desplazar a la izquierda">' + ICONS.chevronLeft + '</button>' +
-      '<div class="row-track">' + inner + '</div>' +
-      '<button class="row-arrow right" type="button" data-scroll="1" aria-label="Desplazar a la derecha">' + ICONS.chevronRight + '</button>' +
+      '<button class="row-arrow left" type="button" data-scroll="-1" aria-label="Desplazar a la izquierda">' +
+      ICONS.chevronLeft +
+      '</button>' +
+      '<div class="row-track">' +
+      inner +
+      '</div>' +
+      '<button class="row-arrow right" type="button" data-scroll="1" aria-label="Desplazar a la derecha">' +
+      ICONS.chevronRight +
+      '</button>' +
       '</div>'
     );
   }
@@ -743,7 +931,9 @@
   function rowSection(title, inner, moreHref, moreLabel) {
     return (
       '<section class="row">' +
-      '<div class="row-head"><h2 class="row-title">' + esc(title) + '</h2>' +
+      '<div class="row-head"><h2 class="row-title">' +
+      esc(title) +
+      '</h2>' +
       (moreHref ? '<a class="row-more" href="' + moreHref + '">' + esc(moreLabel || 'Ver todo') + ' →</a>' : '') +
       '</div>' +
       rowScroll(inner) +
@@ -753,7 +943,6 @@
 
   function cardPoster(s) {
     const resume = state.seriesResume.get(s.id);
-    const cat = CATEGORY_BY_ID[s.category];
     const img = (s.imgs && (s.imgs.poster || s.imgs.backdrop)) || '';
     const metaBits = [];
     if (validYear(s.year)) metaBits.push(validYear(s.year));
@@ -763,18 +952,28 @@
     const metaHtml = resume
       ? '<div class="card-meta is-progress">En curso · ' + pctOf(resume.progress) + '%</div>'
       : plainMeta
-      ? '<div class="card-meta">' + esc(plainMeta) + '</div>'
-      : '';
+        ? '<div class="card-meta">' + esc(plainMeta) + '</div>'
+        : '';
     return (
       '<article class="card card--poster">' +
       '<div class="card-art">' +
-      '<span class="card-fallback" aria-hidden="true">' + esc(initialOf(s.title)) + '</span>' +
+      '<span class="card-fallback" aria-hidden="true">' +
+      esc(initialOf(s.title)) +
+      '</span>' +
       (img ? '<img loading="lazy" src="' + esc(img) + '" alt="">' : '') +
-      '<a class="card-cover-link" href="#/show/' + esc(s.id) + '" aria-label="' + esc(s.title) + '"></a>' +
+      '<a class="card-cover-link" href="#/show/' +
+      esc(s.id) +
+      '" aria-label="' +
+      esc(s.title) +
+      '"></a>' +
       (resume ? '<div class="card-progress"><span style="width:' + pctOf(resume.progress) + '%"></span></div>' : '') +
       '</div>' +
       '<div class="card-body">' +
-      '<a class="card-title" href="#/show/' + esc(s.id) + '">' + esc(s.title) + '</a>' +
+      '<a class="card-title" href="#/show/' +
+      esc(s.id) +
+      '">' +
+      esc(s.title) +
+      '</a>' +
       metaHtml +
       '</div>' +
       '</article>'
@@ -796,19 +995,35 @@
     const cover = direct ? play || href : href || play;
     const showPlayFab = !direct && !!play;
     return (
-      '<article class="card ' + (cw ? 'card--cw' : 'card--wide') + '">' +
+      '<article class="card ' +
+      (cw ? 'card--cw' : 'card--wide') +
+      '">' +
       '<div class="card-art">' +
-      '<span class="card-fallback" aria-hidden="true">' + esc(initialOf(title)) + '</span>' +
+      '<span class="card-fallback" aria-hidden="true">' +
+      esc(initialOf(title)) +
+      '</span>' +
       (img ? '<img loading="lazy" src="' + esc(img) + '" alt="">' : '') +
       (badge ? '<span class="card-badge">' + esc(badge) + '</span>' : '') +
       (opt.free ? '<span class="card-free">Gratis</span>' : '') +
       (cover ? '<a class="card-cover-link" href="' + esc(cover) + '" aria-label="' + esc(title) + '"></a>' : '') +
       (cw ? '<span class="cw-shade"></span><span class="cw-cta">' + ICONS.playSmall + '<span>Reanudar</span></span>' : '') +
-      (progress > 0 ? '<div class="' + (cw ? 'cw-bar' : 'card-progress') + '"><span style="width:' + pctOf(progress) + '%"></span></div>' : '') +
-      (showPlayFab ? '<button class="play-fab" type="button" data-play="' + esc(play) + '" aria-label="Reproducir ' + esc(title) + '">' + ICONS.play + '</button>' : '') +
+      (progress > 0
+        ? '<div class="' + (cw ? 'cw-bar' : 'card-progress') + '"><span style="width:' + pctOf(progress) + '%"></span></div>'
+        : '') +
+      (showPlayFab
+        ? '<button class="play-fab" type="button" data-play="' +
+          esc(play) +
+          '" aria-label="Reproducir ' +
+          esc(title) +
+          '">' +
+          ICONS.play +
+          '</button>'
+        : '') +
       '</div>' +
       '<div class="card-body">' +
-      (href ? '<a class="card-title" href="' + esc(href) + '">' + esc(title) + '</a>' : '<div class="card-title">' + esc(title) + '</div>') +
+      (href
+        ? '<a class="card-title" href="' + esc(href) + '">' + esc(title) + '</a>'
+        : '<div class="card-title">' + esc(title) + '</div>') +
       (meta ? '<div class="card-meta">' + esc(meta) + '</div>' : '') +
       (sub ? '<div class="card-sub ' + (opt.subClass || '') + '">' + esc(sub) + '</div>' : '') +
       '</div>' +
@@ -826,8 +1041,8 @@
     const meta = s
       ? [s.title, hit ? 'T' + hit.season.number + ' E' + ep._pos : ''].filter(Boolean).join(' · ')
       : e.type === 'episodes'
-      ? 'Episodio'
-      : '';
+        ? 'Episodio'
+        : '';
     const len = Number(e.length) || Number(ep && ep.length) || 0;
     const rem = len ? ' · quedan ~' + fmtMin(Math.max(1, Math.round(len * (1 - c.progress)))) : '';
     const sub = pctOf(c.progress) + '% visto' + rem;
@@ -879,7 +1094,10 @@
       const cards = seriesEntries.map((e) => cardPoster(state.catalog.series[e.id])).join('');
       return cards ? rowSection(title, cards) : '';
     }
-    const cards = epEntries.map((e) => episodePlaylistCard(e)).filter(Boolean).join('');
+    const cards = epEntries
+      .map((e) => episodePlaylistCard(e))
+      .filter(Boolean)
+      .join('');
     return cards ? rowSection(title, cards) : '';
   }
 
@@ -899,29 +1117,41 @@
     if (ep.age) metaBits.push(ep.age);
     if (validYear(ep.year)) metaBits.push(validYear(ep.year));
     if (ep.free) metaBits.push('Gratis');
-    const metaHtml = metaBits
-      .map((b) => (typeof b === 'string' ? '<span>' + esc(b) + '</span>' : b.html))
-      .join('<span>·</span>');
+    const metaHtml = metaBits.map((b) => (typeof b === 'string' ? '<span>' + esc(b) + '</span>' : b.html)).join('<span>·</span>');
     const badge = inProgress
       ? '<span class="ep-badge">En curso · ' + pctOf(pr.progress) + '%</span>'
       : isDone
-      ? '<span class="ep-badge ep-badge--done">Visto</span>'
-      : '';
+        ? '<span class="ep-badge ep-badge--done">Visto</span>'
+        : '';
     const cta = inProgress ? 'Reanudar' : 'Reproducir';
     const inner =
       (o.compact ? '' : '<span class="ep-num">' + pad2(ep._pos) + '</span>') +
       '<div class="ep-thumb">' +
-      '<span class="card-fallback" aria-hidden="true">' + esc(initialOf(ep.title)) + '</span>' +
+      '<span class="card-fallback" aria-hidden="true">' +
+      esc(initialOf(ep.title)) +
+      '</span>' +
       (img ? '<img loading="lazy" src="' + esc(img) + '" alt="">' : '') +
-      '<span class="ep-play"><span class="disc">' + ICONS.play + '</span></span>' +
+      '<span class="ep-play"><span class="disc">' +
+      ICONS.play +
+      '</span></span>' +
       (pr ? '<span class="ep-progress"><span style="width:' + pctOf(pr.progress) + '%"></span></span>' : '') +
       '</div>' +
       '<div class="ep-info">' +
-      '<div class="ep-titleline"><span class="ep-title">' + esc(ep.title) + '</span>' + badge + '</div>' +
-      '<div class="ep-meta">' + metaHtml + '</div>' +
+      '<div class="ep-titleline"><span class="ep-title">' +
+      esc(ep.title) +
+      '</span>' +
+      badge +
+      '</div>' +
+      '<div class="ep-meta">' +
+      metaHtml +
+      '</div>' +
       (ep.summary ? '<p class="ep-desc">' + esc(ep.summary) + '</p>' : '') +
       '</div>' +
-      '<span class="ep-cta">' + cta + ' ' + ICONS.playSmall + '</span>';
+      '<span class="ep-cta">' +
+      cta +
+      ' ' +
+      ICONS.playSmall +
+      '</span>';
     if (!url) return '<div class="ep-row is-static ' + (o.compact ? 'ep-row--compact' : '') + '">' + inner + '</div>';
     return '<a class="ep-row ' + (o.compact ? 'ep-row--compact' : '') + '" href="' + esc(url) + '">' + inner + '</a>';
   }
@@ -951,17 +1181,29 @@
       if (ep && ep.age) chips.push('<span class="meta-chip">' + esc(ep.age) + '</span>');
       const catLabel = s && CATEGORY_BY_ID[s.category] ? CATEGORY_BY_ID[s.category].label : '';
       return (
-        '<section class="hero" style="' + (img ? "background-image:url('" + esc(img) + "')" : '') + '">' +
+        '<section class="hero" style="' +
+        (img ? "background-image:url('" + esc(img) + "')" : '') +
+        '">' +
         '<div class="hero-content">' +
-        '<div class="eyebrow">Continuar viendo' + (catLabel ? ' · ' + esc(catLabel) : '') + '</div>' +
-        '<h1 class="hero-title">' + esc(title) + '</h1>' +
+        '<div class="eyebrow">Continuar viendo' +
+        (catLabel ? ' · ' + esc(catLabel) : '') +
+        '</div>' +
+        '<h1 class="hero-title">' +
+        esc(title) +
+        '</h1>' +
         (sub ? '<p class="hero-sub">' + esc(sub) + '</p>' : '') +
         (chips.length ? '<div class="hero-meta">' + chips.join('') + '</div>' : '') +
         '<div class="hero-actions">' +
         (play ? '<a class="btn btn-primary" href="' + esc(play) + '">' + ICONS.play + '<span>Reanudar · ' + pct + '%</span></a>' : '') +
         (s ? '<a class="btn btn-ghost" href="#/show/' + esc(s.id) + '">Ver serie</a>' : '') +
         '</div>' +
-        '<div class="hero-progress"><div class="bar"><span style="width:' + pct + '%"></span></div><span class="txt">' + pct + '% visto' + (remain ? ' · ' + esc(remain) : '') + '</span></div>' +
+        '<div class="hero-progress"><div class="bar"><span style="width:' +
+        pct +
+        '%"></span></div><span class="txt">' +
+        pct +
+        '% visto' +
+        (remain ? ' · ' + esc(remain) : '') +
+        '</span></div>' +
         '</div>' +
         '</section>'
       );
@@ -981,17 +1223,31 @@
     const chips = [];
     if (validYear(feat.year)) chips.push('<span class="meta-chip">' + esc(validYear(feat.year)) + '</span>');
     if (feat.age) chips.push('<span class="meta-chip">' + esc(feat.age) + '</span>');
-    chips.push('<span class="meta-chip">' + (feat.seasonCount > 1 ? feat.seasonCount + ' temporadas' : feat.episodeCount + ' episodios') + '</span>');
+    chips.push(
+      '<span class="meta-chip">' + (feat.seasonCount > 1 ? feat.seasonCount + ' temporadas' : feat.episodeCount + ' episodios') + '</span>',
+    );
     if (feat.free) chips.push('<span class="meta-chip meta-chip--gold">Gratis</span>');
     return (
-      '<section class="hero" style="' + (img ? "background-image:url('" + esc(img) + "')" : '') + '">' +
+      '<section class="hero" style="' +
+      (img ? "background-image:url('" + esc(img) + "')" : '') +
+      '">' +
       '<div class="hero-content">' +
-      '<div class="eyebrow">Destacado' + (cat ? ' · ' + esc(cat.label) : '') + '</div>' +
-      '<h1 class="hero-title">' + esc(feat.title) + '</h1>' +
+      '<div class="eyebrow">Destacado' +
+      (cat ? ' · ' + esc(cat.label) : '') +
+      '</div>' +
+      '<h1 class="hero-title">' +
+      esc(feat.title) +
+      '</h1>' +
       (feat.summary ? '<p class="hero-sub">' + esc(feat.summary) + '</p>' : '') +
-      '<div class="hero-meta">' + chips.join('') + '</div>' +
+      '<div class="hero-meta">' +
+      chips.join('') +
+      '</div>' +
       '<div class="hero-actions">' +
-      '<a class="btn btn-primary" href="#/show/' + esc(feat.id) + '">' + ICONS.play + '<span>Ver serie</span></a>' +
+      '<a class="btn btn-primary" href="#/show/' +
+      esc(feat.id) +
+      '">' +
+      ICONS.play +
+      '<span>Ver serie</span></a>' +
       (play ? '<a class="btn btn-ghost" href="' + esc(play) + '">Reproducir E1</a>' : '') +
       '</div>' +
       '</div>' +
@@ -1042,20 +1298,46 @@
     const activeCat = c ? c.id : '';
     const list = filterShows(activeCat);
     const chips =
-      '<a class="chip-filter ' + (!activeCat ? 'is-active' : '') + '" href="#/shows">Todas <span class="n">' + total + '</span></a>' +
+      '<a class="chip-filter ' +
+      (!activeCat ? 'is-active' : '') +
+      '" href="#/shows">Todas <span class="n">' +
+      total +
+      '</span></a>' +
       CATEGORIES.map((x) => {
         const n = state.catCounts[x.id] || 0;
-        return '<a class="chip-filter ' + (activeCat === x.id ? 'is-active' : '') + '" href="#/shows?cat=' + x.id + '">' + esc(x.name) + ' <span class="n">' + n + '</span></a>';
+        return (
+          '<a class="chip-filter ' +
+          (activeCat === x.id ? 'is-active' : '') +
+          '" href="#/shows?cat=' +
+          x.id +
+          '">' +
+          esc(x.name) +
+          ' <span class="n">' +
+          n +
+          '</span></a>'
+        );
       }).join('');
     const sub = c
       ? '<span id="shows-count">' + list.length + ' series</span> · ' + esc(c.blurb)
-      : '<span id="shows-count">' + list.length + ' series</span> · ' + esc(total + ' títulos organizados en ' + CATEGORIES.length + ' categorías: animaciones, pintura, batallas, lore, programas y bandas sonoras.');
+      : '<span id="shows-count">' +
+        list.length +
+        ' series</span> · ' +
+        esc(
+          total +
+            ' títulos organizados en ' +
+            CATEGORIES.length +
+            ' categorías: animaciones, pintura, batallas, lore, programas y bandas sonoras.',
+        );
     return (
       '<div class="page-head">' +
       '<div class="page-head-main">' +
       '<div class="eyebrow">Catálogo</div>' +
-      '<h1 class="page-title">' + (c ? esc(c.name) : 'Todas las series') + '</h1>' +
-      '<p class="page-sub">' + sub + '</p>' +
+      '<h1 class="page-title">' +
+      (c ? esc(c.name) : 'Todas las series') +
+      '</h1>' +
+      '<p class="page-sub">' +
+      sub +
+      '</p>' +
       '</div>' +
       '<div class="page-tools">' +
       '<input class="tool-input" id="shows-q" type="search" placeholder="Filtrar por título…" autocomplete="off" aria-label="Filtrar series">' +
@@ -1066,9 +1348,13 @@
       '</select>' +
       '</div>' +
       '</div>' +
-      '<div class="chips">' + chips + '</div>' +
+      '<div class="chips">' +
+      chips +
+      '</div>' +
       '<div class="poster-grid" id="shows-grid">' +
-      (list.length ? list.map(cardPoster).join('') : '<div class="grid-empty" style="grid-column:1/-1">No hay series que coincidan con el filtro.</div>') +
+      (list.length
+        ? list.map(cardPoster).join('')
+        : '<div class="grid-empty" style="grid-column:1/-1">No hay series que coincidan con el filtro.</div>') +
       '</div>'
     );
   }
@@ -1108,14 +1394,39 @@
     if (resume) {
       const rurl = playUrl(resume.entry.webLink || (resume.ep && resume.ep.webLink) || '');
       if (rurl) {
-        primary = '<a class="btn btn-primary" href="' + esc(rurl) + '">' + ICONS.play + '<span>Reanudar T' + resume.season.number + ' E' + resume.ep._pos + ' · ' + pctOf(resume.progress) + '%</span></a>';
+        primary =
+          '<a class="btn btn-primary" href="' +
+          esc(rurl) +
+          '">' +
+          ICONS.play +
+          '<span>Reanudar T' +
+          resume.season.number +
+          ' E' +
+          resume.ep._pos +
+          ' · ' +
+          pctOf(resume.progress) +
+          '%</span></a>';
       }
       const fEp = (seasons[0] && seasons[0].episodes && seasons[0].episodes[0]) || null;
       if (fEp && fEp.webLink) {
-        secondary = '<a class="btn btn-ghost" href="' + esc(playUrl(fEp.webLink)) + '">' + ICONS.playOutline + '<span>Empezar desde el principio</span></a>';
+        secondary =
+          '<a class="btn btn-ghost" href="' +
+          esc(playUrl(fEp.webLink)) +
+          '">' +
+          ICONS.playOutline +
+          '<span>Empezar desde el principio</span></a>';
       }
     } else if (firstEp && firstEp.webLink) {
-      primary = '<a class="btn btn-primary" href="' + esc(playUrl(firstEp.webLink)) + '">' + ICONS.play + '<span>Reproducir T' + (seasons[0] ? seasons[0].number : 1) + ' E' + firstEp._pos + '</span></a>';
+      primary =
+        '<a class="btn btn-primary" href="' +
+        esc(playUrl(firstEp.webLink)) +
+        '">' +
+        ICONS.play +
+        '<span>Reproducir T' +
+        (seasons[0] ? seasons[0].number : 1) +
+        ' E' +
+        firstEp._pos +
+        '</span></a>';
     } else {
       primary = '<span class="btn btn-primary is-disabled">' + (allEps.length ? 'No disponible' : 'Sin episodios disponibles') + '</span>';
     }
@@ -1138,7 +1449,21 @@
               ? '<span class="num">T' + esc(sn.number) + '</span><span>' + esc(sn.title) + '</span>'
               : '<span>Temporada ' + esc(sn.number) + '</span>';
             return (
-              '<a class="season-tab ' + (sn.index === seasonIdx ? 'is-active' : '') + '" role="tab" aria-selected="' + (sn.index === seasonIdx) + '" href="#/show/' + esc(s.id) + '?t=' + sn.index + '" data-show="' + esc(s.id) + '" data-season="' + sn.index + '">' + label + '</a>'
+              '<a class="season-tab ' +
+              (sn.index === seasonIdx ? 'is-active' : '') +
+              '" role="tab" aria-selected="' +
+              (sn.index === seasonIdx) +
+              '" href="#/show/' +
+              esc(s.id) +
+              '?t=' +
+              sn.index +
+              '" data-show="' +
+              esc(s.id) +
+              '" data-season="' +
+              sn.index +
+              '">' +
+              label +
+              '</a>'
             );
           })
           .join('') +
@@ -1149,40 +1474,67 @@
     const epHtml = !allEps.length
       ? '<div class="episode-empty">Esta serie todavía no tiene episodios disponibles en Warhammer TV.</div>'
       : eps.length
-      ? eps.map((ep) => episodeRowHtml({ ep, series: s, season })).join('')
-      : '<div class="episode-empty">No hay episodios disponibles en esta temporada.</div>';
+        ? eps.map((ep) => episodeRowHtml({ ep, series: s, season })).join('')
+        : '<div class="episode-empty">No hay episodios disponibles en esta temporada.</div>';
 
     const others = state.seriesList
       .filter((x) => x.id !== s.id && x.category === s.category)
       .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || a.title.localeCompare(b.title, 'es'))
       .slice(0, 12);
     const moreHtml = others.length
-      ? rowSection('Más de ' + (cat ? cat.name : 'Warhammer TV'), others.map(cardPoster).join(''), '#/shows?cat=' + esc(s.category), 'Ver categoría')
+      ? rowSection(
+          'Más de ' + (cat ? cat.name : 'Warhammer TV'),
+          others.map(cardPoster).join(''),
+          '#/shows?cat=' + esc(s.category),
+          'Ver categoría',
+        )
       : '';
 
     return (
-      '<section class="show-hero" style="' + (backdrop ? "background-image:url('" + esc(backdrop) + "')" : '') + '">' +
+      '<section class="show-hero" style="' +
+      (backdrop ? "background-image:url('" + esc(backdrop) + "')" : '') +
+      '">' +
       '<div class="show-hero-inner">' +
-      '<a class="back-link" href="#/shows">' + ICONS.arrowLeft + '<span>Series</span></a>' +
+      '<a class="back-link" href="#/shows">' +
+      ICONS.arrowLeft +
+      '<span>Series</span></a>' +
       '<div class="show-head">' +
       '<div class="show-poster">' +
-      '<span class="card-fallback" aria-hidden="true">' + esc(initialOf(s.title)) + '</span>' +
+      '<span class="card-fallback" aria-hidden="true">' +
+      esc(initialOf(s.title)) +
+      '</span>' +
       (poster ? '<img src="' + esc(poster) + '" alt="' + esc(s.title) + '">' : '') +
       '</div>' +
       '<div class="show-info">' +
-      '<div class="eyebrow">' + esc(cat ? cat.name : 'Serie') + '</div>' +
-      '<h1 class="show-title">' + esc(s.title) + '</h1>' +
-      '<div class="show-meta">' + chips.join('') + '</div>' +
+      '<div class="eyebrow">' +
+      esc(cat ? cat.name : 'Serie') +
+      '</div>' +
+      '<h1 class="show-title">' +
+      esc(s.title) +
+      '</h1>' +
+      '<div class="show-meta">' +
+      chips.join('') +
+      '</div>' +
       (s.summary ? '<p class="show-summary">' + esc(s.summary) + '</p>' : '') +
-      '<div class="show-actions">' + primary + secondary + '</div>' +
+      '<div class="show-actions">' +
+      primary +
+      secondary +
+      '</div>' +
       '</div>' +
       '</div>' +
       '</div>' +
       '</section>' +
       '<section class="episodes-section" id="episodes">' +
-      '<div class="episodes-head"><h2>' + esc(epsHeading) + '</h2><span class="episodes-count">' + (showTabs ? 'T' + season.number + ' · ' : '') + epsCountText + '</span></div>' +
+      '<div class="episodes-head"><h2>' +
+      esc(epsHeading) +
+      '</h2><span class="episodes-count">' +
+      (showTabs ? 'T' + season.number + ' · ' : '') +
+      epsCountText +
+      '</span></div>' +
       tabsHtml +
-      '<div class="episode-list">' + epHtml + '</div>' +
+      '<div class="episode-list">' +
+      epHtml +
+      '</div>' +
       '</section>' +
       moreHtml
     );
@@ -1236,7 +1588,10 @@
         }
       }
     }
-    epHits.sort((a, b) => b.score - a.score || (Number(b.series.year) || 0) - (Number(a.series.year) || 0) || a.ep.title.localeCompare(b.ep.title, 'es'));
+    epHits.sort(
+      (a, b) =>
+        b.score - a.score || (Number(b.series.year) || 0) - (Number(a.series.year) || 0) || a.ep.title.localeCompare(b.ep.title, 'es'),
+    );
 
     return {
       series: seriesHits.slice(0, 24).map((x) => x.series),
@@ -1257,9 +1612,13 @@
         '<div class="suggest-grid">' +
         CATEGORIES.map(
           (c) =>
-            '<a class="suggest-card" href="#/shows?cat=' + c.id + '"><span class="t">' + esc(c.name) + '</span><span class="d">' +
+            '<a class="suggest-card" href="#/shows?cat=' +
+            c.id +
+            '"><span class="t">' +
+            esc(c.name) +
+            '</span><span class="d">' +
             esc((state.catCounts[c.id] || 0) + ' series · ' + c.blurb) +
-            '</span></a>'
+            '</span></a>',
         ).join('') +
         '</div>' +
         '</div>'
@@ -1270,7 +1629,13 @@
     let html =
       '<div class="search-summary">' +
       (total
-        ? 'Resultados para “' + esc(query) + '”: <strong>' + res.totalSeries + '</strong> series y <strong>' + res.totalEpisodes + '</strong> episodios'
+        ? 'Resultados para “' +
+          esc(query) +
+          '”: <strong>' +
+          res.totalSeries +
+          '</strong> series y <strong>' +
+          res.totalEpisodes +
+          '</strong> episodios'
         : 'Sin resultados para “' + esc(query) + '”') +
       '</div>';
     if (!total) {
@@ -1280,12 +1645,17 @@
       );
     }
     if (res.series.length) {
-      html += '<section class="search-section"><h2 class="search-section-title">Series</h2><div class="poster-grid">' + res.series.map(cardPoster).join('') + '</div></section>';
+      html +=
+        '<section class="search-section"><h2 class="search-section-title">Series</h2><div class="poster-grid">' +
+        res.series.map(cardPoster).join('') +
+        '</div></section>';
     }
     if (res.episodes.length) {
       html +=
         '<section class="search-section"><h2 class="search-section-title">Episodios</h2><div class="episode-list">' +
-        res.episodes.map((hit) => episodeRowHtml({ ep: hit.ep, series: hit.series, season: hit.season, compact: true, showSeries: true })).join('') +
+        res.episodes
+          .map((hit) => episodeRowHtml({ ep: hit.ep, series: hit.series, season: hit.season, compact: true, showSeries: true }))
+          .join('') +
         '</div></section>';
     }
     return html;
@@ -1303,7 +1673,10 @@
         : 'Aquí aparecerán las series que marques como favoritas en Warhammer TV.') +
       '</p></div></div>';
     if (!fav.length) {
-      return head + '<div class="empty"><h3>Tu lista está vacía</h3><p>Marca series con el corazón en la web de Warhammer TV y aparecerán aquí automáticamente.</p><a class="btn btn-primary btn-small" href="#/shows">Explorar series</a></div>';
+      return (
+        head +
+        '<div class="empty"><h3>Tu lista está vacía</h3><p>Marca series con el corazón en la web de Warhammer TV y aparecerán aquí automáticamente.</p><a class="btn btn-primary btn-small" href="#/shows">Explorar series</a></div>'
+      );
     }
     return head + '<div class="poster-grid">' + fav.map(cardPoster).join('') + '</div>';
   }
@@ -1318,7 +1691,10 @@
       (cw.length ? 'Retoma justo donde lo dejaste.' : 'Cuando empieces a ver algo, aparecerá aquí para retomarlo fácilmente.') +
       '</p></div></div>';
     if (!cw.length) {
-      return head + '<div class="empty"><h3>No tienes nada a medias</h3><p>Explora el catálogo y empieza por cualquier serie o episodio.</p><a class="btn btn-primary btn-small" href="#/shows">Explorar series</a></div>';
+      return (
+        head +
+        '<div class="empty"><h3>No tienes nada a medias</h3><p>Explora el catálogo y empieza por cualquier serie o episodio.</p><a class="btn btn-primary btn-small" href="#/shows">Explorar series</a></div>'
+      );
     }
     return head + '<div class="wide-grid">' + cw.map(cwCardHtml).join('') + '</div>';
   }
@@ -1416,9 +1792,7 @@
     if (!view) return;
     const active = sh.activeElement;
     const focusInfo =
-      active && active.id && view.contains(active)
-        ? { id: active.id, start: active.selectionStart, end: active.selectionEnd }
-        : null;
+      active && active.id && view.contains(active) ? { id: active.id, start: active.selectionStart, end: active.selectionEnd } : null;
     view.innerHTML = buildView(state.route);
     updateChrome();
     if (state.route.name === 'shows') bindShowsControls();
@@ -1725,11 +2099,21 @@
       navItem('list', '#/list', ICONS.bookmark, 'Mi lista', '<span class="nav-count" data-count="fav">–</span>') +
       '</div>' +
       '<div class="nav-section"><div class="nav-label">Categorías</div>' +
-      CATEGORIES.map((c) => navItem('cat:' + c.id, '#/shows?cat=' + c.id, ICONS[c.icon], c.name, '<span class="nav-count" data-count="cat:' + c.id + '">–</span>')).join('') +
+      CATEGORIES.map((c) =>
+        navItem(
+          'cat:' + c.id,
+          '#/shows?cat=' + c.id,
+          ICONS[c.icon],
+          c.name,
+          '<span class="nav-count" data-count="cat:' + c.id + '">–</span>',
+        ),
+      ).join('') +
       '</div>' +
       '</nav>' +
       '<div class="sidebar-foot">' +
-      '<button class="sync-btn" id="sync-btn" type="button" data-action="sync">' + ICONS.refresh + '<span>Actualizar catálogo</span></button>' +
+      '<button class="sync-btn" id="sync-btn" type="button" data-action="sync">' +
+      ICONS.refresh +
+      '<span>Actualizar catálogo</span></button>' +
       '<div class="sync-meta" id="sync-meta"></div>' +
       '<a class="native-link" href="#" data-action="native">Ver la web original</a>' +
       '</div>' +
@@ -1737,10 +2121,14 @@
       '<div class="nav-scrim" data-action="close-nav"></div>' +
       '<div class="main">' +
       '<header class="topbar">' +
-      '<button class="menu-btn" type="button" data-action="menu" aria-label="Abrir menú">' + ICONS.menu + '</button>' +
+      '<button class="menu-btn" type="button" data-action="menu" aria-label="Abrir menú">' +
+      ICONS.menu +
+      '</button>' +
       '<a class="mobile-brand" href="#/home"><span class="brand-mark" aria-hidden="true">W</span><span>TV Facelift</span></a>' +
       '<div class="search-wrap">' +
-      '<span class="search-icon">' + ICONS.search + '</span>' +
+      '<span class="search-icon">' +
+      ICONS.search +
+      '</span>' +
       '<input class="search-input" id="search-input" type="search" placeholder="Buscar series, episodios, temas…" autocomplete="off" spellcheck="false" aria-label="Buscar en el catálogo">' +
       '<kbd class="search-kbd">/</kbd>' +
       '</div>' +
@@ -1792,12 +2180,6 @@
     // reveal our app; hide native
     document.documentElement.classList.remove('whtvfx-boot');
     document.documentElement.classList.add('whtvfx-active');
-
-    els = {
-      content: $id('content'),
-      view: $id('view'),
-      searchInput: $id('search-input'),
-    };
 
     state.route = parseHash();
     state.lastHash = location.hash;
@@ -1858,7 +2240,9 @@
     const bar = document.createElement('div');
     bar.id = 'whtvfx-player-bar';
     bar.innerHTML =
-      '<button type="button" class="whtvfx-pbtn" id="whtvfx-p-back">' + ICONS.arrowLeft + '<span>Biblioteca</span></button>' +
+      '<button type="button" class="whtvfx-pbtn" id="whtvfx-p-back">' +
+      ICONS.arrowLeft +
+      '<span>Biblioteca</span></button>' +
       '<a class="whtvfx-pbtn" id="whtvfx-p-episodes" hidden href="#">Episodios</a>';
     document.body.appendChild(bar);
     cleanups.push(() => bar.remove());

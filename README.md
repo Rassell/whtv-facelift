@@ -11,8 +11,8 @@ del sitio y se cachean en tu navegador (IndexedDB).
 
 ![Inicio](preview/home.jpg)
 
-| Series | Ficha de serie |
-| --- | --- |
+| Series                       | Ficha de serie             |
+| ---------------------------- | -------------------------- |
 | ![Series](preview/shows.jpg) | ![Ficha](preview/show.jpg) |
 
 ![Búsqueda](preview/search.jpg)

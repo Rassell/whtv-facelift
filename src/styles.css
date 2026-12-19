@@ -9,20 +9,20 @@
   --bg-2: #0d0f12;
   --bg-3: #121419;
   --panel: #111318;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --line: rgb(255, 255, 255, 0.08);
+  --line-strong: rgb(255, 255, 255, 0.16);
   --text: #f2eee5;
   --text-2: #c2c5cc;
   --muted: #858a94;
   --muted-2: #636873;
   --gold: #d2a94f;
   --gold-2: #f0d58a;
-  --gold-dim: rgba(210, 169, 79, 0.12);
+  --gold-dim: rgb(210, 169, 79, 0.12);
   --crimson: #b3362e;
   --ok: #7bc89a;
   --radius: 12px;
   --font-ui: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', palatino, georgia, serif;
 
   position: relative;
   height: 100vh;
@@ -34,7 +34,7 @@
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
   color-scheme: dark;
 }
 
@@ -45,7 +45,7 @@
 }
 
 .whtvfx-root ::selection {
-  background: rgba(210, 169, 79, 0.35);
+  background: rgb(210, 169, 79, 0.35);
 }
 
 .whtvfx-root h1,
@@ -89,22 +89,25 @@
   position: absolute;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
+  border: 0;
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Shell                                                              */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .shell {
   display: flex;
   height: 100vh;
   width: 100%;
-  background:
-    radial-gradient(1200px 520px at 62% -12%, rgba(210, 169, 79, 0.055), transparent 62%),
-    var(--bg);
+  background: radial-gradient(1200px 520px at 62% -12%, rgb(210, 169, 79, 0.055), transparent 62%), var(--bg);
 }
 
 .whtvfx-root .sidebar {
@@ -139,7 +142,9 @@
   font-weight: 700;
   font-size: 23px;
   line-height: 1;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 8px 22px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgb(255, 255, 255, 0.28),
+    0 8px 22px rgb(0, 0, 0, 0.45);
   padding-bottom: 2px;
 }
 
@@ -207,7 +212,9 @@
   color: var(--text-2);
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
 }
 
 .whtvfx-root .nav-item svg {
@@ -216,7 +223,7 @@
 }
 
 .whtvfx-root .nav-item:hover {
-  background: rgba(255, 255, 255, 0.045);
+  background: rgb(255, 255, 255, 0.045);
   color: var(--text);
 }
 
@@ -226,7 +233,7 @@
 
 .whtvfx-root .nav-item.is-active {
   color: var(--gold-2);
-  background: linear-gradient(90deg, rgba(210, 169, 79, 0.15), rgba(210, 169, 79, 0.02));
+  background: linear-gradient(90deg, rgb(210, 169, 79, 0.15), rgb(210, 169, 79, 0.02));
   border-left-color: var(--gold);
 }
 
@@ -239,7 +246,7 @@
   font-size: 11.5px;
   font-weight: 600;
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.055);
+  background: rgb(255, 255, 255, 0.055);
   padding: 2px 7px;
   border-radius: 999px;
   min-width: 24px;
@@ -248,7 +255,7 @@
 
 .whtvfx-root .nav-item.is-active .nav-count {
   color: var(--gold-2);
-  background: rgba(210, 169, 79, 0.14);
+  background: rgb(210, 169, 79, 0.14);
 }
 
 .whtvfx-root .sidebar-foot {
@@ -269,15 +276,18 @@
   padding: 9px 12px;
   border-radius: 9px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(255, 255, 255, 0.035);
   color: var(--text-2);
   font-size: 13px;
   font-weight: 600;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .whtvfx-root .sync-btn:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(255, 255, 255, 0.07);
   border-color: var(--line-strong);
   color: var(--text);
 }
@@ -317,7 +327,7 @@
   height: 12px;
   flex: 0 0 12px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.18);
+  border: 2px solid rgb(255, 255, 255, 0.18);
   border-top-color: var(--gold);
   animation: whtvfx-spin 0.8s linear infinite;
 }
@@ -329,7 +339,9 @@
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Main column / top bar                                              */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .main {
@@ -347,8 +359,8 @@
   align-items: center;
   gap: 16px;
   padding: 0 38px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
-  background: rgba(9, 10, 12, 0.72);
+  border-bottom: 1px solid rgb(255, 255, 255, 0.045);
+  background: rgb(9, 10, 12, 0.72);
   backdrop-filter: blur(14px);
   z-index: 20;
 }
@@ -361,7 +373,7 @@
   place-items: center;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(255, 255, 255, 0.04);
   color: var(--text);
 }
 
@@ -404,13 +416,16 @@
   padding: 0 46px 0 42px;
   border-radius: 11px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(255, 255, 255, 0.04);
   color: var(--text);
   font-family: var(--font-ui);
   font-size: 14.5px;
   font-weight: 500;
   outline: none;
-  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .whtvfx-root .search-input::placeholder {
@@ -419,13 +434,12 @@
 }
 
 .whtvfx-root .search-input:focus {
-  border-color: rgba(210, 169, 79, 0.55);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 0 4px rgba(210, 169, 79, 0.08);
+  border-color: rgb(210, 169, 79, 0.55);
+  background: rgb(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 4px rgb(210, 169, 79, 0.08);
 }
 
 .whtvfx-root .search-input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
   appearance: none;
 }
 
@@ -441,7 +455,7 @@
   padding: 0 7px;
   border-radius: 6px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(255, 255, 255, 0.03);
   color: var(--muted);
   font-family: var(--font-ui);
   font-size: 11.5px;
@@ -463,7 +477,7 @@
   padding: 7px 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(255, 255, 255, 0.03);
   color: var(--muted);
   font-size: 12px;
   font-weight: 500;
@@ -475,7 +489,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--ok);
-  box-shadow: 0 0 0 3px rgba(123, 200, 154, 0.14);
+  box-shadow: 0 0 0 3px rgb(123, 200, 154, 0.14);
 }
 
 .whtvfx-root .content {
@@ -484,7 +498,7 @@
   overflow-x: hidden;
   padding: 26px 38px 72px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-color: rgb(255, 255, 255, 0.16) transparent;
 }
 
 .whtvfx-root .content::-webkit-scrollbar {
@@ -492,13 +506,13 @@
 }
 
 .whtvfx-root .content::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgb(255, 255, 255, 0.14);
   border-radius: 99px;
   border: 3px solid var(--bg);
 }
 
 .whtvfx-root .content::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgb(255, 255, 255, 0.24);
 }
 
 .whtvfx-root .view {
@@ -507,7 +521,9 @@
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Shared bits                                                        */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .eyebrow {
@@ -531,7 +547,11 @@
   font-weight: 650;
   line-height: 1.2;
   white-space: nowrap;
-  transition: transform 0.16s ease, filter 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .whtvfx-root .btn:hover {
@@ -545,7 +565,9 @@
 .whtvfx-root .btn-primary {
   background: linear-gradient(180deg, #f3db97 0%, #d2a94f 100%);
   color: #191309;
-  box-shadow: 0 10px 26px rgba(210, 169, 79, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 10px 26px rgb(210, 169, 79, 0.22),
+    inset 0 1px 0 rgb(255, 255, 255, 0.35);
 }
 
 .whtvfx-root .btn-primary:hover {
@@ -553,15 +575,15 @@
 }
 
 .whtvfx-root .btn-ghost {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.055);
+  border-color: rgb(255, 255, 255, 0.22);
+  background: rgb(255, 255, 255, 0.055);
   color: var(--text);
   backdrop-filter: blur(8px);
 }
 
 .whtvfx-root .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgb(255, 255, 255, 0.1);
+  border-color: rgb(255, 255, 255, 0.3);
 }
 
 .whtvfx-root .btn-small {
@@ -582,7 +604,7 @@
   padding: 3px 9px;
   border-radius: 6px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgb(255, 255, 255, 0.045);
   color: var(--text-2);
   font-size: 12px;
   font-weight: 500;
@@ -591,12 +613,14 @@
 
 .whtvfx-root .meta-chip--gold {
   color: var(--gold-2);
-  border-color: rgba(210, 169, 79, 0.32);
-  background: rgba(210, 169, 79, 0.09);
+  border-color: rgb(210, 169, 79, 0.32);
+  background: rgb(210, 169, 79, 0.09);
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Hero                                                               */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .hero {
@@ -621,8 +645,8 @@
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(6, 7, 9, 0.94) 0%, rgba(6, 7, 9, 0.72) 30%, rgba(6, 7, 9, 0.22) 64%, rgba(6, 7, 9, 0.05) 100%),
-    linear-gradient(0deg, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.35) 38%, rgba(6, 7, 9, 0.02) 72%);
+    linear-gradient(90deg, rgb(6, 7, 9, 0.94) 0%, rgb(6, 7, 9, 0.72) 30%, rgb(6, 7, 9, 0.22) 64%, rgb(6, 7, 9, 0.05) 100%),
+    linear-gradient(0deg, rgb(6, 7, 9, 0.95) 0%, rgb(6, 7, 9, 0.35) 38%, rgb(6, 7, 9, 0.02) 72%);
 }
 
 .whtvfx-root .hero-content {
@@ -641,14 +665,14 @@
   line-height: 1.02;
   letter-spacing: -0.005em;
   color: #fbf8f1;
-  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 26px rgb(0, 0, 0, 0.45);
   text-wrap: balance;
 }
 
 .whtvfx-root .hero-sub {
   margin: 0 0 16px;
   max-width: 640px;
-  color: rgba(242, 238, 229, 0.82);
+  color: rgb(242, 238, 229, 0.82);
   font-size: 14.5px;
   line-height: 1.58;
   display: -webkit-box;
@@ -684,7 +708,7 @@
   flex: 1 1 auto;
   height: 4px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgb(255, 255, 255, 0.2);
   overflow: hidden;
 }
 
@@ -697,12 +721,14 @@
 
 .whtvfx-root .hero-progress .txt {
   font-size: 12px;
-  color: rgba(242, 238, 229, 0.72);
+  color: rgb(242, 238, 229, 0.72);
   white-space: nowrap;
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Rows & cards                                                       */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .row {
@@ -766,12 +792,15 @@
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: rgba(10, 11, 14, 0.86);
+  background: rgb(10, 11, 14, 0.86);
   color: var(--text);
   opacity: 0;
-  transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
   backdrop-filter: blur(8px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 22px rgb(0, 0, 0, 0.45);
 }
 
 .whtvfx-root .row-arrow.left {
@@ -789,7 +818,7 @@
 
 .whtvfx-root .row-arrow:hover {
   background: #1c1f26;
-  border-color: rgba(210, 169, 79, 0.5);
+  border-color: rgb(210, 169, 79, 0.5);
 }
 
 .whtvfx-root .card {
@@ -836,7 +865,9 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.25s ease;
 }
 
 .whtvfx-root .card-art img.is-broken {
@@ -853,9 +884,8 @@
   z-index: 0;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(120% 110% at 18% 8%, #2a2f3b 0%, #12151b 62%, #0c0e12 100%);
-  color: rgba(255, 255, 255, 0.16);
+  background: radial-gradient(120% 110% at 18% 8%, #2a2f3b 0%, #12151b 62%, #0c0e12 100%);
+  color: rgb(255, 255, 255, 0.16);
   font-family: var(--font-display);
   font-size: 52px;
   font-weight: 700;
@@ -882,8 +912,8 @@
   z-index: 3;
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(8, 9, 11, 0.74);
+  border: 1px solid rgb(255, 255, 255, 0.11);
+  background: rgb(8, 9, 11, 0.74);
   color: var(--gold-2);
   font-size: 9.5px;
   font-weight: 700;
@@ -901,7 +931,7 @@
   z-index: 3;
   padding: 4px 8px;
   border-radius: 6px;
-  background: rgba(210, 169, 79, 0.92);
+  background: rgb(210, 169, 79, 0.92);
   color: #17120a;
   font-size: 9.5px;
   font-weight: 800;
@@ -922,13 +952,17 @@
   place-items: center;
   border: none;
   border-radius: 50%;
-  background: rgba(10, 11, 14, 0.82);
+  background: rgb(10, 11, 14, 0.82);
   color: #fff;
   opacity: 0;
   transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
   backdrop-filter: blur(6px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 16px rgb(0, 0, 0, 0.45);
 }
 
 .whtvfx-root .card:hover .play-fab,
@@ -950,7 +984,7 @@
   bottom: 0;
   z-index: 3;
   height: 4px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgb(255, 255, 255, 0.22);
   pointer-events: none;
 }
 
@@ -965,7 +999,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(0deg, rgba(5, 6, 8, 0.78) 0%, rgba(5, 6, 8, 0.08) 48%, transparent 100%);
+  background: linear-gradient(0deg, rgb(5, 6, 8, 0.78) 0%, rgb(5, 6, 8, 0.08) 48%, transparent 100%);
   pointer-events: none;
 }
 
@@ -980,7 +1014,7 @@
   color: #fff;
   font-size: 12.5px;
   font-weight: 650;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 1px 8px rgb(0, 0, 0, 0.65);
   pointer-events: none;
 }
 
@@ -1030,7 +1064,9 @@
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Page headers, filters, grids                                       */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .page-head {
@@ -1094,8 +1130,8 @@
 
 .whtvfx-root .tool-input:focus,
 .whtvfx-root .tool-select:focus {
-  border-color: rgba(210, 169, 79, 0.55);
-  box-shadow: 0 0 0 3px rgba(210, 169, 79, 0.08);
+  border-color: rgb(210, 169, 79, 0.55);
+  box-shadow: 0 0 0 3px rgb(210, 169, 79, 0.08);
 }
 
 .whtvfx-root .chips {
@@ -1112,16 +1148,19 @@
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgb(255, 255, 255, 0.025);
   color: var(--text-2);
   font-size: 13px;
   font-weight: 550;
   white-space: nowrap;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .whtvfx-root .chip-filter:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(255, 255, 255, 0.06);
   border-color: var(--line-strong);
   color: var(--text);
 }
@@ -1179,7 +1218,7 @@
   border: 1px dashed var(--line-strong);
   border-radius: 18px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.015);
+  background: rgb(255, 255, 255, 0.015);
 }
 
 .whtvfx-root .empty h3 {
@@ -1199,7 +1238,9 @@
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Show page                                                          */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .show-hero {
@@ -1219,8 +1260,8 @@
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(8, 9, 11, 0.97) 0%, rgba(8, 9, 11, 0.84) 32%, rgba(8, 9, 11, 0.38) 70%, rgba(8, 9, 11, 0.52) 100%),
-    linear-gradient(0deg, var(--bg) 1%, rgba(8, 9, 11, 0.5) 34%, rgba(8, 9, 11, 0.5) 100%);
+    linear-gradient(90deg, rgb(8, 9, 11, 0.97) 0%, rgb(8, 9, 11, 0.84) 32%, rgb(8, 9, 11, 0.38) 70%, rgb(8, 9, 11, 0.52) 100%),
+    linear-gradient(0deg, var(--bg) 1%, rgb(8, 9, 11, 0.5) 34%, rgb(8, 9, 11, 0.5) 100%);
 }
 
 .whtvfx-root .show-hero-inner {
@@ -1260,7 +1301,7 @@
   border-radius: 14px;
   border: 1px solid var(--line-strong);
   background: #14171d;
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 55px rgb(0, 0, 0, 0.6);
 }
 
 .whtvfx-root .show-poster img {
@@ -1289,7 +1330,7 @@
   font-weight: 600;
   line-height: 1.02;
   color: #fbf8f1;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 22px rgb(0, 0, 0, 0.45);
   text-wrap: balance;
 }
 
@@ -1365,12 +1406,15 @@
   padding: 9px 14px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(255, 255, 255, 0.03);
   color: var(--text-2);
   font-size: 13.5px;
   font-weight: 550;
   white-space: nowrap;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .whtvfx-root .season-tab .num {
@@ -1382,14 +1426,14 @@
 }
 
 .whtvfx-root .season-tab:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(255, 255, 255, 0.06);
   border-color: var(--line-strong);
   color: var(--text);
 }
 
 .whtvfx-root .season-tab.is-active {
-  border-color: rgba(210, 169, 79, 0.55);
-  background: rgba(210, 169, 79, 0.1);
+  border-color: rgb(210, 169, 79, 0.55);
+  background: rgb(210, 169, 79, 0.1);
   color: var(--gold-2);
 }
 
@@ -1415,7 +1459,7 @@
 }
 
 .whtvfx-root a.ep-row:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(255, 255, 255, 0.035);
 }
 
 .whtvfx-root .ep-num {
@@ -1423,7 +1467,7 @@
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.27);
+  color: rgb(255, 255, 255, 0.27);
   line-height: 1;
 }
 
@@ -1444,7 +1488,9 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.25s ease;
 }
 
 .whtvfx-root .ep-thumb img.is-broken {
@@ -1465,14 +1511,16 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  background: rgba(6, 7, 9, 0.22);
+  background: rgb(6, 7, 9, 0.22);
   opacity: 0;
-  transition: opacity 0.18s ease, background 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    background 0.18s ease;
 }
 
 .whtvfx-root a.ep-row:hover .ep-play {
   opacity: 1;
-  background: rgba(6, 7, 9, 0.4);
+  background: rgb(6, 7, 9, 0.4);
 }
 
 .whtvfx-root .ep-play .disc {
@@ -1481,9 +1529,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(210, 169, 79, 0.95);
+  background: rgb(210, 169, 79, 0.95);
   color: #17120a;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 18px rgb(0, 0, 0, 0.45);
 }
 
 .whtvfx-root .ep-progress {
@@ -1493,7 +1541,7 @@
   bottom: 0;
   z-index: 3;
   height: 4px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgb(255, 255, 255, 0.22);
 }
 
 .whtvfx-root .ep-progress > span {
@@ -1525,8 +1573,8 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(210, 169, 79, 0.32);
-  background: rgba(210, 169, 79, 0.11);
+  border: 1px solid rgb(210, 169, 79, 0.32);
+  background: rgb(210, 169, 79, 0.11);
   color: var(--gold-2);
   font-size: 10.5px;
   font-weight: 650;
@@ -1535,8 +1583,8 @@
 }
 
 .whtvfx-root .ep-badge--done {
-  border-color: rgba(123, 200, 154, 0.3);
-  background: rgba(123, 200, 154, 0.1);
+  border-color: rgb(123, 200, 154, 0.3);
+  background: rgb(123, 200, 154, 0.1);
   color: var(--ok);
 }
 
@@ -1572,12 +1620,15 @@
   font-size: 12.5px;
   font-weight: 650;
   white-space: nowrap;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .whtvfx-root a.ep-row:hover .ep-cta {
-  border-color: rgba(210, 169, 79, 0.6);
-  background: rgba(210, 169, 79, 0.09);
+  border-color: rgb(210, 169, 79, 0.6);
+  background: rgb(210, 169, 79, 0.09);
   color: var(--gold-2);
 }
 
@@ -1607,7 +1658,9 @@
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Search                                                             */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .search-summary {
@@ -1650,13 +1703,16 @@
   padding: 16px 16px 15px;
   border-radius: 13px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.028);
-  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  background: rgb(255, 255, 255, 0.028);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease;
 }
 
 .whtvfx-root .suggest-card:hover {
-  background: rgba(255, 255, 255, 0.055);
-  border-color: rgba(210, 169, 79, 0.35);
+  background: rgb(255, 255, 255, 0.055);
+  border-color: rgb(210, 169, 79, 0.35);
   transform: translateY(-1px);
 }
 
@@ -1672,7 +1728,9 @@
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Boot screen                                                        */
+
 /* ------------------------------------------------------------------ */
 
 .whtvfx-root .boot {
@@ -1685,9 +1743,10 @@
   justify-content: center;
   gap: 18px;
   padding: 24px;
-  background:
-    radial-gradient(900px 480px at 50% 12%, #171a20 0%, #090a0c 68%);
-  transition: opacity 0.35s ease, visibility 0.35s ease;
+  background: radial-gradient(900px 480px at 50% 12%, #171a20 0%, #090a0c 68%);
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
 }
 
 .whtvfx-root .boot.is-done {
@@ -1708,7 +1767,9 @@
   font-size: 33px;
   font-weight: 700;
   padding-bottom: 3px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 18px 50px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255, 255, 255, 0.28),
+    0 18px 50px rgb(0, 0, 0, 0.6);
 }
 
 .whtvfx-root .boot-title {
@@ -1735,7 +1796,7 @@
   width: min(360px, 72vw);
   height: 3px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(255, 255, 255, 0.1);
   overflow: hidden;
 }
 
@@ -1763,7 +1824,9 @@
 }
 
 /* ------------------------------------------------------------------ */
+
 /* Responsive                                                         */
+
 /* ------------------------------------------------------------------ */
 
 @media (max-width: 1180px) {
@@ -1798,7 +1861,7 @@
     bottom: 0;
     transform: translateX(-104%);
     transition: transform 0.24s ease;
-    box-shadow: 28px 0 70px rgba(0, 0, 0, 0.55);
+    box-shadow: 28px 0 70px rgb(0, 0, 0, 0.55);
     width: 284px;
     flex-basis: 284px;
   }
@@ -1819,7 +1882,7 @@
     position: fixed;
     inset: 0;
     z-index: 35;
-    background: rgba(4, 5, 7, 0.62);
+    background: rgb(4, 5, 7, 0.62);
     backdrop-filter: blur(2px);
     opacity: 0;
     pointer-events: none;
