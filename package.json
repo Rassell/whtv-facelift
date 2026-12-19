@@ -1,6 +1,6 @@
 {
   "name": "whtv-facelift",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Interfaz alternativa no oficial para warhammertv.com: catálogo, búsqueda, series, episodios, progreso y reproductor oficial (extensión Edge y userscript).",
   "homepage": "https://rassell.github.io/whtv-facelift/",

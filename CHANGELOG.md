@@ -6,8 +6,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
+- Interfaz multiidioma **Español / English**: detecta el idioma del navegador (`navigator.languages`), permite cambiarlo al vuelo desde el nuevo menú **Ajustes** (⚙) de la barra superior, recuerda la elección en `localStorage` y escucha `languagechange` mientras no haya overriding manual. Incluye el ayudante del reproductor y las etiquetas de accesibilidad.
+- Selector de **tema Sistema / Oscuro / Claro** en Ajustes, persistido en `localStorage`: el modo Sistema sigue `prefers-color-scheme` en vivo (incluido el fondo durante la carga) y se añade una paleta clara completa con tokens semánticos (`--surface-*`, `--field-bg`, `--sidebar-bg`, `--boot-bg`, etc.) manteniendo la legibilidad sobre arte en heroes, tarjetas y reproductor.
 - Estandarización del entorno Node/npm y del estilo de código: `.nvmrc`, `.node-version`, `.npmrc`, `.editorconfig`, `.gitattributes` y `package.json` con scripts y versiones fijadas.
 - Configuración de Prettier, ESLint y Stylelint para formatear y validar JS, CSS, JSON y Markdown.
 - Commits convencionales forzados con Commitlint, Husky y lint-staged; plantilla de mensaje `.gitmessage` y guía `CONTRIBUTING.md`.
@@ -21,6 +25,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - Nombre del proyecto estandarizado a **WHTV Facelift** en el manifest de la extensión, el userscript, la interfaz, el empaquetado y la documentación; se mantiene el slug `whtv-facelift`.
 - Descripción de la extensión y del userscript orientada al dominio `warhammertv.com` para evitar el uso de la marca en el nombre y en la descripción corta.
 - `short_name` del manifest reducido a `WHTV` para cumplir el límite de 12 caracteres de Microsoft Edge Add-ons.
+- CSS refactorizado a tokens de tema (superficies, campos, sidebar, boot, scrollbars, números de episodio) para soportar claro/oscuro sin duplicar reglas; gráficos sobre imagen (badges, barras de progreso, flechas) usan colores fijos para mantener contraste.
+- Versión del proyecto actualizada a `1.1.0` en `package.json`, `extension/manifest.json` y `src/meta.txt`.
 
 ## [1.0.0] - 2026-12-19
 

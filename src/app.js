@@ -73,57 +73,436 @@
     '25871',
   ];
 
-  const CATEGORIES = [
+  /* ---------------------------------------------------------------- */
+  /* Settings: language (auto-detected from browser) and theme         */
+  /* ---------------------------------------------------------------- */
+
+  const LANG_KEY = 'whtvfx:lang';
+  const THEME_KEY = 'whtvfx:theme';
+  const SUPPORTED_LANGS = ['es', 'en'];
+  const THEME_MODES = ['system', 'dark', 'light'];
+  const LIGHT_BG = '#f4f1ea';
+  const DARK_BG = '#090a0c';
+
+  function readStored(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storeValue(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+  }
+
+  function detectBrowserLanguage() {
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    for (const raw of list) {
+      const code = String(raw || '').toLowerCase();
+      if (code.startsWith('es')) return 'es';
+      if (code.startsWith('en')) return 'en';
+    }
+    return 'en';
+  }
+
+  const savedLang = readStored(LANG_KEY);
+  let LANG = SUPPORTED_LANGS.includes(savedLang) ? savedLang : detectBrowserLanguage();
+  const savedTheme = readStored(THEME_KEY);
+  let THEME_MODE = THEME_MODES.includes(savedTheme) ? savedTheme : 'system';
+  const DARK_SCHEME = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function resolvedTheme() {
+    if (THEME_MODE === 'dark' || THEME_MODE === 'light') return THEME_MODE;
+    return DARK_SCHEME && !DARK_SCHEME.matches ? 'light' : 'dark';
+  }
+
+  function themeBackground() {
+    return resolvedTheme() === 'light' ? LIGHT_BG : DARK_BG;
+  }
+
+  const I18N = {
+    es: {
+      'nav.explore': 'Explorar',
+      'nav.home': 'Inicio',
+      'nav.shows': 'Series',
+      'nav.continue': 'Continuar viendo',
+      'nav.list': 'Mi lista',
+      'nav.categories': 'Categorías',
+      'nav.sync': 'Actualizar catálogo',
+      'nav.native': 'Ver la web original',
+      'nav.label': 'Navegación principal',
+      'nav.open_menu': 'Abrir menú',
+      'nav.brand_home': 'WHTV Facelift, inicio',
+      'native.reactivate': 'Activar Facelift',
+      'topbar.search_placeholder': 'Buscar series, episodios, temas…',
+      'topbar.search_aria': 'Buscar en el catálogo',
+      'topbar.session': 'Sesión activa',
+      'topbar.session_title': 'Se usa tu sesión iniciada de Warhammer TV',
+      'settings.title': 'Ajustes',
+      'settings.language': 'Idioma',
+      'settings.theme': 'Tema',
+      'settings.system': 'Sistema',
+      'settings.dark': 'Oscuro',
+      'settings.light': 'Claro',
+      'settings.note': 'Se guarda en este navegador.',
+      'sync.updating': 'Actualizando…',
+      'sync.updated': 'Catálogo actualizado {ago}',
+      'sync.no_connection': 'No se pudo conectar con Warhammer TV',
+      'auto.score_summary': 'Banda sonora original de {title}, disponible para escuchar en Warhammer TV.',
+      'boot.loading': 'Cargando tu biblioteca…',
+      'boot.preparing': 'Preparando tu biblioteca…',
+      'boot.gathering': 'Reuniendo series y novedades…',
+      'boot.syncing': 'Sincronizando series… {done}/{total}',
+      'boot.syncing_zero': 'Preparando catálogo…',
+      'boot.saving': 'Guardando catálogo…',
+      'boot.ready': '¡Listo!',
+      'boot.note':
+        'Se usa tu sesión de Warhammer TV y el reproductor oficial. La primera vez se descarga el catálogo de series (unos segundos); después queda en caché local.',
+      'boot.error': 'No se pudo cargar el catálogo. Comprueba tu conexión e inténtalo de nuevo.',
+      'boot.retry': 'Reintentar',
+      'boot.retrying': 'Reintentando…',
+      'time.now': 'ahora mismo',
+      'time.min': 'hace {n} min',
+      'time.hour': 'hace {n} h',
+      'time.day': 'hace 1 día',
+      'time.days': 'hace {n} días',
+      'cat.animations.name': 'Animaciones',
+      'cat.animations.label': 'Animación',
+      'cat.animations.blurb': 'Series animadas originales de Warhammer+',
+      'cat.painting.name': 'Pintura y modelismo',
+      'cat.painting.label': 'Pintura',
+      'cat.painting.blurb': 'Masterclass, técnicas, proyectos y hobby',
+      'cat.battles.name': 'Batallas y partidas',
+      'cat.battles.label': 'Batalla',
+      'cat.battles.blurb': 'Battle Reports, tácticas y campañas de mesa',
+      'cat.lore.name': 'Lore y libros',
+      'cat.lore.label': 'Lore',
+      'cat.lore.blurb': 'Historia, personajes y Black Library',
+      'cat.shows.name': 'Charlas y programas',
+      'cat.shows.label': 'Programa',
+      'cat.shows.blurb': 'Talk shows, concursos y detrás de las cámaras',
+      'cat.scores.name': 'Bandas sonoras',
+      'cat.scores.label': 'Banda sonora',
+      'cat.scores.blurb': 'Scores originales de las animaciones',
+      'row.new_releases': 'Nuevos estrenos',
+      'row.top10': 'Top 10 de la semana',
+      'row.exclusive': 'Exclusivos Warhammer+',
+      'row.animations': 'Animaciones originales',
+      'row.animation_eps': 'Episodios de animación',
+      'row.talks': 'Charlas y programas',
+      'row.free': 'Gratis para todos',
+      'row.trailers': 'Tráilers cinematográficos',
+      'common.free': 'Gratis',
+      'common.resume': 'Reanudar',
+      'common.play': 'Reproducir',
+      'common.episode': 'Episodio',
+      'common.special': 'Especial',
+      'common.seasons_one': '1 temporada',
+      'common.seasons_many': '{n} temporadas',
+      'common.episodes_one': '1 episodio',
+      'common.episodes_many': '{n} episodios',
+      'common.season_n': 'Temporada {n}',
+      'common.browse_series': 'Explorar series',
+      'common.view_all': 'Ver todo',
+      'common.view_category': 'Ver categoría',
+      'common.more_from': 'Más de {name}',
+      'common.count_series_one': '1 serie',
+      'common.count_series_many': '{n} series',
+      'common.suggestion_meta': '{n} series · {blurb}',
+      'common.category_fallback': 'Serie',
+      'watch.pct': '{pct}% visto',
+      'watch.left': 'quedan ~{time}',
+      'watch.pct_left': '{pct}% visto · quedan ~{time}',
+      'status.in_progress': 'En curso · {pct}%',
+      'status.watched': 'Visto',
+      'hero.continue': 'Continuar viendo',
+      'hero.featured': 'Destacado',
+      'hero.resume': 'Reanudar · {pct}%',
+      'hero.watch_show': 'Ver serie',
+      'hero.play_first': 'Reproducir E1',
+      'aria.play_title': 'Reproducir {title}',
+      'aria.scroll_left': 'Desplazar a la izquierda',
+      'aria.scroll_right': 'Desplazar a la derecha',
+      'shows.eyebrow': 'Catálogo',
+      'shows.all_title': 'Todas las series',
+      'shows.sub_all':
+        '{total} títulos organizados en {cats} categorías: animaciones, pintura, batallas, lore, programas y bandas sonoras.',
+      'shows.filter_placeholder': 'Filtrar por título…',
+      'shows.filter_aria': 'Filtrar series',
+      'shows.sort_aria': 'Ordenar series',
+      'shows.sort_az': 'Orden A–Z',
+      'shows.sort_year': 'Más recientes',
+      'shows.sort_eps': 'Más episodios',
+      'shows.chip_all': 'Todas',
+      'shows.empty': 'No hay series que coincidan con el filtro.',
+      'show.back': 'Series',
+      'show.notfound_title': 'No encontramos esta serie',
+      'show.notfound_text': 'Puede que ya no esté disponible en el catálogo de Warhammer TV.',
+      'show.all_series': 'Ver todas las series',
+      'show.resume_btn': 'Reanudar {se} · {pct}%',
+      'show.start_over': 'Empezar desde el principio',
+      'show.play_btn': 'Reproducir {se}',
+      'show.no_eps': 'Sin episodios disponibles',
+      'show.unavailable': 'No disponible',
+      'show.included': 'Incluido con Warhammer+',
+      'show.episodes': 'Episodios',
+      'show.no_eps_series': 'Esta serie todavía no tiene episodios disponibles en Warhammer TV.',
+      'show.no_eps_season': 'No hay episodios disponibles en esta temporada.',
+      'show.seasons_aria': 'Temporadas',
+      'search.eyebrow': 'Búsqueda',
+      'search.title': '¿Qué te apetece ver?',
+      'search.subtitle_html':
+        'Busca por título, personaje, tema o categoría. Prueba con <em>astartes</em>, <em>pintura</em>, <em>battle report</em>, <em>lore</em> o <em>blacktalon</em>.',
+      'search.results_html': 'Resultados para “{q}”: <strong>{series}</strong> series y <strong>{episodes}</strong> episodios',
+      'search.no_results': 'Sin resultados para “{q}”',
+      'search.none_title': 'Nada por aquí…',
+      'search.none_text': 'Prueba con otro título, personaje o categoría. También puedes explorar todas las series del catálogo.',
+      'search.series_heading': 'Series',
+      'search.episodes_heading': 'Episodios',
+      'list.eyebrow': 'Tu colección',
+      'list.title': 'Mi lista',
+      'list.sub_one': '1 serie guardada en Warhammer TV.',
+      'list.sub_many': '{n} series guardadas en Warhammer TV.',
+      'list.sub_empty': 'Aquí aparecerán las series que marques como favoritas en Warhammer TV.',
+      'list.empty_title': 'Tu lista está vacía',
+      'list.empty_text': 'Marca series con el corazón en la web de Warhammer TV y aparecerán aquí automáticamente.',
+      'continue.eyebrow': 'Tu progreso',
+      'continue.title': 'Continuar viendo',
+      'continue.sub_active': 'Retoma justo donde lo dejaste.',
+      'continue.sub_empty': 'Cuando empieces a ver algo, aparecerá aquí para retomarlo fácilmente.',
+      'continue.empty_title': 'No tienes nada a medias',
+      'continue.empty_text': 'Explora el catálogo y empieza por cualquier serie o episodio.',
+      'player.library': 'Biblioteca',
+      'player.episodes': 'Episodios',
+    },
+    en: {
+      'nav.explore': 'Explore',
+      'nav.home': 'Home',
+      'nav.shows': 'Series',
+      'nav.continue': 'Continue watching',
+      'nav.list': 'My list',
+      'nav.categories': 'Categories',
+      'nav.sync': 'Refresh catalog',
+      'nav.native': 'View original site',
+      'nav.label': 'Main navigation',
+      'nav.open_menu': 'Open menu',
+      'nav.brand_home': 'WHTV Facelift, home',
+      'native.reactivate': 'Enable Facelift',
+      'topbar.search_placeholder': 'Search series, episodes, topics…',
+      'topbar.search_aria': 'Search the catalog',
+      'topbar.session': 'Session active',
+      'topbar.session_title': 'Uses your signed-in Warhammer TV session',
+      'settings.title': 'Settings',
+      'settings.language': 'Language',
+      'settings.theme': 'Theme',
+      'settings.system': 'System',
+      'settings.dark': 'Dark',
+      'settings.light': 'Light',
+      'settings.note': 'Saved in this browser.',
+      'sync.updating': 'Updating…',
+      'sync.updated': 'Catalog updated {ago}',
+      'sync.no_connection': "Couldn't connect to Warhammer TV",
+      'auto.score_summary': 'Original score from {title}, available to listen to on Warhammer TV.',
+      'boot.loading': 'Loading your library…',
+      'boot.preparing': 'Preparing your library…',
+      'boot.gathering': 'Gathering shows and releases…',
+      'boot.syncing': 'Syncing series… {done}/{total}',
+      'boot.syncing_zero': 'Preparing catalog…',
+      'boot.saving': 'Saving catalog…',
+      'boot.ready': 'Ready!',
+      'boot.note':
+        'Uses your Warhammer TV session and the official player. The first time the series catalog is downloaded (a few seconds); after that it stays cached locally.',
+      'boot.error': "Couldn't load the catalog. Check your connection and try again.",
+      'boot.retry': 'Retry',
+      'boot.retrying': 'Retrying…',
+      'time.now': 'just now',
+      'time.min': '{n} min ago',
+      'time.hour': '{n} h ago',
+      'time.day': '1 day ago',
+      'time.days': '{n} days ago',
+      'cat.animations.name': 'Animation',
+      'cat.animations.label': 'Animation',
+      'cat.animations.blurb': 'Original animated series from Warhammer+',
+      'cat.painting.name': 'Painting & hobby',
+      'cat.painting.label': 'Painting',
+      'cat.painting.blurb': 'Masterclasses, techniques, projects and hobby',
+      'cat.battles.name': 'Battles & tabletop',
+      'cat.battles.label': 'Battle',
+      'cat.battles.blurb': 'Battle Reports, tabletop tactics and campaigns',
+      'cat.lore.name': 'Lore & books',
+      'cat.lore.label': 'Lore',
+      'cat.lore.blurb': 'History, characters and Black Library',
+      'cat.shows.name': 'Talk shows',
+      'cat.shows.label': 'Show',
+      'cat.shows.blurb': 'Talk shows, quizzes and behind the scenes',
+      'cat.scores.name': 'Soundtracks',
+      'cat.scores.label': 'Soundtrack',
+      'cat.scores.blurb': 'Original scores from the animations',
+      'row.new_releases': 'New releases',
+      'row.top10': 'Top 10 this week',
+      'row.exclusive': 'Exclusive Warhammer+',
+      'row.animations': 'Original animations',
+      'row.animation_eps': 'Animation episodes',
+      'row.talks': 'Talk shows & more',
+      'row.free': 'Free to watch',
+      'row.trailers': 'Cinematic trailers',
+      'common.free': 'Free',
+      'common.resume': 'Resume',
+      'common.play': 'Play',
+      'common.episode': 'Episode',
+      'common.special': 'Special',
+      'common.seasons_one': '1 season',
+      'common.seasons_many': '{n} seasons',
+      'common.episodes_one': '1 episode',
+      'common.episodes_many': '{n} episodes',
+      'common.season_n': 'Season {n}',
+      'common.browse_series': 'Browse series',
+      'common.view_all': 'View all',
+      'common.view_category': 'View category',
+      'common.more_from': 'More in {name}',
+      'common.count_series_one': '1 series',
+      'common.count_series_many': '{n} series',
+      'common.suggestion_meta': '{n} series · {blurb}',
+      'common.category_fallback': 'Series',
+      'watch.pct': '{pct}% watched',
+      'watch.left': '~{time} left',
+      'watch.pct_left': '{pct}% watched · ~{time} left',
+      'status.in_progress': 'In progress · {pct}%',
+      'status.watched': 'Watched',
+      'hero.continue': 'Continue watching',
+      'hero.featured': 'Featured',
+      'hero.resume': 'Resume · {pct}%',
+      'hero.watch_show': 'View series',
+      'hero.play_first': 'Play E1',
+      'aria.play_title': 'Play {title}',
+      'aria.scroll_left': 'Scroll left',
+      'aria.scroll_right': 'Scroll right',
+      'shows.eyebrow': 'Catalog',
+      'shows.all_title': 'All series',
+      'shows.sub_all': '{total} titles organized in {cats} categories: animation, painting, battles, lore, talk shows and soundtracks.',
+      'shows.filter_placeholder': 'Filter by title…',
+      'shows.filter_aria': 'Filter series',
+      'shows.sort_aria': 'Sort series',
+      'shows.sort_az': 'Sort A–Z',
+      'shows.sort_year': 'Newest',
+      'shows.sort_eps': 'Most episodes',
+      'shows.chip_all': 'All',
+      'shows.empty': 'No series match this filter.',
+      'show.back': 'Series',
+      'show.notfound_title': 'Series not found',
+      'show.notfound_text': 'It may no longer be available in the Warhammer TV catalog.',
+      'show.all_series': 'Browse all series',
+      'show.resume_btn': 'Resume {se} · {pct}%',
+      'show.start_over': 'Start from the beginning',
+      'show.play_btn': 'Play {se}',
+      'show.no_eps': 'No episodes available',
+      'show.unavailable': 'Unavailable',
+      'show.included': 'Included with Warhammer+',
+      'show.episodes': 'Episodes',
+      'show.no_eps_series': 'This series has no episodes available on Warhammer TV yet.',
+      'show.no_eps_season': 'No episodes available in this season.',
+      'show.seasons_aria': 'Seasons',
+      'search.eyebrow': 'Search',
+      'search.title': 'What do you feel like watching?',
+      'search.subtitle_html':
+        'Search by title, character, topic or category. Try <em>astartes</em>, <em>painting</em>, <em>battle report</em>, <em>lore</em> or <em>blacktalon</em>.',
+      'search.results_html': 'Results for “{q}”: <strong>{series}</strong> series and <strong>{episodes}</strong> episodes',
+      'search.no_results': 'No results for “{q}”',
+      'search.none_title': 'Nothing here…',
+      'search.none_text': 'Try another title, character or category. You can also browse all series in the catalog.',
+      'search.series_heading': 'Series',
+      'search.episodes_heading': 'Episodes',
+      'list.eyebrow': 'Your collection',
+      'list.title': 'My list',
+      'list.sub_one': '1 series saved on Warhammer TV.',
+      'list.sub_many': '{n} series saved on Warhammer TV.',
+      'list.sub_empty': 'Series you mark as favorites on Warhammer TV will appear here.',
+      'list.empty_title': 'Your list is empty',
+      'list.empty_text': 'Mark series with the heart on the Warhammer TV site and they will show up here automatically.',
+      'continue.eyebrow': 'Your progress',
+      'continue.title': 'Continue watching',
+      'continue.sub_active': 'Pick up right where you left off.',
+      'continue.sub_empty': 'When you start watching something, it will appear here so you can pick it up easily.',
+      'continue.empty_title': 'Nothing in progress',
+      'continue.empty_text': 'Explore the catalog and start with any series or episode.',
+      'player.library': 'Library',
+      'player.episodes': 'Episodes',
+    },
+  };
+
+  function t(key, vars) {
+    const dict = I18N[LANG] || I18N.es;
+    let text = dict[key] != null ? dict[key] : I18N.es[key] != null ? I18N.es[key] : key;
+    if (vars) {
+      for (const k of Object.keys(vars)) text = text.split('{' + k + '}').join(String(vars[k]));
+    }
+    return text;
+  }
+
+  function plural(count, oneKey, manyKey) {
+    return t(count === 1 ? oneKey : manyKey, { n: count });
+  }
+
+  function seCode(seasonNumber, epPos) {
+    return (LANG === 'es' ? 'T' : 'S') + seasonNumber + ' E' + epPos;
+  }
+
+  function sCode(seasonNumber) {
+    return (LANG === 'es' ? 'T' : 'S') + seasonNumber;
+  }
+
+  function seriesCountLabel(n) {
+    return n === 1 ? t('common.count_series_one') : t('common.count_series_many', { n });
+  }
+
+  const CATEGORY_DEFS = [
     {
       id: 'animations',
-      name: 'Animaciones',
-      label: 'Animación',
       icon: 'star',
-      blurb: 'Series animadas originales de Warhammer+',
       keywords: 'animation animated animacion animaciones anime original',
     },
     {
       id: 'painting',
-      name: 'Pintura y modelismo',
-      label: 'Pintura',
       icon: 'brush',
-      blurb: 'Masterclass, técnicas, proyectos y hobby',
       keywords: 'painting paint hobby modelismo pintura miniatures masterclass colour color conversion',
     },
     {
       id: 'battles',
-      name: 'Batallas y partidas',
-      label: 'Batalla',
       icon: 'dice',
-      blurb: 'Battle Reports, tácticas y campañas de mesa',
       keywords: 'battle report gaming game batallas partidas tabletop campaign arena',
     },
     {
       id: 'lore',
-      name: 'Lore y libros',
-      label: 'Lore',
       icon: 'book',
-      blurb: 'Historia, personajes y Black Library',
       keywords: 'lore books reading black library novel historia libros autores',
     },
     {
       id: 'shows',
-      name: 'Charlas y programas',
-      label: 'Programa',
       icon: 'mic',
-      blurb: 'Talk shows, concursos y detrás de las cámaras',
       keywords: 'talk show podcast trivia quiz entrevistas programas trailers',
     },
     {
       id: 'scores',
-      name: 'Bandas sonoras',
-      label: 'Banda sonora',
       icon: 'music',
-      blurb: 'Scores originales de las animaciones',
       keywords: 'score soundtrack music banda sonora original score tracks',
     },
   ];
-  const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+  let CATEGORIES = [];
+  let CATEGORY_BY_ID = {};
+
+  function rebuildCategories() {
+    CATEGORIES = CATEGORY_DEFS.map((c) => ({
+      ...c,
+      name: t('cat.' + c.id + '.name'),
+      label: t('cat.' + c.id + '.label'),
+      blurb: t('cat.' + c.id + '.blurb'),
+    }));
+    CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+  }
+  rebuildCategories();
 
   const SERIES_CATEGORY = {
     // Animations
@@ -183,14 +562,14 @@
   };
 
   const HOME_PLAYLISTS = [
-    { pid: 4, title: 'Nuevos estrenos' },
-    { pid: 51, title: 'Top 10 de la semana' },
-    { pid: 6, title: 'Exclusivos Warhammer+' },
-    { pid: 34, title: 'Animaciones originales' },
-    { pid: 43, title: 'Episodios de animación' },
-    { pid: 13, title: 'Charlas y programas' },
-    { pid: 19, title: 'Gratis para todos' },
-    { pid: 20, title: 'Tráilers cinematográficos' },
+    { pid: 4, key: 'row.new_releases' },
+    { pid: 51, key: 'row.top10' },
+    { pid: 6, key: 'row.exclusive' },
+    { pid: 34, key: 'row.animations' },
+    { pid: 43, key: 'row.animation_eps' },
+    { pid: 13, key: 'row.talks' },
+    { pid: 19, key: 'row.free' },
+    { pid: 20, key: 'row.trailers' },
   ].map((f) => ({
     ...f,
     url:
@@ -251,15 +630,15 @@
   }
 
   function timeAgo(ts) {
-    if (!ts) return 'hace un momento';
+    if (!ts) return t('time.now');
     const diff = Date.now() - ts;
-    if (diff < 60000) return 'ahora mismo';
+    if (diff < 60000) return t('time.now');
     const min = Math.round(diff / 60000);
-    if (min < 60) return 'hace ' + min + ' min';
+    if (min < 60) return t('time.min', { n: min });
     const h = Math.round(min / 60);
-    if (h < 24) return 'hace ' + h + ' h';
+    if (h < 24) return t('time.hour', { n: h });
     const d = Math.round(h / 24);
-    return d === 1 ? 'hace 1 día' : 'hace ' + d + ' días';
+    return d === 1 ? t('time.day') : t('time.days', { n: d });
   }
 
   /* ---------------------------------------------------------------- */
@@ -303,6 +682,16 @@
     arrowLeft: svg('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>', 15),
     menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 19),
     close: svg('<path d="m6 6 12 12M18 6 6 18"/>', 12),
+    settings: svg(
+      '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09A1.7 1.7 0 0 0 10.13 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/>',
+      18,
+    ),
+    sun: svg(
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      13,
+    ),
+    moon: svg('<path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2z"/>', 13),
+    monitor: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>', 13),
   };
 
   /* ---------------------------------------------------------------- */
@@ -446,12 +835,10 @@
 
   function autoSummary(series) {
     const label = CATEGORY_BY_ID[SERIES_CATEGORY[series.id] || ''] || null;
-    if (label && label.id === 'scores')
-      return (
-        'Banda sonora original de ' +
-        series.title.replace(/\s*[-–—]?\s*original score\s*$/i, '') +
-        ', disponible para escuchar en Warhammer TV.'
-      );
+    if (label && label.id === 'scores') {
+      const title = series.title.replace(/\s*[-–—]?\s*original score\s*$/i, '');
+      return t('auto.score_summary', { title });
+    }
     return '';
   }
 
@@ -597,6 +984,7 @@
   let sh = null; // shadow root
   const cleanups = [];
   let searchTimer = null;
+  let searchInputEl = null;
 
   /* ---------------------------------------------------------------- */
   /* Sync                                                              */
@@ -617,7 +1005,7 @@
     Object.assign(state.syncMeta, patch);
     updateSyncMeta();
     if (state.bootActive && typeof state.onBootProgress === 'function') {
-      state.onBootProgress(state.syncMeta.phase || 'Preparando tu biblioteca…', state.syncMeta.pct || 0);
+      state.onBootProgress(state.syncMeta.phase || t('boot.preparing'), state.syncMeta.pct || 0);
     }
   }
 
@@ -625,7 +1013,7 @@
     const options = opts || {};
     if (state.syncPromise) return state.syncPromise;
     state.syncing = true;
-    setSyncMeta({ label: 'Actualizando catálogo', done: 0, total: 0, phase: 'Reuniendo series y novedades…', pct: 4 });
+    setSyncMeta({ label: t('nav.sync'), done: 0, total: 0, phase: t('boot.gathering'), pct: 4 });
     updateSyncMeta();
 
     state.syncPromise = (async () => {
@@ -646,7 +1034,7 @@
               try {
                 const j = await fetchFeed(f.url, true);
                 const entries = (j.entry || []).map(normalizePlaylistEntry);
-                if (entries.length) next.playlists[f.pid] = { title: f.title, entries };
+                if (entries.length) next.playlists[f.pid] = { title: t(f.key), entries };
               } catch (e) {}
             })(),
           );
@@ -669,7 +1057,7 @@
         );
         const settled = await Promise.allSettled(jobs);
         const okCount = settled.filter((x) => x.status === 'fulfilled').length;
-        if (!okCount && !Object.keys(next.series).length) throw new Error('No se pudo conectar con Warhammer TV');
+        if (!okCount && !Object.keys(next.series).length) throw new Error(t('sync.no_connection'));
         next.user.updatedAt = Date.now();
 
         const ids = new Set(SEED_SERIES);
@@ -689,8 +1077,8 @@
         const total = toSync.length;
         const computePct = () => (total ? 8 + Math.round((done / total) * 86) : 94);
         setSyncMeta({
-          label: 'Sincronizando series',
-          phase: total ? 'Sincronizando series… 0/' + total : 'Preparando catálogo…',
+          label: t('nav.sync'),
+          phase: total ? t('boot.syncing', { done: 0, total }) : t('boot.syncing_zero'),
           done: 0,
           total,
           pct: total ? 8 : 94,
@@ -706,16 +1094,16 @@
           }
           done++;
           if (!state.dead) {
-            setSyncMeta({ phase: 'Sincronizando series… ' + done + '/' + total, done, total, pct: computePct() });
+            setSyncMeta({ phase: t('boot.syncing', { done, total }), done, total, pct: computePct() });
           }
         });
 
         for (const k of Object.keys(next.series)) if (!next.series[k]) delete next.series[k];
         next.builtAt = Date.now();
-        setSyncMeta({ phase: 'Guardando catálogo…', pct: 97 });
+        setSyncMeta({ phase: t('boot.saving'), pct: 97 });
         state.catalog = next;
         await idbSet(CACHE_KEY, next);
-        setSyncMeta({ phase: '¡Listo!', pct: 100 });
+        setSyncMeta({ phase: t('boot.ready'), pct: 100 });
         return next;
       } finally {
         state.syncing = false;
@@ -915,13 +1303,17 @@
   function rowScroll(inner) {
     return (
       '<div class="row-scroll">' +
-      '<button class="row-arrow left" type="button" data-scroll="-1" aria-label="Desplazar a la izquierda">' +
+      '<button class="row-arrow left" type="button" data-scroll="-1" aria-label="' +
+      esc(t('aria.scroll_left')) +
+      '">' +
       ICONS.chevronLeft +
       '</button>' +
       '<div class="row-track">' +
       inner +
       '</div>' +
-      '<button class="row-arrow right" type="button" data-scroll="1" aria-label="Desplazar a la derecha">' +
+      '<button class="row-arrow right" type="button" data-scroll="1" aria-label="' +
+      esc(t('aria.scroll_right')) +
+      '">' +
       ICONS.chevronRight +
       '</button>' +
       '</div>'
@@ -934,7 +1326,7 @@
       '<div class="row-head"><h2 class="row-title">' +
       esc(title) +
       '</h2>' +
-      (moreHref ? '<a class="row-more" href="' + moreHref + '">' + esc(moreLabel || 'Ver todo') + ' →</a>' : '') +
+      (moreHref ? '<a class="row-more" href="' + moreHref + '">' + esc(moreLabel || t('common.view_all')) + ' →</a>' : '') +
       '</div>' +
       rowScroll(inner) +
       '</section>'
@@ -946,11 +1338,11 @@
     const img = (s.imgs && (s.imgs.poster || s.imgs.backdrop)) || '';
     const metaBits = [];
     if (validYear(s.year)) metaBits.push(validYear(s.year));
-    if (s.seasonCount > 1) metaBits.push(s.seasonCount + ' temporadas');
-    else if (s.episodeCount) metaBits.push(s.episodeCount + ' episodios');
+    if (s.seasonCount > 1) metaBits.push(t('common.seasons_many', { n: s.seasonCount }));
+    else if (s.episodeCount) metaBits.push(t('common.episodes_many', { n: s.episodeCount }));
     const plainMeta = metaBits.join(' · ');
     const metaHtml = resume
-      ? '<div class="card-meta is-progress">En curso · ' + pctOf(resume.progress) + '%</div>'
+      ? '<div class="card-meta is-progress">' + esc(t('status.in_progress', { pct: pctOf(resume.progress) })) + '</div>'
       : plainMeta
         ? '<div class="card-meta">' + esc(plainMeta) + '</div>'
         : '';
@@ -1004,17 +1396,19 @@
       '</span>' +
       (img ? '<img loading="lazy" src="' + esc(img) + '" alt="">' : '') +
       (badge ? '<span class="card-badge">' + esc(badge) + '</span>' : '') +
-      (opt.free ? '<span class="card-free">Gratis</span>' : '') +
+      (opt.free ? '<span class="card-free">' + esc(t('common.free')) + '</span>' : '') +
       (cover ? '<a class="card-cover-link" href="' + esc(cover) + '" aria-label="' + esc(title) + '"></a>' : '') +
-      (cw ? '<span class="cw-shade"></span><span class="cw-cta">' + ICONS.playSmall + '<span>Reanudar</span></span>' : '') +
+      (cw
+        ? '<span class="cw-shade"></span><span class="cw-cta">' + ICONS.playSmall + '<span>' + esc(t('common.resume')) + '</span></span>'
+        : '') +
       (progress > 0
         ? '<div class="' + (cw ? 'cw-bar' : 'card-progress') + '"><span style="width:' + pctOf(progress) + '%"></span></div>'
         : '') +
       (showPlayFab
         ? '<button class="play-fab" type="button" data-play="' +
           esc(play) +
-          '" aria-label="Reproducir ' +
-          esc(title) +
+          '" aria-label="' +
+          esc(t('aria.play_title', { title })) +
           '">' +
           ICONS.play +
           '</button>'
@@ -1037,15 +1431,15 @@
     const ep = c.ep;
     const hit = ep && s ? state.epIndex.get(ep.id) : null;
     const img = (s && (s.imgs.backdrop || s.imgs.banner)) || (ep && ep.img) || '';
-    const title = (ep && ep.title) || e.title || (s ? s.title : 'Continuar viendo');
+    const title = (ep && ep.title) || e.title || (s ? s.title : t('hero.continue'));
     const meta = s
-      ? [s.title, hit ? 'T' + hit.season.number + ' E' + ep._pos : ''].filter(Boolean).join(' · ')
+      ? [s.title, hit ? seCode(hit.season.number, ep._pos) : ''].filter(Boolean).join(' · ')
       : e.type === 'episodes'
-        ? 'Episodio'
+        ? t('common.episode')
         : '';
     const len = Number(e.length) || Number(ep && ep.length) || 0;
-    const rem = len ? ' · quedan ~' + fmtMin(Math.max(1, Math.round(len * (1 - c.progress)))) : '';
-    const sub = pctOf(c.progress) + '% visto' + rem;
+    const pct = pctOf(c.progress);
+    const sub = len ? t('watch.pct_left', { pct, time: fmtMin(Math.max(1, Math.round(len * (1 - c.progress)))) }) : t('watch.pct', { pct });
     const play = playUrl(e.webLink || (ep && ep.webLink) || '');
     const href = s ? '#/show/' + s.id + (hit ? '?t=' + hit.season.index : '') : '';
     return cardWide({
@@ -1072,12 +1466,12 @@
     const play = playUrl(e.webLink || (ep && ep.webLink) || '');
     if (!href && !play) return '';
     const subBits = [];
-    if (hit) subBits.push('T' + hit.season.number + ' E' + ep._pos);
+    if (hit) subBits.push(seCode(hit.season.number, ep._pos));
     if (e.length) subBits.push(fmtMin(e.length));
     return cardWide({
       img: e.img || (ep && ep.img) || (series && series.imgs.backdrop) || '',
       title,
-      meta: series ? series.title : e.type === 'movies' ? 'Especial' : '',
+      meta: series ? series.title : e.type === 'movies' ? t('common.special') : '',
       sub: subBits.join(' · '),
       href,
       play,
@@ -1112,18 +1506,18 @@
     const img = ep.img || (series && series.imgs && (series.imgs.backdrop || series.imgs.banner)) || '';
     const metaBits = [];
     if (o.showSeries && series) metaBits.push({ html: '<span class="ep-series">' + esc(series.title) + '</span>' });
-    if (o.showSeries && hitSeason) metaBits.push('T' + hitSeason.number + ' E' + ep._pos);
+    if (o.showSeries && hitSeason) metaBits.push(seCode(hitSeason.number, ep._pos));
     if (ep.length) metaBits.push(fmtMin(ep.length));
     if (ep.age) metaBits.push(ep.age);
     if (validYear(ep.year)) metaBits.push(validYear(ep.year));
-    if (ep.free) metaBits.push('Gratis');
+    if (ep.free) metaBits.push(t('common.free'));
     const metaHtml = metaBits.map((b) => (typeof b === 'string' ? '<span>' + esc(b) + '</span>' : b.html)).join('<span>·</span>');
     const badge = inProgress
-      ? '<span class="ep-badge">En curso · ' + pctOf(pr.progress) + '%</span>'
+      ? '<span class="ep-badge">' + esc(t('status.in_progress', { pct: pctOf(pr.progress) })) + '</span>'
       : isDone
-        ? '<span class="ep-badge ep-badge--done">Visto</span>'
+        ? '<span class="ep-badge ep-badge--done">' + esc(t('status.watched')) + '</span>'
         : '';
-    const cta = inProgress ? 'Reanudar' : 'Reproducir';
+    const cta = inProgress ? t('common.resume') : t('common.play');
     const inner =
       (o.compact ? '' : '<span class="ep-num">' + pad2(ep._pos) + '</span>') +
       '<div class="ep-thumb">' +
@@ -1167,15 +1561,16 @@
       const ep = cw.ep;
       const entry = cw.entry;
       const img = (s && (s.imgs.backdrop || s.imgs.banner)) || (ep && ep.img) || '';
-      const title = s ? s.title : entry.title || 'Continuar viendo';
+      const title = s ? s.title : entry.title || t('hero.continue');
       const pct = pctOf(cw.progress);
       const play = playUrl(entry.webLink || (ep && ep.webLink) || '');
       const hit = ep && s ? state.epIndex.get(ep.id) : null;
       const sub = (ep && ep.summary) || '';
       const len = Number(entry.length) || Number(ep && ep.length) || 0;
-      const remain = len ? 'quedan ~' + fmtMin(Math.max(1, Math.round(len * (1 - cw.progress)))) : '';
+      const timeLeft = len ? fmtMin(Math.max(1, Math.round(len * (1 - cw.progress)))) : '';
+      const progressText = timeLeft ? t('watch.pct_left', { pct, time: timeLeft }) : t('watch.pct', { pct });
       const chips = [];
-      if (hit) chips.push('<span class="meta-chip">T' + hit.season.number + ' E' + ep._pos + '</span>');
+      if (hit) chips.push('<span class="meta-chip">' + esc(seCode(hit.season.number, ep._pos)) + '</span>');
       if (ep && ep.title) chips.push('<span class="meta-chip">' + esc(ep.title) + '</span>');
       if (len) chips.push('<span class="meta-chip">' + esc(fmtMin(len)) + '</span>');
       if (ep && ep.age) chips.push('<span class="meta-chip">' + esc(ep.age) + '</span>');
@@ -1185,7 +1580,8 @@
         (img ? "background-image:url('" + esc(img) + "')" : '') +
         '">' +
         '<div class="hero-content">' +
-        '<div class="eyebrow">Continuar viendo' +
+        '<div class="eyebrow">' +
+        esc(t('hero.continue')) +
         (catLabel ? ' · ' + esc(catLabel) : '') +
         '</div>' +
         '<h1 class="hero-title">' +
@@ -1194,15 +1590,15 @@
         (sub ? '<p class="hero-sub">' + esc(sub) + '</p>' : '') +
         (chips.length ? '<div class="hero-meta">' + chips.join('') + '</div>' : '') +
         '<div class="hero-actions">' +
-        (play ? '<a class="btn btn-primary" href="' + esc(play) + '">' + ICONS.play + '<span>Reanudar · ' + pct + '%</span></a>' : '') +
-        (s ? '<a class="btn btn-ghost" href="#/show/' + esc(s.id) + '">Ver serie</a>' : '') +
+        (play
+          ? '<a class="btn btn-primary" href="' + esc(play) + '">' + ICONS.play + '<span>' + esc(t('hero.resume', { pct })) + '</span></a>'
+          : '') +
+        (s ? '<a class="btn btn-ghost" href="#/show/' + esc(s.id) + '">' + esc(t('hero.watch_show')) + '</a>' : '') +
         '</div>' +
         '<div class="hero-progress"><div class="bar"><span style="width:' +
         pct +
         '%"></span></div><span class="txt">' +
-        pct +
-        '% visto' +
-        (remain ? ' · ' + esc(remain) : '') +
+        esc(progressText) +
         '</span></div>' +
         '</div>' +
         '</section>'
@@ -1224,15 +1620,20 @@
     if (validYear(feat.year)) chips.push('<span class="meta-chip">' + esc(validYear(feat.year)) + '</span>');
     if (feat.age) chips.push('<span class="meta-chip">' + esc(feat.age) + '</span>');
     chips.push(
-      '<span class="meta-chip">' + (feat.seasonCount > 1 ? feat.seasonCount + ' temporadas' : feat.episodeCount + ' episodios') + '</span>',
+      '<span class="meta-chip">' +
+        esc(
+          feat.seasonCount > 1 ? t('common.seasons_many', { n: feat.seasonCount }) : t('common.episodes_many', { n: feat.episodeCount }),
+        ) +
+        '</span>',
     );
-    if (feat.free) chips.push('<span class="meta-chip meta-chip--gold">Gratis</span>');
+    if (feat.free) chips.push('<span class="meta-chip meta-chip--gold">' + esc(t('common.free')) + '</span>');
     return (
       '<section class="hero" style="' +
       (img ? "background-image:url('" + esc(img) + "')" : '') +
       '">' +
       '<div class="hero-content">' +
-      '<div class="eyebrow">Destacado' +
+      '<div class="eyebrow">' +
+      esc(t('hero.featured')) +
       (cat ? ' · ' + esc(cat.label) : '') +
       '</div>' +
       '<h1 class="hero-title">' +
@@ -1247,8 +1648,10 @@
       esc(feat.id) +
       '">' +
       ICONS.play +
-      '<span>Ver serie</span></a>' +
-      (play ? '<a class="btn btn-ghost" href="' + esc(play) + '">Reproducir E1</a>' : '') +
+      '<span>' +
+      esc(t('hero.watch_show')) +
+      '</span></a>' +
+      (play ? '<a class="btn btn-ghost" href="' + esc(play) + '">' + esc(t('hero.play_first')) + '</a>' : '') +
       '</div>' +
       '</div>' +
       '</section>'
@@ -1258,15 +1661,15 @@
   function viewHome() {
     const parts = [buildHero()];
     if (state.cw.length) {
-      parts.push(rowSection('Continuar viendo', state.cw.map(cwCardHtml).join(''), '#/continue'));
+      parts.push(rowSection(t('nav.continue'), state.cw.map(cwCardHtml).join(''), '#/continue', t('common.view_all')));
     }
     if (state.fav.length) {
-      parts.push(rowSection('Mi lista', state.fav.slice(0, 12).map(cardPoster).join(''), '#/list'));
+      parts.push(rowSection(t('nav.list'), state.fav.slice(0, 12).map(cardPoster).join(''), '#/list', t('common.view_all')));
     }
     for (const f of HOME_PLAYLISTS) {
       const pl = state.catalog.playlists && state.catalog.playlists[f.pid];
       if (!pl || !pl.entries || !pl.entries.length) continue;
-      const row = rowFromPlaylist(f.title, pl.entries);
+      const row = rowFromPlaylist(t(f.key), pl.entries);
       if (row) parts.push(row);
     }
     return parts.join('');
@@ -1300,7 +1703,9 @@
     const chips =
       '<a class="chip-filter ' +
       (!activeCat ? 'is-active' : '') +
-      '" href="#/shows">Todas <span class="n">' +
+      '" href="#/shows">' +
+      esc(t('shows.chip_all')) +
+      ' <span class="n">' +
       total +
       '</span></a>' +
       CATEGORIES.map((x) => {
@@ -1318,33 +1723,42 @@
         );
       }).join('');
     const sub = c
-      ? '<span id="shows-count">' + list.length + ' series</span> · ' + esc(c.blurb)
+      ? '<span id="shows-count">' + esc(seriesCountLabel(list.length)) + '</span> · ' + esc(c.blurb)
       : '<span id="shows-count">' +
-        list.length +
-        ' series</span> · ' +
-        esc(
-          total +
-            ' títulos organizados en ' +
-            CATEGORIES.length +
-            ' categorías: animaciones, pintura, batallas, lore, programas y bandas sonoras.',
-        );
+        esc(seriesCountLabel(list.length)) +
+        '</span> · ' +
+        esc(t('shows.sub_all', { total, cats: CATEGORIES.length }));
     return (
       '<div class="page-head">' +
       '<div class="page-head-main">' +
-      '<div class="eyebrow">Catálogo</div>' +
+      '<div class="eyebrow">' +
+      esc(t('shows.eyebrow')) +
+      '</div>' +
       '<h1 class="page-title">' +
-      (c ? esc(c.name) : 'Todas las series') +
+      (c ? esc(c.name) : esc(t('shows.all_title'))) +
       '</h1>' +
       '<p class="page-sub">' +
       sub +
       '</p>' +
       '</div>' +
       '<div class="page-tools">' +
-      '<input class="tool-input" id="shows-q" type="search" placeholder="Filtrar por título…" autocomplete="off" aria-label="Filtrar series">' +
-      '<select class="tool-select" id="shows-sort" aria-label="Ordenar series">' +
-      '<option value="az">Orden A–Z</option>' +
-      '<option value="year">Más recientes</option>' +
-      '<option value="eps">Más episodios</option>' +
+      '<input class="tool-input" id="shows-q" type="search" placeholder="' +
+      esc(t('shows.filter_placeholder')) +
+      '" autocomplete="off" aria-label="' +
+      esc(t('shows.filter_aria')) +
+      '">' +
+      '<select class="tool-select" id="shows-sort" aria-label="' +
+      esc(t('shows.sort_aria')) +
+      '">' +
+      '<option value="az">' +
+      esc(t('shows.sort_az')) +
+      '</option>' +
+      '<option value="year">' +
+      esc(t('shows.sort_year')) +
+      '</option>' +
+      '<option value="eps">' +
+      esc(t('shows.sort_eps')) +
+      '</option>' +
       '</select>' +
       '</div>' +
       '</div>' +
@@ -1354,7 +1768,7 @@
       '<div class="poster-grid" id="shows-grid">' +
       (list.length
         ? list.map(cardPoster).join('')
-        : '<div class="grid-empty" style="grid-column:1/-1">No hay series que coincidan con el filtro.</div>') +
+        : '<div class="grid-empty" style="grid-column:1/-1">' + esc(t('shows.empty')) + '</div>') +
       '</div>'
     );
   }
@@ -1370,9 +1784,15 @@
     if (!s) {
       return (
         '<div class="empty">' +
-        '<h3>No encontramos esta serie</h3>' +
-        '<p>Puede que ya no esté disponible en el catálogo de Warhammer TV.</p>' +
-        '<a class="btn btn-primary btn-small" href="#/shows">Ver todas las series</a>' +
+        '<h3>' +
+        esc(t('show.notfound_title')) +
+        '</h3>' +
+        '<p>' +
+        esc(t('show.notfound_text')) +
+        '</p>' +
+        '<a class="btn btn-primary btn-small" href="#/shows">' +
+        esc(t('show.all_series')) +
+        '</a>' +
         '</div>'
       );
     }
@@ -1382,7 +1802,7 @@
     if (!seasonIdx || seasonIdx < 1 || seasonIdx > seasons.length) {
       seasonIdx = resume && resume.season ? resume.season.index : 1;
     }
-    const season = seasons[seasonIdx - 1] || { index: 1, number: 1, title: 'Episodios', episodes: [] };
+    const season = seasons[seasonIdx - 1] || { index: 1, number: 1, title: '', episodes: [] };
     const eps = season.episodes || [];
     const cat = CATEGORY_BY_ID[s.category];
     const backdrop = s.imgs.backdrop || s.imgs.banner || s.imgs.thumb || s.imgs.poster || '';
@@ -1399,13 +1819,9 @@
           esc(rurl) +
           '">' +
           ICONS.play +
-          '<span>Reanudar T' +
-          resume.season.number +
-          ' E' +
-          resume.ep._pos +
-          ' · ' +
-          pctOf(resume.progress) +
-          '%</span></a>';
+          '<span>' +
+          esc(t('show.resume_btn', { se: seCode(resume.season.number, resume.ep._pos), pct: pctOf(resume.progress) })) +
+          '</span></a>';
       }
       const fEp = (seasons[0] && seasons[0].episodes && seasons[0].episodes[0]) || null;
       if (fEp && fEp.webLink) {
@@ -1414,7 +1830,9 @@
           esc(playUrl(fEp.webLink)) +
           '">' +
           ICONS.playOutline +
-          '<span>Empezar desde el principio</span></a>';
+          '<span>' +
+          esc(t('show.start_over')) +
+          '</span></a>';
       }
     } else if (firstEp && firstEp.webLink) {
       primary =
@@ -1422,32 +1840,40 @@
         esc(playUrl(firstEp.webLink)) +
         '">' +
         ICONS.play +
-        '<span>Reproducir T' +
-        (seasons[0] ? seasons[0].number : 1) +
-        ' E' +
-        firstEp._pos +
+        '<span>' +
+        esc(t('show.play_btn', { se: seCode(seasons[0] ? seasons[0].number : 1, firstEp._pos) })) +
         '</span></a>';
     } else {
-      primary = '<span class="btn btn-primary is-disabled">' + (allEps.length ? 'No disponible' : 'Sin episodios disponibles') + '</span>';
+      primary = '<span class="btn btn-primary is-disabled">' + esc(allEps.length ? t('show.unavailable') : t('show.no_eps')) + '</span>';
     }
 
     const chips = [];
     if (validYear(s.year)) chips.push('<span class="meta-chip">' + esc(validYear(s.year)) + '</span>');
     if (s.age) chips.push('<span class="meta-chip">' + esc(s.age) + '</span>');
-    chips.push('<span class="meta-chip">' + (s.seasonCount === 1 ? '1 temporada' : s.seasonCount + ' temporadas') + '</span>');
-    chips.push('<span class="meta-chip">' + (s.episodeCount === 1 ? '1 episodio' : s.episodeCount + ' episodios') + '</span>');
-    if (s.free) chips.push('<span class="meta-chip meta-chip--gold">Gratis</span>');
-    else chips.push('<span class="meta-chip meta-chip--gold">Incluido con Warhammer+</span>');
+    chips.push(
+      '<span class="meta-chip">' +
+        esc(s.seasonCount === 1 ? t('common.seasons_one') : t('common.seasons_many', { n: s.seasonCount })) +
+        '</span>',
+    );
+    chips.push(
+      '<span class="meta-chip">' +
+        esc(s.episodeCount === 1 ? t('common.episodes_one') : t('common.episodes_many', { n: s.episodeCount })) +
+        '</span>',
+    );
+    if (s.free) chips.push('<span class="meta-chip meta-chip--gold">' + esc(t('common.free')) + '</span>');
+    else chips.push('<span class="meta-chip meta-chip--gold">' + esc(t('show.included')) + '</span>');
 
     const showTabs = seasons.length > 1 || (seasons.length === 1 && !isGenericSeasonTitle(seasons[0].title));
     const tabsHtml = showTabs
-      ? '<div class="season-tabs" role="tablist" aria-label="Temporadas">' +
+      ? '<div class="season-tabs" role="tablist" aria-label="' +
+        esc(t('show.seasons_aria')) +
+        '">' +
         seasons
           .map((sn) => {
             const custom = !isGenericSeasonTitle(sn.title);
             const label = custom
-              ? '<span class="num">T' + esc(sn.number) + '</span><span>' + esc(sn.title) + '</span>'
-              : '<span>Temporada ' + esc(sn.number) + '</span>';
+              ? '<span class="num">' + esc(sCode(sn.number)) + '</span><span>' + esc(sn.title) + '</span>'
+              : '<span>' + esc(t('common.season_n', { n: sn.number })) + '</span>';
             return (
               '<a class="season-tab ' +
               (sn.index === seasonIdx ? 'is-active' : '') +
@@ -1469,13 +1895,13 @@
           .join('') +
         '</div>'
       : '';
-    const epsCountText = eps.length === 1 ? '1 episodio' : eps.length + ' episodios';
-    const epsHeading = !isGenericSeasonTitle(season.title) && !showTabs ? clean(season.title) : 'Episodios';
+    const epsCountText = plural(eps.length, 'common.episodes_one', 'common.episodes_many');
+    const epsHeading = !isGenericSeasonTitle(season.title) && !showTabs ? clean(season.title) : t('show.episodes');
     const epHtml = !allEps.length
-      ? '<div class="episode-empty">Esta serie todavía no tiene episodios disponibles en Warhammer TV.</div>'
+      ? '<div class="episode-empty">' + esc(t('show.no_eps_series')) + '</div>'
       : eps.length
         ? eps.map((ep) => episodeRowHtml({ ep, series: s, season })).join('')
-        : '<div class="episode-empty">No hay episodios disponibles en esta temporada.</div>';
+        : '<div class="episode-empty">' + esc(t('show.no_eps_season')) + '</div>';
 
     const others = state.seriesList
       .filter((x) => x.id !== s.id && x.category === s.category)
@@ -1483,10 +1909,10 @@
       .slice(0, 12);
     const moreHtml = others.length
       ? rowSection(
-          'Más de ' + (cat ? cat.name : 'Warhammer TV'),
+          t('common.more_from', { name: cat ? cat.name : 'Warhammer TV' }),
           others.map(cardPoster).join(''),
           '#/shows?cat=' + esc(s.category),
-          'Ver categoría',
+          t('common.view_category'),
         )
       : '';
 
@@ -1497,7 +1923,9 @@
       '<div class="show-hero-inner">' +
       '<a class="back-link" href="#/shows">' +
       ICONS.arrowLeft +
-      '<span>Series</span></a>' +
+      '<span>' +
+      esc(t('show.back')) +
+      '</span></a>' +
       '<div class="show-head">' +
       '<div class="show-poster">' +
       '<span class="card-fallback" aria-hidden="true">' +
@@ -1507,7 +1935,7 @@
       '</div>' +
       '<div class="show-info">' +
       '<div class="eyebrow">' +
-      esc(cat ? cat.name : 'Serie') +
+      esc(cat ? cat.name : t('common.category_fallback')) +
       '</div>' +
       '<h1 class="show-title">' +
       esc(s.title) +
@@ -1528,8 +1956,8 @@
       '<div class="episodes-head"><h2>' +
       esc(epsHeading) +
       '</h2><span class="episodes-count">' +
-      (showTabs ? 'T' + season.number + ' · ' : '') +
-      epsCountText +
+      (showTabs ? esc(sCode(season.number)) + ' · ' : '') +
+      esc(epsCountText) +
       '</span></div>' +
       tabsHtml +
       '<div class="episode-list">' +
@@ -1606,9 +2034,15 @@
     if (!query) {
       return (
         '<div class="search-suggest">' +
-        '<div class="eyebrow">Búsqueda</div>' +
-        '<h1 class="page-title">¿Qué te apetece ver?</h1>' +
-        '<p class="page-sub">Busca por título, personaje, tema o categoría. Prueba con <em>astartes</em>, <em>pintura</em>, <em>battle report</em>, <em>lore</em> o <em>blacktalon</em>.</p>' +
+        '<div class="eyebrow">' +
+        esc(t('search.eyebrow')) +
+        '</div>' +
+        '<h1 class="page-title">' +
+        esc(t('search.title')) +
+        '</h1>' +
+        '<p class="page-sub">' +
+        t('search.subtitle_html') +
+        '</p>' +
         '<div class="suggest-grid">' +
         CATEGORIES.map(
           (c) =>
@@ -1617,7 +2051,7 @@
             '"><span class="t">' +
             esc(c.name) +
             '</span><span class="d">' +
-            esc((state.catCounts[c.id] || 0) + ' series · ' + c.blurb) +
+            esc(t('common.suggestion_meta', { n: state.catCounts[c.id] || 0, blurb: c.blurb })) +
             '</span></a>',
         ).join('') +
         '</div>' +
@@ -1629,30 +2063,34 @@
     let html =
       '<div class="search-summary">' +
       (total
-        ? 'Resultados para “' +
-          esc(query) +
-          '”: <strong>' +
-          res.totalSeries +
-          '</strong> series y <strong>' +
-          res.totalEpisodes +
-          '</strong> episodios'
-        : 'Sin resultados para “' + esc(query) + '”') +
+        ? t('search.results_html', { q: esc(query), series: res.totalSeries, episodes: res.totalEpisodes })
+        : esc(t('search.no_results', { q: query }))) +
       '</div>';
     if (!total) {
       return (
         html +
-        '<div class="empty"><h3>Nada por aquí…</h3><p>Prueba con otro título, personaje o categoría. También puedes explorar todas las series del catálogo.</p><a class="btn btn-primary btn-small" href="#/shows">Explorar series</a></div>'
+        '<div class="empty"><h3>' +
+        esc(t('search.none_title')) +
+        '</h3><p>' +
+        esc(t('search.none_text')) +
+        '</p><a class="btn btn-primary btn-small" href="#/shows">' +
+        esc(t('common.browse_series')) +
+        '</a></div>'
       );
     }
     if (res.series.length) {
       html +=
-        '<section class="search-section"><h2 class="search-section-title">Series</h2><div class="poster-grid">' +
+        '<section class="search-section"><h2 class="search-section-title">' +
+        esc(t('search.series_heading')) +
+        '</h2><div class="poster-grid">' +
         res.series.map(cardPoster).join('') +
         '</div></section>';
     }
     if (res.episodes.length) {
       html +=
-        '<section class="search-section"><h2 class="search-section-title">Episodios</h2><div class="episode-list">' +
+        '<section class="search-section"><h2 class="search-section-title">' +
+        esc(t('search.episodes_heading')) +
+        '</h2><div class="episode-list">' +
         res.episodes
           .map((hit) => episodeRowHtml({ ep: hit.ep, series: hit.series, season: hit.season, compact: true, showSeries: true }))
           .join('') +
@@ -1665,17 +2103,25 @@
     const fav = state.fav;
     const head =
       '<div class="page-head"><div class="page-head-main">' +
-      '<div class="eyebrow">Tu colección</div>' +
-      '<h1 class="page-title">Mi lista</h1>' +
+      '<div class="eyebrow">' +
+      esc(t('list.eyebrow')) +
+      '</div>' +
+      '<h1 class="page-title">' +
+      esc(t('list.title')) +
+      '</h1>' +
       '<p class="page-sub">' +
-      (fav.length
-        ? fav.length + (fav.length === 1 ? ' serie guardada' : ' series guardadas') + ' en Warhammer TV.'
-        : 'Aquí aparecerán las series que marques como favoritas en Warhammer TV.') +
+      esc(fav.length ? plural(fav.length, 'list.sub_one', 'list.sub_many') : t('list.sub_empty')) +
       '</p></div></div>';
     if (!fav.length) {
       return (
         head +
-        '<div class="empty"><h3>Tu lista está vacía</h3><p>Marca series con el corazón en la web de Warhammer TV y aparecerán aquí automáticamente.</p><a class="btn btn-primary btn-small" href="#/shows">Explorar series</a></div>'
+        '<div class="empty"><h3>' +
+        esc(t('list.empty_title')) +
+        '</h3><p>' +
+        esc(t('list.empty_text')) +
+        '</p><a class="btn btn-primary btn-small" href="#/shows">' +
+        esc(t('common.browse_series')) +
+        '</a></div>'
       );
     }
     return head + '<div class="poster-grid">' + fav.map(cardPoster).join('') + '</div>';
@@ -1685,15 +2131,25 @@
     const cw = state.cw;
     const head =
       '<div class="page-head"><div class="page-head-main">' +
-      '<div class="eyebrow">Tu progreso</div>' +
-      '<h1 class="page-title">Continuar viendo</h1>' +
+      '<div class="eyebrow">' +
+      esc(t('continue.eyebrow')) +
+      '</div>' +
+      '<h1 class="page-title">' +
+      esc(t('continue.title')) +
+      '</h1>' +
       '<p class="page-sub">' +
-      (cw.length ? 'Retoma justo donde lo dejaste.' : 'Cuando empieces a ver algo, aparecerá aquí para retomarlo fácilmente.') +
+      esc(cw.length ? t('continue.sub_active') : t('continue.sub_empty')) +
       '</p></div></div>';
     if (!cw.length) {
       return (
         head +
-        '<div class="empty"><h3>No tienes nada a medias</h3><p>Explora el catálogo y empieza por cualquier serie o episodio.</p><a class="btn btn-primary btn-small" href="#/shows">Explorar series</a></div>'
+        '<div class="empty"><h3>' +
+        esc(t('continue.empty_title')) +
+        '</h3><p>' +
+        esc(t('continue.empty_text')) +
+        '</p><a class="btn btn-primary btn-small" href="#/shows">' +
+        esc(t('common.browse_series')) +
+        '</a></div>'
       );
     }
     return head + '<div class="wide-grid">' + cw.map(cwCardHtml).join('') + '</div>';
@@ -1729,9 +2185,9 @@
     if (grid) {
       grid.innerHTML = list.length
         ? list.map(cardPoster).join('')
-        : '<div class="grid-empty" style="grid-column:1/-1">No hay series que coincidan con el filtro.</div>';
+        : '<div class="grid-empty" style="grid-column:1/-1">' + esc(t('shows.empty')) + '</div>';
     }
-    if (countEl) countEl.textContent = list.length === 1 ? '1 serie' : list.length + ' series';
+    if (countEl) countEl.textContent = seriesCountLabel(list.length);
   }
 
   function bindShowsControls() {
@@ -1756,10 +2212,10 @@
     if (el) {
       if (state.syncing) {
         const m = state.syncMeta;
-        const txt = m.total ? (m.label || 'Actualizando') + ' ' + m.done + '/' + m.total : m.phase || 'Actualizando…';
+        const txt = m.phase || t('sync.updating');
         el.innerHTML = '<span class="spinner"></span><span>' + esc(txt) + '</span>';
       } else {
-        el.textContent = state.catalog ? 'Catálogo actualizado ' + timeAgo(state.catalog.builtAt) : '';
+        el.textContent = state.catalog ? t('sync.updated', { ago: timeAgo(state.catalog.builtAt) }) : '';
       }
     }
     if (btn) btn.disabled = !!state.syncing;
@@ -1851,9 +2307,28 @@
     const t = e.target;
     if (!t || !t.closest) return;
 
+    const langEl = t.closest('[data-set-lang]');
+    if (langEl) {
+      e.preventDefault();
+      setLanguage(langEl.getAttribute('data-set-lang'));
+      return;
+    }
+
+    const themeEl = t.closest('[data-set-theme]');
+    if (themeEl) {
+      e.preventDefault();
+      setTheme(themeEl.getAttribute('data-set-theme'));
+      return;
+    }
+
     const actionEl = t.closest('[data-action]');
     if (actionEl) {
       const action = actionEl.getAttribute('data-action');
+      if (action === 'settings') {
+        e.preventDefault();
+        toggleSettings();
+        return;
+      }
       if (action === 'menu') {
         e.preventDefault();
         if (state.navOpen) closeNav();
@@ -1918,6 +2393,8 @@
       return;
     }
 
+    if (isSettingsOpen() && !t.closest('#settings-wrap')) closeSettings();
+
     const link = t.closest('a[href^="#/"]');
     if (link) closeNav();
   }
@@ -1940,7 +2417,8 @@
         si.select();
       }
     } else if (e.key === 'Escape') {
-      if (state.navOpen) closeNav();
+      if (isSettingsOpen()) closeSettings();
+      else if (state.navOpen) closeNav();
     }
   }
 
@@ -1999,6 +2477,33 @@
     }
   }
 
+  function attachSearchInput() {
+    if (searchInputEl) {
+      searchInputEl.removeEventListener('input', onSearchInput);
+      searchInputEl.removeEventListener('keydown', onSearchKey);
+    }
+    const si = $id('search-input');
+    searchInputEl = si || null;
+    if (si) {
+      si.addEventListener('input', onSearchInput);
+      si.addEventListener('keydown', onSearchKey);
+    }
+  }
+
+  function onSchemeChange() {
+    if (THEME_MODE === 'system') applyTheme();
+  }
+
+  function onLanguageChange() {
+    if (readStored(LANG_KEY)) return;
+    const next = detectBrowserLanguage();
+    if (next === LANG) return;
+    LANG = next;
+    rebuildCategories();
+    hydrate();
+    remountShell();
+  }
+
   function bindEvents() {
     const onErr = (e) => {
       const t = e.target;
@@ -2008,19 +2513,25 @@
     sh.addEventListener('error', onErr, true);
     window.addEventListener('hashchange', onHashChange);
     window.addEventListener('keydown', onKeyDown, true);
-    const si = $id('search-input');
-    if (si) {
-      si.addEventListener('input', onSearchInput);
-      si.addEventListener('keydown', onSearchKey);
+    window.addEventListener('languagechange', onLanguageChange);
+    if (DARK_SCHEME) {
+      if (typeof DARK_SCHEME.addEventListener === 'function') DARK_SCHEME.addEventListener('change', onSchemeChange);
+      else if (typeof DARK_SCHEME.addListener === 'function') DARK_SCHEME.addListener(onSchemeChange);
     }
     cleanups.push(() => {
       sh.removeEventListener('click', onClick);
       sh.removeEventListener('error', onErr, true);
       window.removeEventListener('hashchange', onHashChange);
       window.removeEventListener('keydown', onKeyDown, true);
-      if (si) {
-        si.removeEventListener('input', onSearchInput);
-        si.removeEventListener('keydown', onSearchKey);
+      window.removeEventListener('languagechange', onLanguageChange);
+      if (DARK_SCHEME) {
+        if (typeof DARK_SCHEME.removeEventListener === 'function') DARK_SCHEME.removeEventListener('change', onSchemeChange);
+        else if (typeof DARK_SCHEME.removeListener === 'function') DARK_SCHEME.removeListener(onSchemeChange);
+      }
+      if (searchInputEl) {
+        searchInputEl.removeEventListener('input', onSearchInput);
+        searchInputEl.removeEventListener('keydown', onSearchKey);
+        searchInputEl = null;
       }
       clearTimeout(searchTimer);
     });
@@ -2033,7 +2544,7 @@
   function setBootProgress(text, pct) {
     const st = $id('boot-status');
     const bar = $id('boot-bar-fill');
-    if (st) st.textContent = text || 'Preparando tu biblioteca…';
+    if (st) st.textContent = text || t('boot.preparing');
     if (bar) bar.style.width = clamp(pct || 0, 0, 100) + '%';
   }
 
@@ -2042,7 +2553,7 @@
     const boot = $id('boot');
     if (boot) boot.classList.remove('is-done');
     const st = $id('boot-status');
-    if (st) st.textContent = 'No se pudo cargar el catálogo. Comprueba tu conexión e inténtalo de nuevo.';
+    if (st) st.textContent = t('boot.error');
     const actions = $id('boot-actions');
     if (actions) actions.hidden = false;
     const bar = $id('boot-bar-fill');
@@ -2061,7 +2572,7 @@
     const actions = $id('boot-actions');
     if (actions) actions.hidden = true;
     const st = $id('boot-status');
-    if (st) st.textContent = 'Reintentando…';
+    if (st) st.textContent = t('boot.retrying');
     try {
       await syncAll({ force: false });
       if (state.dead) return;
@@ -2082,23 +2593,100 @@
   /* Shell & app startup                                               */
   /* ---------------------------------------------------------------- */
 
+  function settingsHTML() {
+    const langBtn = (code, label) =>
+      '<button type="button" class="seg-btn" data-set-lang="' +
+      code +
+      '" aria-pressed="' +
+      (LANG === code) +
+      '">' +
+      esc(label) +
+      '</button>';
+    const themeBtn = (mode, icon, label) =>
+      '<button type="button" class="seg-btn" data-set-theme="' +
+      mode +
+      '" aria-pressed="' +
+      (THEME_MODE === mode) +
+      '">' +
+      icon +
+      '<span>' +
+      esc(label) +
+      '</span></button>';
+    return (
+      '<div class="settings-wrap" id="settings-wrap">' +
+      '<button class="settings-btn" id="settings-btn" type="button" data-action="settings" aria-haspopup="dialog" aria-expanded="false" aria-label="' +
+      esc(t('settings.title')) +
+      '" title="' +
+      esc(t('settings.title')) +
+      '">' +
+      ICONS.settings +
+      '</button>' +
+      '<div class="settings-panel" id="settings-panel" role="dialog" aria-label="' +
+      esc(t('settings.title')) +
+      '" hidden>' +
+      '<div class="settings-head">' +
+      esc(t('settings.title')) +
+      '</div>' +
+      '<div class="settings-group">' +
+      '<div class="settings-label">' +
+      esc(t('settings.language')) +
+      '</div>' +
+      '<div class="segmented segmented--2" role="group" aria-label="' +
+      esc(t('settings.language')) +
+      '">' +
+      langBtn('es', 'Español') +
+      langBtn('en', 'English') +
+      '</div>' +
+      '</div>' +
+      '<div class="settings-group">' +
+      '<div class="settings-label">' +
+      esc(t('settings.theme')) +
+      '</div>' +
+      '<div class="segmented segmented--3" role="group" aria-label="' +
+      esc(t('settings.theme')) +
+      '">' +
+      themeBtn('system', ICONS.monitor, t('settings.system')) +
+      themeBtn('dark', ICONS.moon, t('settings.dark')) +
+      themeBtn('light', ICONS.sun, t('settings.light')) +
+      '</div>' +
+      '</div>' +
+      '<div class="settings-note">' +
+      esc(t('settings.note')) +
+      '</div>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
   function shellHTML() {
     return (
-      '<div class="whtvfx-root">' +
+      '<div class="whtvfx-root" lang="' +
+      esc(LANG) +
+      '" data-theme="' +
+      esc(resolvedTheme()) +
+      '">' +
       '<div class="shell" id="shell">' +
-      '<aside class="sidebar" aria-label="Navegación">' +
-      '<a class="brand" href="#/home" aria-label="WHTV Facelift, inicio">' +
+      '<aside class="sidebar" aria-label="' +
+      esc(t('nav.label')) +
+      '">' +
+      '<a class="brand" href="#/home" aria-label="' +
+      esc(t('nav.brand_home')) +
+      '">' +
       '<span class="brand-mark" aria-hidden="true">W</span>' +
       '<span class="brand-text"><span class="brand-kicker">WHTV</span><span class="brand-name">Facelift</span></span>' +
       '</a>' +
       '<nav class="nav">' +
-      '<div class="nav-section"><div class="nav-label">Explorar</div>' +
-      navItem('home', '#/home', ICONS.home, 'Inicio') +
-      navItem('shows', '#/shows', ICONS.shows, 'Series', '<span class="nav-count" data-count="shows">–</span>') +
-      navItem('continue', '#/continue', ICONS.playCircle, 'Continuar viendo', '<span class="nav-count" data-count="cw">–</span>') +
-      navItem('list', '#/list', ICONS.bookmark, 'Mi lista', '<span class="nav-count" data-count="fav">–</span>') +
+      '<div class="nav-section"><div class="nav-label">' +
+      esc(t('nav.explore')) +
       '</div>' +
-      '<div class="nav-section"><div class="nav-label">Categorías</div>' +
+      navItem('home', '#/home', ICONS.home, t('nav.home')) +
+      navItem('shows', '#/shows', ICONS.shows, t('nav.shows'), '<span class="nav-count" data-count="shows">–</span>') +
+      navItem('continue', '#/continue', ICONS.playCircle, t('nav.continue'), '<span class="nav-count" data-count="cw">–</span>') +
+      navItem('list', '#/list', ICONS.bookmark, t('nav.list'), '<span class="nav-count" data-count="fav">–</span>') +
+      '</div>' +
+      '<div class="nav-section"><div class="nav-label">' +
+      esc(t('nav.categories')) +
+      '</div>' +
       CATEGORIES.map((c) =>
         navItem(
           'cat:' + c.id,
@@ -2113,15 +2701,21 @@
       '<div class="sidebar-foot">' +
       '<button class="sync-btn" id="sync-btn" type="button" data-action="sync">' +
       ICONS.refresh +
-      '<span>Actualizar catálogo</span></button>' +
+      '<span>' +
+      esc(t('nav.sync')) +
+      '</span></button>' +
       '<div class="sync-meta" id="sync-meta"></div>' +
-      '<a class="native-link" href="#" data-action="native">Ver la web original</a>' +
+      '<a class="native-link" href="#" data-action="native">' +
+      esc(t('nav.native')) +
+      '</a>' +
       '</div>' +
       '</aside>' +
       '<div class="nav-scrim" data-action="close-nav"></div>' +
       '<div class="main">' +
       '<header class="topbar">' +
-      '<button class="menu-btn" type="button" data-action="menu" aria-label="Abrir menú">' +
+      '<button class="menu-btn" type="button" data-action="menu" aria-label="' +
+      esc(t('nav.open_menu')) +
+      '">' +
       ICONS.menu +
       '</button>' +
       '<a class="mobile-brand" href="#/home"><span class="brand-mark" aria-hidden="true">W</span><span>WHTV Facelift</span></a>' +
@@ -2129,24 +2723,144 @@
       '<span class="search-icon">' +
       ICONS.search +
       '</span>' +
-      '<input class="search-input" id="search-input" type="search" placeholder="Buscar series, episodios, temas…" autocomplete="off" spellcheck="false" aria-label="Buscar en el catálogo">' +
+      '<input class="search-input" id="search-input" type="search" placeholder="' +
+      esc(t('topbar.search_placeholder')) +
+      '" autocomplete="off" spellcheck="false" aria-label="' +
+      esc(t('topbar.search_aria')) +
+      '">' +
       '<kbd class="search-kbd">/</kbd>' +
       '</div>' +
-      '<div class="topbar-right"><span class="session-pill" title="Se usa tu sesión iniciada de Warhammer TV"><span class="dot"></span> Sesión activa</span></div>' +
+      '<div class="topbar-right">' +
+      '<span class="session-pill" title="' +
+      esc(t('topbar.session_title')) +
+      '"><span class="dot"></span> ' +
+      esc(t('topbar.session')) +
+      '</span>' +
+      settingsHTML() +
+      '</div>' +
       '</header>' +
       '<div class="content" id="content" tabindex="-1"><div class="view" id="view"></div></div>' +
       '</div>' +
       '<div class="boot" id="boot">' +
       '<div class="boot-mark" aria-hidden="true">W</div>' +
       '<div class="boot-title">WHTV <em>Facelift</em></div>' +
-      '<div class="boot-status" id="boot-status">Cargando tu biblioteca…</div>' +
+      '<div class="boot-status" id="boot-status">' +
+      esc(t('boot.loading')) +
+      '</div>' +
       '<div class="boot-bar"><span id="boot-bar-fill"></span></div>' +
-      '<div class="boot-actions" id="boot-actions" hidden><button class="btn btn-primary btn-small" type="button" data-action="retry">Reintentar</button></div>' +
-      '<p class="boot-note">Se usa tu sesión de Warhammer TV y el reproductor oficial. La primera vez se descarga el catálogo de series (unos segundos); después queda en caché local.</p>' +
+      '<div class="boot-actions" id="boot-actions" hidden><button class="btn btn-primary btn-small" type="button" data-action="retry">' +
+      esc(t('boot.retry')) +
+      '</button></div>' +
+      '<p class="boot-note">' +
+      esc(t('boot.note')) +
+      '</p>' +
       '</div>' +
       '</div>' +
       '</div>'
     );
+  }
+
+  function isSettingsOpen() {
+    const panel = $id('settings-panel');
+    return !!panel && !panel.hidden;
+  }
+
+  function updateSettingsUI() {
+    if (!sh) return;
+    const open = isSettingsOpen();
+    const btn = $id('settings-btn');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    sh.querySelectorAll('[data-set-lang]').forEach((el) => {
+      el.setAttribute('aria-pressed', String(el.getAttribute('data-set-lang') === LANG));
+    });
+    sh.querySelectorAll('[data-set-theme]').forEach((el) => {
+      el.setAttribute('aria-pressed', String(el.getAttribute('data-set-theme') === THEME_MODE));
+    });
+  }
+
+  function openSettings() {
+    const panel = $id('settings-panel');
+    if (panel) panel.hidden = false;
+    updateSettingsUI();
+  }
+
+  function closeSettings() {
+    const panel = $id('settings-panel');
+    if (panel) panel.hidden = true;
+    const btn = $id('settings-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleSettings() {
+    if (isSettingsOpen()) closeSettings();
+    else openSettings();
+  }
+
+  function applyTheme() {
+    const resolved = resolvedTheme();
+    if (sh) {
+      const rootEl = sh.querySelector('.whtvfx-root');
+      if (rootEl) rootEl.setAttribute('data-theme', resolved);
+    }
+    try {
+      document.documentElement.style.setProperty('background-color', resolved === 'light' ? LIGHT_BG : DARK_BG, 'important');
+    } catch (e) {}
+  }
+
+  function setTheme(mode) {
+    if (!THEME_MODES.includes(mode)) return;
+    THEME_MODE = mode;
+    storeValue(THEME_KEY, mode);
+    applyTheme();
+    updateSettingsUI();
+  }
+
+  function setLanguage(next) {
+    if (!SUPPORTED_LANGS.includes(next) || next === LANG) {
+      updateSettingsUI();
+      return;
+    }
+    LANG = next;
+    storeValue(LANG_KEY, next);
+    rebuildCategories();
+    hydrate();
+    remountShell();
+  }
+
+  function mountShell() {
+    if (!sh) return;
+    let appRoot = sh.getElementById('app-root');
+    if (!appRoot) {
+      appRoot = document.createElement('div');
+      appRoot.id = 'app-root';
+      sh.appendChild(appRoot);
+    }
+    appRoot.innerHTML = shellHTML();
+    if (state.ready) {
+      const boot = $id('boot');
+      if (boot) boot.classList.add('is-done');
+      const actions = $id('boot-actions');
+      if (actions) actions.hidden = true;
+    }
+    applyTheme();
+    attachSearchInput();
+    updateSyncMeta();
+  }
+
+  function remountShell() {
+    if (state.dead || !sh) return;
+    const content = $id('content');
+    const top = content ? content.scrollTop : 0;
+    const wasOpen = isSettingsOpen();
+    mountShell();
+    if (state.ready) {
+      state.route = parseHash();
+      state.lastHash = location.hash;
+      renderRoute({ noScroll: true });
+      const newContent = $id('content');
+      if (newContent) newContent.scrollTop = top;
+    }
+    if (wasOpen) openSettings();
   }
 
   async function initApp() {
@@ -2154,7 +2868,6 @@
     const earlyStyle = document.createElement('style');
     earlyStyle.id = 'whtvfx-early-style';
     earlyStyle.textContent =
-      'html.whtvfx-boot { background: #08090b !important; }' +
       'html.whtvfx-boot body > * { visibility: hidden !important; }' +
       'html.whtvfx-active, html.whtvfx-active body { overflow: hidden !important; height: 100% !important; }' +
       'html.whtvfx-active body > *:not(#whtvfx-host) { display: none !important; }';
@@ -2173,18 +2886,16 @@
     const styleEl = document.createElement('style');
     styleEl.textContent = STYLES;
     sh.appendChild(styleEl);
-    const wrap = document.createElement('div');
-    wrap.innerHTML = shellHTML();
-    sh.appendChild(wrap.firstElementChild);
-
-    // reveal our app; hide native
-    document.documentElement.classList.remove('whtvfx-boot');
-    document.documentElement.classList.add('whtvfx-active');
 
     state.route = parseHash();
     state.lastHash = location.hash;
     bindEvents();
-    updateSyncMeta();
+    mountShell();
+
+    // reveal our app; hide native
+    document.documentElement.classList.remove('whtvfx-boot');
+    document.documentElement.classList.add('whtvfx-active');
+    applyTheme();
     state.onBootProgress = (text, pct) => setBootProgress(text, pct);
 
     const cached = await idbGet(CACHE_KEY);
@@ -2242,8 +2953,12 @@
     bar.innerHTML =
       '<button type="button" class="whtvfx-pbtn" id="whtvfx-p-back">' +
       ICONS.arrowLeft +
-      '<span>Biblioteca</span></button>' +
-      '<a class="whtvfx-pbtn" id="whtvfx-p-episodes" hidden href="#">Episodios</a>';
+      '<span>' +
+      esc(t('player.library')) +
+      '</span></button>' +
+      '<a class="whtvfx-pbtn" id="whtvfx-p-episodes" hidden href="#">' +
+      esc(t('player.episodes')) +
+      '</a>';
     document.body.appendChild(bar);
     cleanups.push(() => bar.remove());
 
@@ -2325,7 +3040,7 @@
       const btn = document.createElement('button');
       btn.id = 'whtvfx-reactivate';
       btn.type = 'button';
-      btn.textContent = 'Activar Facelift';
+      btn.textContent = t('native.reactivate');
       btn.style.cssText =
         'position:fixed;right:16px;bottom:16px;z-index:2147483600;padding:9px 14px;border-radius:999px;border:1px solid rgba(210,169,79,.55);background:rgba(9,10,12,.86);color:#f0d58a;font:600 12.5px "Avenir Next","Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.4)';
       btn.addEventListener('click', () => {
@@ -2361,7 +3076,9 @@
     const bs = document.getElementById('whtvfx-boot-style');
     if (bs) bs.remove();
     document.documentElement.classList.remove('whtvfx-boot', 'whtvfx-active');
+    document.documentElement.style.removeProperty('background-color');
     sh = null;
+    searchInputEl = null;
     state.ready = false;
   };
 
@@ -2371,9 +3088,12 @@
       if (!isHijackPath(location.pathname)) return;
       if (sessionStorage.getItem('whtvfx:native') === '1') return;
       document.documentElement.classList.add('whtvfx-boot');
+      try {
+        document.documentElement.style.setProperty('background-color', themeBackground(), 'important');
+      } catch (e) {}
       const st = document.createElement('style');
       st.id = 'whtvfx-boot-style';
-      st.textContent = 'html.whtvfx-boot { background: #08090b !important; } html.whtvfx-boot body > * { visibility: hidden !important; }';
+      st.textContent = 'html.whtvfx-boot body > * { visibility: hidden !important; }';
       (document.head || document.documentElement).appendChild(st);
     } catch (e) {}
   })();

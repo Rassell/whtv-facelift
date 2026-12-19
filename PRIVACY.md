@@ -38,7 +38,8 @@ que haría la web original:
 - El catálogo sincronizado (~1,5 MB) y los datos de progreso/favoritos se guardan en el
   almacenamiento local del navegador para el origen `warhammertv.com`: **IndexedDB**
   (base de datos `whtvfx-db`) y algunos indicadores en `localStorage` / `sessionStorage`
-  (por ejemplo, si prefieres ver la web original en esa pestaña).
+  (por ejemplo, si prefieres ver la web original en esa pestaña) y tus preferencias de interfaz
+  (idioma y tema elegidos en Ajustes).
 - Estos datos **no salen de tu dispositivo** ni se envían al desarrollador.
 - La extensión no solicita permisos de otros sitios: su content script solo se ejecuta en
   `warhammertv.com` (y `www.warhammertv.com`).

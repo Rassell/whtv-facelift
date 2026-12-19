@@ -45,6 +45,11 @@ del sitio y se cachean en tu navegador (IndexedDB).
   "Reanudar" abre el reproductor oficial en el punto guardado.
 - **Reproductor**: se mantiene el original; solo se añaden dos botones flotantes discretos,
   "Biblioteca" y "Episodios" (este último si el episodio está en el catálogo en caché).
+- **Idioma y tema (Ajustes ⚙)**: interfaz disponible en **Español** y **English**. Al abrirse
+  detecta el idioma del navegador (`navigator.languages`); se puede cambiar al vuelo desde el menú
+  de ajustes de la barra superior y la elección se guarda en `localStorage` (el ayudante del
+  reproductor usa el idioma guardado). El tema se puede fijar en **Sistema / Oscuro / Claro**,
+  también persistido: en modo Sistema sigue `prefers-color-scheme` en vivo.
 - **Caché local**: el catálogo (~1,5 MB) se guarda en IndexedDB. Primera sincronización ≈ 6 s
   (se muestra pantalla de carga con progreso); después la app abre al instante y se refresca
   sola en segundo plano. Botón "Actualizar catálogo" para forzar recarga completa.
@@ -162,6 +167,10 @@ el 19 de diciembre de 2026 (Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmoji
 publisher `RassellDev`). Cuando pase la certificación, la URL de la ficha aparecerá en Partner
 Center y se añadirá aquí.
 
+La versión **1.1.0** (interfaz multiidioma Español/English y temas Sistema/Oscuro/Claro) ya está
+construida en `dist/whtv-facelift-extension-1.1.0.zip`; se enviará como actualización cuando termine
+la revisión de la 1.0.0.
+
 Guía detallada y textos listos para copiar/pegar: [`store/partner-center.md`](store/partner-center.md).
 
 Resumen:
@@ -170,7 +179,7 @@ Resumen:
    [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login) con una
    cuenta Microsoft (o GitHub) y regístrate en el programa Microsoft Edge. Es gratis.
 2. **Paquete**: `npm run package` (o `bash tools/package-extension.sh`) genera
-   `dist/whtv-facelift-extension-1.0.0.zip` con `manifest.json` en la raíz. La descripción del
+   `dist/whtv-facelift-extension-1.1.0.zip` con `manifest.json` en la raíz. La descripción del
    manifest está limitada a 132 caracteres para que pase la validación de la tienda.
 3. **Política de privacidad**: ya está publicada en
    https://rassell.github.io/whtv-facelift/privacy.html (fuente: `PRIVACY.md`); pégala en
