@@ -19,8 +19,10 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:format": "prettier --check .",
-    "check:syntax": "node --check build.mjs && node --check tools/dev-server.mjs && node --check src/app.js && node --check extension/content.js",
-    "check": "npm run lint && npm run check:syntax",
+    "check:version": "node tools/check-version.mjs",
+    "check:syntax": "node --check build.mjs && node --check tools/dev-server.mjs && node --check tools/check-version.mjs && node --check tools/release-notes.mjs && node --check tools/publish-edge.mjs && node --check src/app.js && node --check extension/content.js",
+    "check": "npm run lint && npm run check:version && npm run check:syntax",
+    "publish:edge": "node tools/publish-edge.mjs",
     "fix": "eslint . --fix && stylelint \"src/**/*.css\" --fix && prettier --write .",
     "format": "prettier --write .",
     "prepare": "husky"

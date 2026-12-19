@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and create GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run checks
+        run: npm run check
+
+      - name: Verify version matches tag
+        run: node tools/check-version.mjs "${{ github.ref_name }}"
+
+      - name: Build package
+        run: npm run package
+
+      - name: Generate release notes from changelog
+        run: node tools/release-notes.mjs "${{ github.ref_name }}" > release-notes.md
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "WHTV Facelift v${VERSION}" --notes-file release-notes.md
+            gh release upload "$GITHUB_REF_NAME" --clobber \
+              "dist/whtv-facelift-extension-${VERSION}.zip" \
+              "dist/whtv-facelift.user.js"
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --title "WHTV Facelift v${VERSION}" \
+              --notes-file release-notes.md \
+              --verify-tag \
+              "dist/whtv-facelift-extension-${VERSION}.zip" \
+              "dist/whtv-facelift.user.js"
+          fi
+
+  edge:
+    name: Publish to Edge Add-ons
+    needs: release
+    uses: ./.github/workflows/publish-edge.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+      EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+      EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}

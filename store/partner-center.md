@@ -4,14 +4,15 @@ Material listo para copiar/pegar en Partner Center. Ajusta lo que quieras antes 
 
 ## Estado del envío (19 dic 2026)
 
-- **Estado:** `In review` — en revisión por Microsoft (hasta 7 días laborables).
-- **Versión:** `1.0.0` · **Visibilidad:** `Hidden` · **Mercados:** 241/241 · **Idioma:** English (United States).
+- **Estado:** `Live` (`Hidden`) desde el 19 de diciembre de 2026.
+- **URL de la ficha:** https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp (al estar en `Hidden` solo es accesible por enlace directo).
+- **Versión publicada:** `1.0.0` · **Visibilidad:** `Hidden` · **Mercados:** 241/241 · **Idioma:** English (United States).
 - **Store ID:** `0RDCKCM94TFQ` · **CRX ID:** `hfkmihajkdkoeopmojidehciihpdbnpp` · **Product ID:** `d0acee2e-d66b-4536-8e8d-3556abb5af4b`.
 - **Publisher display name:** `RassellDev` (cuenta individual, España; el nombre `Rassell` no estaba disponible).
-- **URL de la ficha:** se mostrará en Partner Center cuando pase la certificación; al estar en `Hidden` solo será accesible por enlace directo.
-- **Datos del envío:** paquete `whtv-facelift-extension-1.0.0.zip` verificado sin avisos; descripción y logo en English (US), 5 capturas 1280×800, 7 términos de búsqueda (`whtv`, `library`, `catalog`, `episodes`, `progress`, `player`, `search`); Privacy sin checkboxes de datos (no se recogen), las 3 certificaciones marcadas y URL de privacidad publicada; notas de certificación (1817/2000) explicando prueba sin cuenta y funciones premium.
-- **Siguientes pasos:** esperar el correo/estado de Microsoft; si se aprueba, la URL de la tienda aparecerá en Extension overview y se podrá enlazar en README y web. Para futuras versiones: subir `version` en `extension/manifest.json`, `npm run package`, subir el zip y enviar de nuevo.
-- **Siguiente versión preparada (sin enviar):** `1.1.0` en `dist/whtv-facelift-extension-1.1.0.zip`, con interfaz multiidioma (Español/English, detección del idioma del navegador y selector en Ajustes) y tema Sistema/Oscuro/Claro. No se puede subir mientras la 1.0.0 siga en revisión; cuando termine, subir el nuevo zip y enviar notas de certificación actualizadas.
+- **Datos del envío inicial:** paquete `whtv-facelift-extension-1.0.0.zip` verificado sin avisos; descripción y logo en English (US), 5 capturas 1280×800, 7 términos de búsqueda (`whtv`, `library`, `catalog`, `episodes`, `progress`, `player`, `search`); Privacy sin checkboxes de datos (no se recogen), las 3 certificaciones marcadas y URL de privacidad publicada; notas de certificación (1817/2000) explicando prueba sin cuenta y funciones premium.
+- **Actualizaciones automatizadas (GitHub Actions):** Publish API activada en Partner Center; secretos del repositorio `EDGE_CLIENT_ID`, `EDGE_API_KEY` y `EDGE_PRODUCT_ID` configurados. El workflow `Release` (`.github/workflows/release.yml`) se dispara con tags `vX.Y.Z`: ejecuta checks, construye el zip y el userscript, crea el GitHub Release con las notas del CHANGELOG y llama a `Publish Edge Add-on` (`.github/workflows/publish-edge.yml`), que sube el paquete y lo envía a certificación con `tools/publish-edge.mjs` (Publish API v1.1 con API key). También se puede lanzar a mano con `workflow_dispatch` indicando el tag.
+- **Versión 1.1.0:** multiidioma (Español/English, detección del idioma del navegador y selector en Ajustes) y tema Sistema/Oscuro/Claro. Se publica como actualización con el tag `v1.1.0` (release + envío a Edge Add-ons automáticos).
+- **Siguientes pasos:** esperar la certificación de la actualización `1.1.0`. Para futuras versiones: actualizar la versión en `package.json`, `extension/manifest.json` y `src/meta.txt`, mover las entradas del CHANGELOG a la nueva versión, ejecutar `npm run package`, commit y `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
 ## Antes de enviar: marca y visibilidad
 
@@ -129,10 +130,12 @@ Unofficial personal project. Not affiliated with, sponsored or endorsed by Games
 
 ## Packages
 
-- Subir `dist/whtv-facelift-extension-1.1.0.zip` (generado con `npm run package` o
-  `tools/package-extension.sh`). Contiene `manifest.json` en la raíz, `content.js` e `icons/`.
-- Para futuras versiones: subir `version` en `extension/manifest.json`, reconstruir con
-  `npm run package` y subir el zip nuevo. La versión anterior se sustituye.
+- El workflow de release genera y sube automáticamente `dist/whtv-facelift-extension-<version>.zip`
+  (con `manifest.json` en la raíz, `content.js` e `icons/`) mediante la Publish API.
+- Para una subida manual: actualizar `version` en `extension/manifest.json`, reconstruir con
+  `npm run package` y subir el zip nuevo en Partner Center. La versión anterior se sustituye.
+- La API key de Publish API solo se muestra una vez al crearla; si se pierde o caduca, regenerar
+  una en Partner Center → Publish API y actualizar el secreto `EDGE_API_KEY` en GitHub.
 
 ## Notes for certification (EN — puede ir en inglés)
 
@@ -174,10 +177,10 @@ Other details:
 
 ## Lista de comprobación final
 
-- [ ] Cuenta de Partner Center (Microsoft Edge program) verificada — gratis.
-- [ ] Política de privacidad publicada en `https://rassell.github.io/whtv-facelift/privacy.html` y puesta en Partner Center.
-- [ ] `dist/whtv-facelift-extension-1.1.0.zip` subido (manifest en la raíz).
-- [ ] Logo 300×300 y capturas 1280×800 subidos.
-- [ ] Descripción ES (≥250 caracteres) y short description del manifest (≤132) revisadas.
-- [ ] Notas para certificación rellenadas (test sin cuenta + explicación de cuenta premium).
-- [ ] Revisión de Partner Center (hasta 7 días laborables) y respuesta a posibles cambios.
+- [x] Cuenta de Partner Center (Microsoft Edge program) verificada — gratis.
+- [x] Política de privacidad publicada en `https://rassell.github.io/whtv-facelift/privacy.html` y puesta en Partner Center.
+- [x] `dist/whtv-facelift-extension-1.1.0.zip` generado y enviado automáticamente con el tag `v1.1.0`.
+- [x] Logo 300×300 y capturas 1280×800 subidos.
+- [x] Descripción ES (≥250 caracteres) y short description del manifest (≤132) revisadas.
+- [x] Notas para certificación rellenadas (test sin cuenta + explicación de cuenta premium).
+- [ ] Revisión de Partner Center de la actualización 1.1.0 (hasta 7 días laborables) y respuesta a posibles cambios.

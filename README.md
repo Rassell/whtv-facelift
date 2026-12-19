@@ -6,6 +6,7 @@ extension (or as a userscript in Tampermonkey) and replaces the original UI with
 streaming-style library: full catalog, search, categories, series pages, seasons, episodes,
 progress and "Continue watching".
 
+- **Microsoft Edge Add-ons**: https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp (Hidden listing, direct link)
 - **Project website**: https://rassell.github.io/whtv-facelift/ (available in Spanish and English, following your browser language)
 - **Privacy policy**: https://rassell.github.io/whtv-facelift/privacy.html
 
@@ -121,6 +122,7 @@ code detects if another instance is already active).
 
 ```text
 whtv-facelift/
+├── .github/workflows/         # CI, Pages deploy, release and Edge publish workflows
 ├── .husky/                    # Git hooks (pre-commit and commit-msg)
 ├── .editorconfig              # Shared editing style (UTF-8, LF, 2 spaces)
 ├── .nvmrc / .node-version     # Pinned Node (22.19.0)
@@ -151,7 +153,10 @@ whtv-facelift/
 ├── tools/
 │   ├── dev-server.mjs         # Local static server with CORS (port 8787)
 │   ├── make_icon.py           # Generates PNG icons and 300×300 store icon
-│   └── package-extension.sh   # Rebuilds and packages the store zip
+│   ├── package-extension.sh   # Rebuilds and packages the store zip
+│   ├── check-version.mjs      # Checks package/manifest/meta/tag version consistency
+│   ├── release-notes.mjs      # Extracts the CHANGELOG section for release notes
+│   └── publish-edge.mjs       # Uploads and submits a package via Edge Publish API
 ├── store/
 │   ├── partner-center.md      # Copy-ready texts and answers for Partner Center
 │   ├── screenshots/           # 1280×800 screenshots for the listing
@@ -165,43 +170,70 @@ whtv-facelift/
 
 ## Store publishing (Microsoft Edge Add-ons)
 
-**Status:** version `1.0.0` **in review** on Microsoft Edge Add-ons with `Hidden` visibility since
-December 19, 2026 (Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`;
-publisher `RassellDev`). Once it passes certification, the listing URL will appear in Partner
-Center and will be added here.
+**Status:** version `1.0.0` is **live** on Microsoft Edge Add-ons with `Hidden` visibility since
+December 19, 2026: https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp
+(Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`, Product ID
+`d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`).
 
-Version **1.1.0** (multilingual Spanish/English interface and System/Dark/Light themes) is
-already built at `dist/whtv-facelift-extension-1.1.0.zip`; it will be submitted as an update once
-the 1.0.0 review finishes.
+Updates are automated with GitHub Actions through the Microsoft Edge Add-ons Publish API:
 
-Detailed guide and copy-paste texts: [`store/partner-center.md`](store/partner-center.md).
+- Pushing a `vX.Y.Z` tag builds the zip and userscript, creates the GitHub release with
+  CHANGELOG notes, and uploads + submits the package to Edge Add-ons for certification.
+- The **Publish Edge Add-on** workflow can also be run manually (`workflow_dispatch`) with a tag
+  to resubmit an existing release.
+- Required repository secrets (generated in Partner Center → Microsoft Edge → Publish API):
+  `EDGE_CLIENT_ID`, `EDGE_API_KEY`, `EDGE_PRODUCT_ID`.
 
-Summary:
+Release checklist:
+
+1. Update the version in `package.json`, `extension/manifest.json` and `src/meta.txt`
+   (`npm run check:version` verifies they match).
+2. Move the `CHANGELOG.md` entries under the new version heading.
+3. Rebuild and commit generated files: `npm run package`.
+4. Commit, then tag and push:
+   ```bash
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+
+Details and copy-paste texts for the store listing: [`store/partner-center.md`](store/partner-center.md).
+
+Manual initial setup (already done for the 1.0.0 listing):
 
 1. **Developer account**: sign in to
    [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login) with a
    Microsoft (or GitHub) account and register for the Microsoft Edge program. It is free.
 2. **Package**: `npm run package` (or `bash tools/package-extension.sh`) generates
-   `dist/whtv-facelift-extension-1.1.0.zip` with `manifest.json` at the root. The manifest
+   `dist/whtv-facelift-extension-<version>.zip` with `manifest.json` at the root. The manifest
    description is limited to 132 characters so it passes the store validation.
-3. **Privacy policy**: it is already published at
-   https://rassell.github.io/whtv-facelift/privacy.html (source: `PRIVACY.md`); paste it into
-   Partner Center.
-4. **Create extension** in Partner Center → upload the zip → fill in Availability (initially
-   `Hidden` is recommended), Properties, Privacy (single purpose, content script justification,
-   "no remote code", data usage) and Store listing (description ≥250 characters, 300×300 logo,
-   1280×800 screenshots, up to 7 search terms).
-5. **Certification notes** (included in `store/partner-center.md`): explain how to test the
-   extension without an account (catalog, search, "Free for everyone" rows, official player) and
-   why account features (Continue watching / My list / premium content) require a real Warhammer
-   TV subscription.
-6. **Submit** and wait for certification (up to 7 business days). To update: bump `version` in
-   `extension/manifest.json`, run `tools/package-extension.sh` and upload the zip.
+3. **Privacy policy**: published at https://rassell.github.io/whtv-facelift/privacy.html
+   (source: `PRIVACY.md`); paste it into Partner Center.
+4. **Store listing** in Partner Center: Availability (`Hidden` recommended), Properties, Privacy
+   (single purpose, content script justification, "no remote code", data usage) and Store listing
+   (description ≥250 characters, 300×300 logo, 1280×800 screenshots, up to 7 search terms).
+   Certification notes are included in `store/partner-center.md` and are sent automatically with
+   API updates.
 
 > Notice: "Warhammer TV" and the catalog artwork are trademarks/content of Games Workshop.
 > Edge Add-ons policy 2.2 requires own or licensed content; check the recommendations in
 > `store/partner-center.md` (neutral name, `Hidden` visibility, non-affiliation disclaimer)
 > before publishing publicly.
+
+## Automation (GitHub Actions)
+
+- **CI** (`.github/workflows/ci.yml`): runs on pushes to `main`, pull requests and manual
+  dispatch. Installs Node from `.nvmrc`, runs `npm run check`, rebuilds to verify the committed
+  `dist/whtv-facelift.user.js` and `extension/content.js` are current (`git diff --exit-code`),
+  and packages the extension zip.
+- **Deploy website** (`.github/workflows/pages.yml`): deploys `docs/` to GitHub Pages with the
+  official Pages actions on `docs/**` changes or manual dispatch.
+- **Release** (`.github/workflows/release.yml`): runs on `v*.*.*` tags, validates the tag against
+  the project version, builds the package, creates or updates the GitHub release with the zip,
+  the userscript and the CHANGELOG notes, and then calls the Edge publishing workflow.
+- **Publish Edge Add-on** (`.github/workflows/publish-edge.yml`): reusable and manually
+  dispatchable workflow that checks out the tag, rebuilds the package and submits it to Microsoft
+  Edge Add-ons via `tools/publish-edge.mjs`, polling the upload and publish operations until they
+  finish.
 
 ## How it works under the hood
 
@@ -245,7 +277,9 @@ npm ci                         # installs devDependencies and enables Husky hook
 npm run dev                    # local server (http://127.0.0.1:8787)
 npm run build                  # rebuilds dist/ and extension/content.js
 npm run package                # build + store zip
-npm run check                  # ESLint + Stylelint + Prettier + node --check
+npm run check                  # ESLint + Stylelint + Prettier + version + syntax
+npm run check:version          # package/manifest/meta versions must match
+npm run publish:edge           # submit dist zip via Edge Publish API (needs EDGE_* env)
 npm run fix                    # automatic style fixes
 python3 tools/make_icon.py     # regenerates PNG icons and 300×300 logo
 ```
@@ -257,9 +291,10 @@ python3 tools/make_icon.py     # regenerates PNG icons and 300×300 logo
     ESLint, Stylelint and Prettier on staged files). Optional message template:
     `git config commit.template .gitmessage`.
 - **Changelog and versioning**: [`CHANGELOG.md`](CHANGELOG.md) follows Keep a Changelog + SemVer.
-  Record changes under `[Unreleased]`; when releasing a version, also update the version in
-  `package.json`, `extension/manifest.json` and `src/meta.txt`, and rebuild with
-  `npm run package`.
+  Record changes under `[Unreleased]`; when releasing a version, update the version in
+  `package.json`, `extension/manifest.json` and `src/meta.txt`, rebuild with
+  `npm run package`, commit and push a `vX.Y.Z` tag. The GitHub Actions release workflow then
+  publishes the GitHub release and submits the update to Edge Add-ons.
 - **Generated files**: do not edit `dist/**` or `extension/content.js` by hand; rebuild them with
   `npm run build` or `npm run package` and commit them together with `src/`.
 - To test without installing: open `warhammertv.com` in Edge, open DevTools → Console and paste the

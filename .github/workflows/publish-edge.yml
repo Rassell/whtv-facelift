@@ -1,0 +1,79 @@
+name: Publish Edge Add-on
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Git tag or version to publish (e.g. v1.1.0)
+        required: true
+        type: string
+      notes:
+        description: Certification notes sent to Microsoft
+        required: false
+        type: string
+        default: ''
+    secrets:
+      EDGE_CLIENT_ID:
+        required: true
+      EDGE_API_KEY:
+        required: true
+      EDGE_PRODUCT_ID:
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to publish (e.g. v1.1.0)
+        required: true
+        type: string
+      notes:
+        description: Certification notes sent to Microsoft (optional)
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-edge-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Upload and submit to Microsoft Edge Add-ons
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify version matches tag
+        run: node tools/check-version.mjs "${{ inputs.tag }}"
+
+      - name: Run checks
+        run: npm run check
+
+      - name: Build package
+        run: npm run package
+
+      - name: Publish to Microsoft Edge Add-ons
+        env:
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          PUBLISH_TAG: ${{ inputs.tag }}
+          PUBLISH_NOTES: ${{ inputs.notes }}
+        run: |
+          VERSION="${PUBLISH_TAG#v}"
+          NOTES="${PUBLISH_NOTES:-Release v${VERSION} built from GitHub Actions: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/v${VERSION}}"
+          PUBLISH_NOTES="$NOTES" node tools/publish-edge.mjs "dist/whtv-facelift-extension-${VERSION}.zip"
