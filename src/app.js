@@ -1,4 +1,4 @@
-/* Warhammer TV Facelift — application logic (single-file userscript core) */
+/* WHTV Facelift — application logic (single-file userscript core) */
 (function () {
   'use strict';
 
@@ -2087,9 +2087,9 @@
       '<div class="whtvfx-root">' +
       '<div class="shell" id="shell">' +
       '<aside class="sidebar" aria-label="Navegación">' +
-      '<a class="brand" href="#/home" aria-label="Warhammer TV Facelift, inicio">' +
+      '<a class="brand" href="#/home" aria-label="WHTV Facelift, inicio">' +
       '<span class="brand-mark" aria-hidden="true">W</span>' +
-      '<span class="brand-text"><span class="brand-kicker">WARHAMMER</span><span class="brand-name">TV <em>Facelift</em></span></span>' +
+      '<span class="brand-text"><span class="brand-kicker">WHTV</span><span class="brand-name">Facelift</span></span>' +
       '</a>' +
       '<nav class="nav">' +
       '<div class="nav-section"><div class="nav-label">Explorar</div>' +
@@ -2124,7 +2124,7 @@
       '<button class="menu-btn" type="button" data-action="menu" aria-label="Abrir menú">' +
       ICONS.menu +
       '</button>' +
-      '<a class="mobile-brand" href="#/home"><span class="brand-mark" aria-hidden="true">W</span><span>TV Facelift</span></a>' +
+      '<a class="mobile-brand" href="#/home"><span class="brand-mark" aria-hidden="true">W</span><span>WHTV Facelift</span></a>' +
       '<div class="search-wrap">' +
       '<span class="search-icon">' +
       ICONS.search +
@@ -2138,7 +2138,7 @@
       '</div>' +
       '<div class="boot" id="boot">' +
       '<div class="boot-mark" aria-hidden="true">W</div>' +
-      '<div class="boot-title">Warhammer TV <em>Facelift</em></div>' +
+      '<div class="boot-title">WHTV <em>Facelift</em></div>' +
       '<div class="boot-status" id="boot-status">Cargando tu biblioteca…</div>' +
       '<div class="boot-bar"><span id="boot-bar-fill"></span></div>' +
       '<div class="boot-actions" id="boot-actions" hidden><button class="btn btn-primary btn-small" type="button" data-action="retry">Reintentar</button></div>' +

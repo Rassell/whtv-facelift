@@ -1,11 +1,13 @@
-# Política de privacidad — Warhammer TV Facelift
+# Política de privacidad — WHTV Facelift
 
 **Última actualización:** 19 de diciembre de 2026
 
-Esta política describe cómo la extensión **Warhammer TV Facelift** (y su versión equivalente en
+Esta política describe cómo la extensión **WHTV Facelift** (y su versión equivalente en
 userscript) trata la información cuando la usas en Microsoft Edge o en otro navegador compatible.
 
 **Responsable / contacto:** Gonzalo Soriano — sordesos@gmail.com
+
+**Sitio web:** https://rassell.github.io/whtv-facelift/ · **Esta política:** https://rassell.github.io/whtv-facelift/privacy.html
 
 ## Resumen
 
@@ -71,7 +73,7 @@ de "Última actualización" antes de publicar la nueva versión.
 
 ## Descargo de responsabilidad
 
-Warhammer TV Facelift es un proyecto personal **no oficial** y no está afiliado, patrocinado ni
+WHTV Facelift es un proyecto personal **no oficial** y no está afiliado, patrocinado ni
 respaldado por Games Workshop. "Warhammer", "Warhammer TV" y sus logotipos son marcas de sus
 respectivos propietarios. La extensión no descarga contenido ni elude el sistema de suscripción
 o el reproductor oficial: se limita a reorganizar la interfaz de la web utilizando tu propia
@@ -81,7 +83,7 @@ sesión.
 
 ## English summary (for store reviewers)
 
-**Warhammer TV Facelift** is an unofficial browser extension that provides an alternative,
+**WHTV Facelift** is an unofficial browser extension that provides an alternative,
 organized library UI for `warhammertv.com`. It does **not** collect, transmit, sell, or share any
 personal data. It makes same-origin requests to Warhammer TV (using the user's existing browser
 session, just like the website itself) to read the public catalog and the user's own watch

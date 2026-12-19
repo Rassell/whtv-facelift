@@ -2,47 +2,47 @@
 
 Material listo para copiar/pegar en Partner Center. Ajusta lo que quieras antes de enviar.
 
-## Antes de enviar: decisión importante sobre el nombre
+## Antes de enviar: marca y visibilidad
 
-El nombre actual, **Warhammer TV Facelift**, y las capturas contienen contenido y marcas de
-Games Workshop. La política 2.2 de Edge Add-ons exige que los nombres, logos y contenido del
-listado sean propios o estén licenciados, y la 1.1.2 prohíbe sugerir representación de otra
-entidad sin permiso.
+El nombre del proyecto está estandarizado como **WHTV Facelift** (`name` y `short_name` del
+manifest), un nombre neutro que no incluye la marca "Warhammer". Aun así, la descripción y las
+capturas mencionan y muestran Warhammer TV y su catálogo, que son contenido y marcas de Games
+Workshop. La política 2.2 de Edge Add-ons exige que los nombres, logos y contenido del listado
+sean propios o estén licenciados, y la 1.1.2 prohíbe sugerir representación de otra entidad sin
+permiso.
 
 Recomendaciones para reducir riesgo de rechazo o de retirada por parte de Games Workshop:
 
 - Publicar como **Hidden** (no listado públicamente, solo accesible por enlace) en lugar de
   Public, al menos al principio.
-- Añadir el descargo "Proyecto no oficial, no afiliado a Games Workshop" en la descripción del
-  listado (ya incluido abajo).
-- Valorar un nombre neutro para la tienda (p. ej. **WHTV Facelift**, que ya es el `short_name`)
-  y un logo neutro (el monograma "W" actual no usa el logo de Warhammer).
+- Mantener el descargo "Proyecto no oficial, no afiliado a Games Workshop" en la descripción del
+  listado (ya incluido abajo) y en la web del proyecto.
+- Usar el logo neutro actual (monograma "W") y no incluir arte oficial en tiles promocionales.
 - Las capturas muestran la interfaz de la extensión sobre `warhammertv.com` con pósters del
-  catálogo; son necesarias para describir la funcionalidad, pero evita usar arte oficial en
-  tiles promocionales o en el logo.
+  catálogo; son necesarias para describir la funcionalidad.
+- En caso de reclamación de Games Workshop, retirar la extensión de la tienda y el repositorio.
 
 ## Datos de la ficha (español)
 
-- **Nombre de la extensión (manifest):** `Warhammer TV Facelift` · `short_name`: `WHTV Facelift`
-- **Descripción corta (manifest, 128/132 car.):**
-  `Biblioteca ordenada para Warhammer TV: catálogo, búsqueda, series, episodios y progreso. Usa tu sesión y el reproductor oficial.`
+- **Nombre de la extensión (manifest):** `WHTV Facelift` · `short_name`: `WHTV Facelift`
+- **Descripción corta (manifest, 131/132 car.):**
+  `Biblioteca ordenada para warhammertv.com: catálogo, búsqueda, series, episodios y progreso. Usa tu sesión y el reproductor oficial.`
 - **Idioma:** Español (es-ES). Opcional: añadir English (en-US) con la sección English de abajo.
 - **Categoría sugerida:** Entretenimiento (o Productividad si no está disponible).
 - **Contenido para adultos:** No (la extensión es una interfaz; el contenido lo sirve Warhammer TV
   con sus propias clasificaciones por edad).
-- **Sitio web / soporte:** opcional (puede ser la URL del repositorio o un correo).
+- **Sitio web:** `https://rassell.github.io/whtv-facelift/` · **Soporte:** `sordesos@gmail.com`
 - **Términos de búsqueda (máx. 7 términos, máx. 21 palabras, cada uno ≤ 30 car.):**
-  `Warhammer TV`, `biblioteca`, `catálogo`, `episodios`, `progreso`, `reproductor`, `búsqueda`
+  `whtv`, `biblioteca`, `catálogo`, `episodios`, `progreso`, `reproductor`, `búsqueda`
 - **Logo (300×300):** `store/assets/logo-300.png`
 - **Capturas (1280×800):** `store/screenshots/01-inicio.png`, `02-series.png`, `03-ficha.png`,
   `04-busqueda.png` (máx. 6; opcional subir también `05-continuar.png`)
-- **URL de política de privacidad:** pendiente de alojar `PRIVACY.md` en una URL pública
-  (por ejemplo GitHub Pages, un gist público o una página propia). Debe ser accesible sin login.
+- **URL de política de privacidad:** `https://rassell.github.io/whtv-facelift/privacy.html`
 
 ### Descripción larga (ES) — mínimo 250 caracteres
 
 ```text
-Warhammer TV Facelift es una interfaz alternativa y no oficial para suscriptores de Warhammer TV. Convierte warhammertv.com en una biblioteca ordenada y fácil de usar, manteniendo tu sesión y el reproductor oficial de Warhammer TV.
+WHTV Facelift es una interfaz alternativa y no oficial para suscriptores de Warhammer TV. Convierte warhammertv.com en una biblioteca ordenada y fácil de usar, manteniendo tu sesión y el reproductor oficial de Warhammer TV.
 
 ¿Qué puedes hacer?
 • Inicio tipo plataforma de streaming: Continúa viendo, Mi lista, Nuevos estrenos, Top 10 de la semana, Exclusivos Warhammer+, Animaciones originales, Episodios de animación, Charlas y programas, Gratis para todos y Tráilers.
@@ -64,13 +64,13 @@ Proyecto personal no oficial. No está afiliado, patrocinado ni respaldado por G
 
 ### English listing (optional, for en-US)
 
-**Short description (manifest, ≤132 chars):**
-`Organized library UI for Warhammer TV: catalog, search, series, episodes and progress. Keeps your session and the official player.` (126 chars)
+**Short description (manifest, 129/132 chars):**
+`Organized library UI for warhammertv.com: catalog, search, series, episodes and progress. Keeps your session and official player.`
 
 **Long description (EN):**
 
 ```text
-Warhammer TV Facelift is an unofficial companion interface for Warhammer TV subscribers. It turns warhammertv.com into a clean, organized streaming-style library while keeping your existing session and the official Warhammer TV player.
+WHTV Facelift is an unofficial companion interface for Warhammer TV subscribers. It turns warhammertv.com into a clean, organized streaming-style library while keeping your existing session and the official Warhammer TV player.
 
 What you can do:
 • Home with Continue watching, My list, New releases, Top 10, Exclusive Warhammer+ shows, Original animations, Animation episodes, Talk shows, Free to watch and Trailers.
@@ -104,7 +104,7 @@ Unofficial personal project. Not affiliated with, sponsored or endorsed by Games
   contenido del sitio / actividad del usuario / información de autenticación (solo para las
   peticiones same-origin con la sesión del usuario), dejando claro en la política que **no se
   recopilan ni transmiten**. Certifica las casillas de no venta/transferencia y uso limitado.
-- **Privacy policy URL:** aloja `PRIVACY.md` en una URL pública y pégala aquí.
+- **Privacy policy URL:** `https://rassell.github.io/whtv-facelift/privacy.html`
 
 ## Availability
 
@@ -114,15 +114,15 @@ Unofficial personal project. Not affiliated with, sponsored or endorsed by Games
 
 ## Packages
 
-- Subir `dist/whtv-facelift-extension-1.0.0.zip` (generado con `tools/package-extension.sh`).
-  Contiene `manifest.json` en la raíz, `content.js` e `icons/`.
+- Subir `dist/whtv-facelift-extension-1.0.0.zip` (generado con `npm run package` o
+  `tools/package-extension.sh`). Contiene `manifest.json` en la raíz, `content.js` e `icons/`.
 - Para futuras versiones: subir `version` en `extension/manifest.json`, reconstruir con
-  `tools/package-extension.sh` y subir el zip nuevo. La versión anterior se sustituye.
+  `npm run package` y subir el zip nuevo. La versión anterior se sustituye.
 
 ## Notes for certification (EN — puede ir en inglés)
 
 ```text
-Warhammer TV Facelift is an unofficial UI layer for https://warhammertv.com. It does not bypass
+WHTV Facelift is an unofficial UI layer for https://warhammertv.com. It does not bypass
 the site's subscription, authentication, DRM or player; it only reorganizes the catalog browsing
 experience using the site's own same-origin API and existing session cookies.
 
@@ -160,7 +160,7 @@ Other details:
 ## Lista de comprobación final
 
 - [ ] Cuenta de Partner Center (Microsoft Edge program) verificada — gratis.
-- [ ] `PRIVACY.md` alojado en URL pública y puesta en Partner Center.
+- [ ] Política de privacidad publicada en `https://rassell.github.io/whtv-facelift/privacy.html` y puesta en Partner Center.
 - [ ] `dist/whtv-facelift-extension-1.0.0.zip` subido (manifest en la raíz).
 - [ ] Logo 300×300 y capturas 1280×800 subidos.
 - [ ] Descripción ES (≥250 caracteres) y short description del manifest (≤132) revisadas.

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 extension/content.js
+docs/
 preview/
 store/screenshots/
 store/assets/

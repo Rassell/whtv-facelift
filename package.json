@@ -2,7 +2,8 @@
   "name": "whtv-facelift",
   "version": "1.0.0",
   "private": true,
-  "description": "Biblioteca alternativa para Warhammer TV: extensión Edge (MV3) y userscript con catálogo, búsqueda, progreso y reproductor oficial.",
+  "description": "Interfaz alternativa no oficial para warhammertv.com: catálogo, búsqueda, series, episodios, progreso y reproductor oficial (extensión Edge y userscript).",
+  "homepage": "https://rassell.github.io/whtv-facelift/",
   "license": "UNLICENSED",
   "type": "module",
   "engines": {

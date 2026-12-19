@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Warhammer TV Facelift
-// @namespace    https://warhammertv.com/
+// @name         WHTV Facelift
+// @namespace    https://github.com/Rassell/whtv-facelift
 // @version      1.0.0
-// @description  Una biblioteca limpia y ordenada para Warhammer TV: catálogo completo, búsqueda, series, episodios y progreso. Mantiene tu sesión y el reproductor oficial.
+// @description  Biblioteca ordenada para warhammertv.com: catálogo, búsqueda, series, episodios y progreso. Usa tu sesión y el reproductor oficial.
 // @author       local
 // @match        https://warhammertv.com/*
 // @match        https://www.warhammertv.com/*

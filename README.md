@@ -1,9 +1,18 @@
-# Warhammer TV Facelift
+# WHTV Facelift
 
-Una interfaz alternativa, limpia y ordenada para **Warhammer TV** (`warhammertv.com`).
-Se instala en Edge como extensión local (o como userscript en Tampermonkey) y sustituye la UI
-original por una biblioteca tipo plataforma de streaming moderna: catálogo completo, búsqueda,
-categorías, fichas de serie, temporadas, episodios, progreso y "Continuar viendo".
+**WHTV Facelift** es una interfaz alternativa, limpia y ordenada para **Warhammer TV**
+(`warhammertv.com`), pensada para suscriptores del servicio. Se instala en Edge como extensión
+local (o como userscript en Tampermonkey) y sustituye la UI original por una biblioteca tipo
+plataforma de streaming moderna: catálogo completo, búsqueda, categorías, fichas de serie,
+temporadas, episodios, progreso y "Continuar viendo".
+
+- **Web del proyecto**: https://rassell.github.io/whtv-facelift/
+- **Política de privacidad**: https://rassell.github.io/whtv-facelift/privacy.html
+
+> **Aviso legal**: WHTV Facelift es un proyecto personal **no oficial** y no está afiliado,
+> patrocinado, respaldado ni asociado con Games Workshop Ltd. ni con Warhammer TV. "Warhammer",
+> "Warhammer TV", "Warhammer+" y sus logotipos son marcas de Games Workshop Ltd. Este proyecto no
+> descarga contenido ni elude la suscripción, el DRM ni el reproductor oficial.
 
 **No descarga vídeos ni toca el reproductor oficial**: usa tu sesión ya iniciada de Warhammer TV
 y abre el player original de la web para reproducir. Los datos se leen de la propia API interna
@@ -139,8 +148,9 @@ whtv-facelift/
 │   ├── partner-center.md      # Textos y respuestas listas para Partner Center
 │   ├── screenshots/           # Capturas 1280×800 para el listado
 │   └── assets/logo-300.png    # Logo 300×300 para el listado
+├── docs/                      # Web pública (GitHub Pages): index.html, privacy.html y assets
 ├── preview/                   # Capturas de la interfaz (uso interno)
-├── PRIVACY.md                 # Política de privacidad (para publicar en URL pública)
+├── PRIVACY.md                 # Fuente de la política de privacidad (publicada en docs/privacy.html)
 ├── build.mjs                  # Genera dist/whtv-facelift.user.js y extension/content.js
 └── README.md
 ```
@@ -154,11 +164,12 @@ Resumen:
 1. **Cuenta de desarrollador**: entra en
    [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login) con una
    cuenta Microsoft (o GitHub) y regístrate en el programa Microsoft Edge. Es gratis.
-2. **Paquete**: `bash tools/package-extension.sh` genera
+2. **Paquete**: `npm run package` (o `bash tools/package-extension.sh`) genera
    `dist/whtv-facelift-extension-1.0.0.zip` con `manifest.json` en la raíz. La descripción del
    manifest está limitada a 132 caracteres para que pase la validación de la tienda.
-3. **Política de privacidad**: aloja `PRIVACY.md` en una URL pública (GitHub Pages, gist público
-   o web propia) y pégala en Partner Center.
+3. **Política de privacidad**: ya está publicada en
+   https://rassell.github.io/whtv-facelift/privacy.html (fuente: `PRIVACY.md`); pégala en
+   Partner Center.
 4. **Crear extensión** en Partner Center → subir el zip → rellenar Availability (se recomienda
    `Hidden` al principio), Properties, Privacy (single purpose, justificación del content script,
    "no remote code", data usage) y Store listing (descripción ≥250 caracteres, logo 300×300,
