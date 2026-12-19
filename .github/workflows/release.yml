@@ -81,3 +81,15 @@ jobs:
       EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
       EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
       EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+
+  chrome:
+    name: Publish to Chrome Web Store
+    needs: [release-please, assets]
+    if: needs.release-please.outputs.release_created == 'true'
+    uses: ./.github/workflows/publish-chrome.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}
+    secrets:
+      CHROME_SERVICE_ACCOUNT_JSON: ${{ secrets.CHROME_SERVICE_ACCOUNT_JSON }}
+      CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+      CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}

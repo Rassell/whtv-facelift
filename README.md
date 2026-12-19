@@ -150,7 +150,7 @@ code detects if another instance is already active).
 
 ```text
 whtv-facelift/
-├── .github/workflows/         # CI, Pages deploy, release-please and Edge publish workflows
+├── .github/workflows/         # CI, Pages deploy, release-please and store publish workflows
 ├── release-please-config.json # release-please manifest config (version + changelog rules)
 ├── .release-please-manifest.json  # Last released version tracked by release-please
 ├── .husky/                    # Git hooks (pre-commit and commit-msg)
@@ -186,11 +186,13 @@ whtv-facelift/
 │   ├── package-extension.sh   # Rebuilds and packages the store zip
 │   ├── check-version.mjs      # Checks package/lock/manifest/tag version consistency
 │   ├── release-notes.mjs      # Extracts the CHANGELOG section for release notes
-│   └── publish-edge.mjs       # Uploads and submits a package via Edge Publish API
+│   ├── publish-edge.mjs       # Uploads and submits a package via Edge Publish API
+│   └── publish-chrome.mjs     # Uploads and publishes via Chrome Web Store API v2 (service account)
 ├── store/
 │   ├── partner-center.md      # Copy-ready texts and answers for Partner Center
+│   ├── chrome-web-store.md    # Chrome Web Store setup checklist, listing copy and pending steps
 │   ├── screenshots/           # 1280×800 screenshots for the listing
-│   └── assets/logo-300.png    # 300×300 logo for the listing
+│   └── assets/                # 300×300 logo and 440×280 Chrome promo tile
 ├── docs/                      # Public website (GitHub Pages): ES/EN index.html, privacy.html and assets
 ├── preview/                   # Interface screenshots (internal use)
 ├── PRIVACY.md                 # Source of the privacy policy (published at docs/privacy.html)
@@ -257,6 +259,24 @@ Manual initial setup (already done for the 1.0.0 listing):
 > `store/partner-center.md` (neutral name, `Hidden` visibility, non-affiliation disclaimer)
 > before publishing publicly.
 
+## Chrome Web Store
+
+- **Publisher ID:** `f6e5e409-64b0-4766-a9af-2bae7e8406e6`.
+- **GCP project:** `whtv-facelift-cws` with the Chrome Web Store API enabled and service account
+  `whtv-publisher@whtv-facelift-cws.iam.gserviceaccount.com`.
+- **GitHub secrets configured:** `CHROME_SERVICE_ACCOUNT_JSON` and `CHROME_PUBLISHER_ID`.
+- **Pending one-time manual step:** the Chrome Web Store API v2 cannot create the first item (and
+  browser automation is blocked on the Chrome Web Store dashboard), so the first upload, listing,
+  privacy fields and review submission must be done once in the Developer Dashboard. After that,
+  add the service account email in **Account**, copy the **Extension ID** and store it as the
+  `CHROME_EXTENSION_ID` GitHub secret.
+- Once configured, every release is uploaded and submitted automatically by
+  `.github/workflows/publish-chrome.yml` through `tools/publish-chrome.mjs` (API v2, service
+  account JWT auth, upload polling and `DEFAULT_PUBLISH`/`STAGED_PUBLISH`).
+
+Full checklist, copy-paste listing text and required assets:
+[`store/chrome-web-store.md`](store/chrome-web-store.md).
+
 ## Automation (GitHub Actions)
 
 - **CI** (`.github/workflows/ci.yml`): runs on pushes to `main`, pull requests and manual
@@ -268,11 +288,15 @@ Manual initial setup (already done for the 1.0.0 listing):
   release-please maintains the Release PR; when a release is created, a job checks out the tag,
   runs `npm run check`, builds the package, formats the release notes from `CHANGELOG.md`,
   attaches `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js` to the release and
-  calls the Edge publishing workflow.
+  calls the Edge and Chrome publishing workflows.
 - **Publish Edge Add-on** (`.github/workflows/publish-edge.yml`): reusable and manually
   dispatchable workflow that checks out the tag, rebuilds the package and submits it to Microsoft
   Edge Add-ons via `tools/publish-edge.mjs`, polling the upload and publish operations until they
   finish.
+- **Publish to Chrome Web Store** (`.github/workflows/publish-chrome.yml`): reusable and manually
+  dispatchable workflow that checks out the tag, rebuilds the package and submits it through the
+  Chrome Web Store API v2 via `tools/publish-chrome.mjs`. It skips gracefully with a notice until
+  the three `CHROME_*` secrets are configured.
 
 ## How it works under the hood
 
@@ -319,6 +343,7 @@ npm run package                # build + store zip
 npm run check                  # ESLint + Stylelint + Prettier + version + syntax
 npm run check:version          # package/lock/manifest versions must match
 npm run publish:edge           # submit dist zip via Edge Publish API (needs EDGE_* env)
+npm run publish:chrome         # submit dist zip via Chrome Web Store API v2 (needs CHROME_* env)
 npm run fix                    # automatic style fixes
 python3 tools/make_icon.py     # regenerates PNG icons and 300×300 logo
 ```

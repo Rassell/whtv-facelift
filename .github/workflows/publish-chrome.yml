@@ -1,0 +1,102 @@
+name: Publish to Chrome Web Store
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Git tag or version to publish (e.g. v1.2.0)
+        required: true
+        type: string
+      publish_type:
+        description: DEFAULT_PUBLISH (publish on approval) or STAGED_PUBLISH
+        required: false
+        type: string
+        default: DEFAULT_PUBLISH
+    secrets:
+      CHROME_SERVICE_ACCOUNT_JSON:
+        required: false
+      CHROME_PUBLISHER_ID:
+        required: false
+      CHROME_EXTENSION_ID:
+        required: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to publish (e.g. v1.2.0)
+        required: true
+        type: string
+      publish_type:
+        description: Publish mode
+        required: true
+        type: choice
+        default: DEFAULT_PUBLISH
+        options:
+          - DEFAULT_PUBLISH
+          - STAGED_PUBLISH
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-chrome-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Upload and submit to Chrome Web Store
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Chrome Web Store configuration
+        id: config
+        env:
+          CHROME_SERVICE_ACCOUNT_JSON: ${{ secrets.CHROME_SERVICE_ACCOUNT_JSON }}
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+        run: |
+          if [ -n "$CHROME_SERVICE_ACCOUNT_JSON" ] && [ -n "$CHROME_PUBLISHER_ID" ] && [ -n "$CHROME_EXTENSION_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Chrome Web Store secrets are not fully configured; skipping publication."
+          fi
+
+      - name: Checkout tag
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Set up Node
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.config.outputs.configured == 'true'
+        run: npm ci
+
+      - name: Verify version matches tag
+        if: steps.config.outputs.configured == 'true'
+        run: node tools/check-version.mjs "${{ inputs.tag }}"
+
+      - name: Run checks
+        if: steps.config.outputs.configured == 'true'
+        run: npm run check
+
+      - name: Build package
+        if: steps.config.outputs.configured == 'true'
+        run: npm run package
+
+      - name: Publish to Chrome Web Store
+        if: steps.config.outputs.configured == 'true'
+        env:
+          CHROME_SERVICE_ACCOUNT_JSON: ${{ secrets.CHROME_SERVICE_ACCOUNT_JSON }}
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+          CHROME_PUBLISH_TYPE: ${{ inputs.publish_type }}
+          PUBLISH_TAG: ${{ inputs.tag }}
+        run: |
+          VERSION="${PUBLISH_TAG#v}"
+          node tools/publish-chrome.mjs "dist/whtv-facelift-extension-${VERSION}.zip"
