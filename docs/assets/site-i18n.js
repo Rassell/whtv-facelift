@@ -155,7 +155,7 @@
         'Yes. WHTV Facelift detects your browser language (Spanish or English) and the system theme on load. The settings button (⚙) in the top bar lets you switch between Español and English and choose System, Dark or Light theme; your choices are saved in this browser. This website also follows your browser language and lets you switch it with the ES / EN selector in the header.',
       'home.faq.q7': 'Is it on the extensions store?',
       'home.faq.a7':
-        'Version 1.0.0 is published on <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> with Hidden visibility (reachable by direct link). The 1.1.0 update, with language and theme settings, will roll out as a store update once certified. You can also install the latest version as a local extension from the repository or as a userscript.',
+        'Version 1.0.0 is published on <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> with Hidden visibility (reachable by direct link). Version 1.1.0, with language and theme settings, is in review as a store update; once certified it will roll out automatically. You can also install the latest version as a local extension from the repository or as a userscript.',
       'home.legal.eyebrow': 'Legal notice',
       'home.legal.title': 'Unofficial project, not affiliated with Games Workshop.',
       'home.legal.p1':
@@ -384,7 +384,7 @@
         'Sí. WHTV Facelift detecta el idioma del navegador (español o inglés) y el tema del sistema al abrirse. El botón de ajustes (⚙) de la barra superior permite cambiar entre Español y English y elegir tema Sistema, Oscuro o Claro; tus elecciones se guardan en este navegador. Esta web también sigue el idioma de tu navegador y puedes cambiarlo con el selector ES / EN de la cabecera.',
       'home.faq.q7': '¿Está en la tienda de extensiones?',
       'home.faq.a7':
-        'La versión 1.0.0 está publicada en <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> con visibilidad <em>Hidden</em> (accesible por enlace directo). La actualización 1.1.0, con ajustes de idioma y tema, se desplegará como actualización de tienda cuando pase la certificación. También puedes instalar la última versión como extensión local desde el repositorio o como userscript.',
+        'La versión 1.0.0 está publicada en <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> con visibilidad <em>Hidden</em> (accesible por enlace directo). La versión 1.1.0, con ajustes de idioma y tema, está en revisión como actualización de tienda; cuando se certifique se desplegará automáticamente. También puedes instalar la última versión como extensión local desde el repositorio o como userscript.',
       'home.legal.eyebrow': 'Aviso legal',
       'home.legal.title': 'Proyecto no oficial, sin afiliación con Games Workshop.',
       'home.legal.p1':

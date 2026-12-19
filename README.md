@@ -173,7 +173,12 @@ whtv-facelift/
 **Status:** version `1.0.0` is **live** on Microsoft Edge Add-ons with `Hidden` visibility since
 December 19, 2026: https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp
 (Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`, Product ID
-`d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`).
+`d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`). Version `1.1.0` was built and
+submitted by the release workflow for tag `v1.1.0` on December 19, 2026 and is currently **in
+review**; 1.0.0 remains live until it is approved.
+
+The GitHub release for `v1.1.0` is at https://github.com/Rassell/whtv-facelift/releases/tag/v1.1.0
+(attached: `whtv-facelift-extension-1.1.0.zip` and `whtv-facelift.user.js`).
 
 Updates are automated with GitHub Actions through the Microsoft Edge Add-ons Publish API:
 
