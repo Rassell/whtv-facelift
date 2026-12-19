@@ -6,7 +6,7 @@ and as a userscript in Tampermonkey. It replaces the original UI with a modern s
 library: full catalog, search, categories, series pages, seasons, episodes, progress and "Continue
 watching".
 
-- **Stores**: <!-- store-status:stores:start -->[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available, v1.0.0) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (in review, v1.1.1) · Firefox Add-ons (planned)<!-- store-status:stores:end -->
+- **Stores**: <!-- store-status:stores:start -->[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available, v1.1.1) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (in review, v1.1.1) · Firefox Add-ons (planned)<!-- store-status:stores:end -->
 - **Direct download**: [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest) (extension zip + userscript)
 - **Project website**: https://rassell.github.io/whtv-facelift/ (available in Spanish and English, following your browser language)
 - **Privacy policy**: https://rassell.github.io/whtv-facelift/privacy.html
