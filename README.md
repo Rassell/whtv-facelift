@@ -157,6 +157,11 @@ whtv-facelift/
 
 ## Publicación en la tienda (Microsoft Edge Add-ons)
 
+**Estado:** versión `1.0.0` **en revisión** en Microsoft Edge Add-ons con visibilidad `Hidden` desde
+el 19 de diciembre de 2026 (Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`;
+publisher `RassellDev`). Cuando pase la certificación, la URL de la ficha aparecerá en Partner
+Center y se añadirá aquí.
+
 Guía detallada y textos listos para copiar/pegar: [`store/partner-center.md`](store/partner-center.md).
 
 Resumen:

@@ -14,11 +14,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - `CHANGELOG.md` siguiendo Keep a Changelog.
 - Página web pública del proyecto en GitHub Pages (`docs/`) con presentación, funcionalidades, instalación, privacidad y aviso legal de no afiliación con Games Workshop / Warhammer TV.
 - Repositorio hecho público y enlazado desde `package.json` y la documentación.
+- Envío de la versión `1.0.0` a Microsoft Edge Add-ons con visibilidad `Hidden` (en revisión desde el 19 de diciembre de 2026; Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`, publisher `RassellDev`).
 
 ### Changed
 
 - Nombre del proyecto estandarizado a **WHTV Facelift** en el manifest de la extensión, el userscript, la interfaz, el empaquetado y la documentación; se mantiene el slug `whtv-facelift`.
 - Descripción de la extensión y del userscript orientada al dominio `warhammertv.com` para evitar el uso de la marca en el nombre y en la descripción corta.
+- `short_name` del manifest reducido a `WHTV` para cumplir el límite de 12 caracteres de Microsoft Edge Add-ons.
 
 ## [1.0.0] - 2026-12-19
 

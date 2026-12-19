@@ -2,14 +2,24 @@
 
 Material listo para copiar/pegar en Partner Center. Ajusta lo que quieras antes de enviar.
 
+## Estado del envío (19 dic 2026)
+
+- **Estado:** `In review` — en revisión por Microsoft (hasta 7 días laborables).
+- **Versión:** `1.0.0` · **Visibilidad:** `Hidden` · **Mercados:** 241/241 · **Idioma:** English (United States).
+- **Store ID:** `0RDCKCM94TFQ` · **CRX ID:** `hfkmihajkdkoeopmojidehciihpdbnpp` · **Product ID:** `d0acee2e-d66b-4536-8e8d-3556abb5af4b`.
+- **Publisher display name:** `RassellDev` (cuenta individual, España; el nombre `Rassell` no estaba disponible).
+- **URL de la ficha:** se mostrará en Partner Center cuando pase la certificación; al estar en `Hidden` solo será accesible por enlace directo.
+- **Datos del envío:** paquete `whtv-facelift-extension-1.0.0.zip` verificado sin avisos; descripción y logo en English (US), 5 capturas 1280×800, 7 términos de búsqueda (`whtv`, `library`, `catalog`, `episodes`, `progress`, `player`, `search`); Privacy sin checkboxes de datos (no se recogen), las 3 certificaciones marcadas y URL de privacidad publicada; notas de certificación (1817/2000) explicando prueba sin cuenta y funciones premium.
+- **Siguientes pasos:** esperar el correo/estado de Microsoft; si se aprueba, la URL de la tienda aparecerá en Extension overview y se podrá enlazar en README y web. Para futuras versiones: subir `version` en `extension/manifest.json`, `npm run package`, subir el zip y enviar de nuevo.
+
 ## Antes de enviar: marca y visibilidad
 
-El nombre del proyecto está estandarizado como **WHTV Facelift** (`name` y `short_name` del
-manifest), un nombre neutro que no incluye la marca "Warhammer". Aun así, la descripción y las
-capturas mencionan y muestran Warhammer TV y su catálogo, que son contenido y marcas de Games
-Workshop. La política 2.2 de Edge Add-ons exige que los nombres, logos y contenido del listado
-sean propios o estén licenciados, y la 1.1.2 prohíbe sugerir representación de otra entidad sin
-permiso.
+El nombre del proyecto está estandarizado como **WHTV Facelift** (`name` del manifest) con
+`short_name` `WHTV` (Edge limita `short_name` a 12 caracteres), un nombre neutro que no incluye la
+marca "Warhammer". Aun así, la descripción y las capturas mencionan y muestran Warhammer TV y su
+catálogo, que son contenido y marcas de Games Workshop. La política 2.2 de Edge Add-ons exige que
+los nombres, logos y contenido del listado sean propios o estén licenciados, y la 1.1.2 prohíbe
+sugerir representación de otra entidad sin permiso.
 
 Recomendaciones para reducir riesgo de rechazo o de retirada por parte de Games Workshop:
 
@@ -24,13 +34,15 @@ Recomendaciones para reducir riesgo de rechazo o de retirada por parte de Games 
 
 ## Datos de la ficha (español)
 
-- **Nombre de la extensión (manifest):** `WHTV Facelift` · `short_name`: `WHTV Facelift`
+- **Nombre de la extensión (manifest):** `WHTV Facelift` · `short_name`: `WHTV` (límite de Edge: 12 caracteres)
 - **Descripción corta (manifest, 131/132 car.):**
   `Biblioteca ordenada para warhammertv.com: catálogo, búsqueda, series, episodios y progreso. Usa tu sesión y el reproductor oficial.`
 - **Idioma:** Español (es-ES). Opcional: añadir English (en-US) con la sección English de abajo.
 - **Categoría sugerida:** Entretenimiento (o Productividad si no está disponible).
-- **Contenido para adultos:** No (la extensión es una interfaz; el contenido lo sirve Warhammer TV
-  con sus propias clasificaciones por edad).
+- **Contenido para adultos / Mature content:** Sí (casilla marcada en Partner Center). La extensión
+  es una interfaz, pero muestra el catálogo y enlaces a contenido de Warhammer TV con
+  clasificaciones MA15+/M (violencia fantástica, etc.); se marcó «This item contains content that
+  might not be suitable for all ages» por coherencia con la política 2.12.
 - **Sitio web:** `https://rassell.github.io/whtv-facelift/` · **Soporte:** `sordesos@gmail.com`
 - **Términos de búsqueda (máx. 7 términos, máx. 21 palabras, cada uno ≤ 30 car.):**
   `whtv`, `biblioteca`, `catálogo`, `episodios`, `progreso`, `reproductor`, `búsqueda`
