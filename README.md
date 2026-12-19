@@ -275,7 +275,8 @@ Manual initial setup (already done for the 1.0.0 listing):
   account JWT auth, upload polling and `DEFAULT_PUBLISH`/`STAGED_PUBLISH`).
 
 Full checklist, copy-paste listing text and required assets:
-[`store/chrome-web-store.md`](store/chrome-web-store.md).
+[`store/chrome-web-store.md`](store/chrome-web-store.md). Research on other browsers (Firefox AMO,
+Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md).
 
 ## Automation (GitHub Actions)
 
