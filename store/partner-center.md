@@ -4,7 +4,7 @@ Material listo para copiar/pegar en Partner Center. Ajusta lo que quieras antes 
 
 ## Estado del envío (19 dic 2026)
 
-- **Versión live:** `1.1.1` (comprobado en el endpoint público de detalles de Edge Add-ons; sustituye a `1.0.0`). La búsqueda pública de Edge Add-ons todavía no devuelve la ficha al buscar «whtv facelift»; el enlace directo sí funciona. Revisar **Availability** en Partner Center si se quiere que aparezca en búsquedas.
+- **Versión live:** `1.1.1` (confirmado en Partner Center: **Version 1.1.1 · Live · Visibility Public**, y en el endpoint público de detalles; sustituye a `1.0.0`).
 - **URL de la ficha:** https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp
 - **Store ID:** `0RDCKCM94TFQ` · **CRX ID:** `hfkmihajkdkoeopmojidehciihpdbnpp` · **Product ID:** `d0acee2e-d66b-4536-8e8d-3556abb5af4b`.
 - **Publisher display name:** `RassellDev` (cuenta individual, España; el nombre `Rassell` no estaba disponible).
@@ -169,4 +169,4 @@ Other details:
 - [x] Logo 300×300 y capturas 1280×800 subidos.
 - [x] Descripción ES (≥250 caracteres) y short description del manifest (≤132) revisadas.
 - [x] Notas para certificación rellenadas (test sin cuenta + explicación de cuenta premium).
-- [x] Actualización `1.1.1` publicada (live) en Edge Add-ons; comprobar en Partner Center la visibilidad si se quiere que aparezca en la búsqueda pública (la ficha sigue accesible por enlace directo).
+- [x] Actualización `1.1.1` publicada y **Live** en Edge Add-ons con visibilidad **Public** (confirmado en Partner Center).
