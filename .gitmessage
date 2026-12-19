@@ -1,0 +1,13 @@
+# <tipo>(<ámbito opcional>): <resumen en imperativo, minúscula, sin punto final>
+#
+# Tipos permitidos: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+# Ámbitos sugeridos: ui, catalog, player, sync, build, deps, store, release
+# Longitud máxima de la cabecera: 100 caracteres
+#
+# Ejemplos:
+#   feat(player): add floating library shortcut on the official player
+#   fix(sync): keep cached catalog when a playlist request fails
+#   docs(readme): document lint and packaging commands
+#
+# Cuerpo opcional (líneas <= 120 caracteres): explica el QUÉ y el POR QUÉ, no el CÓMO.
+# Footer opcional: BREAKING CHANGE: ... / Refs: #123
