@@ -114,8 +114,16 @@
       'home.install.eyebrow': 'Installation',
       'home.install.title': 'Choose how to install it.',
       'home.install.intro':
-        'The extension and the userscript run the same code; install only one. It is designed and tested on Microsoft Edge with a Warhammer TV account.',
-      'home.install.edgeTag': 'Recommended',
+        'Install WHTV Facelift from Microsoft Edge Add-ons (recommended), or choose one of the alternatives below. The extension and the userscript run the same code; install only one.',
+      'home.install.storeTag': 'Recommended',
+      'home.install.storeTitle': 'Microsoft Edge Add-ons',
+      'home.install.store1':
+        'Open the store listing (Hidden listing, direct link): <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">WHTV Facelift on Edge Add-ons ↗</a>.',
+      'home.install.store2': 'Click <strong>Get</strong> and confirm the installation in Microsoft Edge.',
+      'home.install.store3': 'Reload <code>https://warhammertv.com/</code> or open a new tab.',
+      'home.install.storeNote':
+        '<strong>Note:</strong> version <code>1.1.0</code> is currently in review; until it is approved, the store listing installs <code>1.0.0</code>. The listing uses <code>Hidden</code> visibility, so it is only reachable through its direct link.',
+      'home.install.edgeTag': 'Local / development',
       'home.install.edgeTitle': 'Local Edge extension',
       'home.install.edge1':
         'Download the latest <code>whtv-facelift-extension-&lt;version&gt;.zip</code> from <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> and unzip it, or clone and build from source:<pre><code>git clone https://github.com/Rassell/whtv-facelift.git\ncd whtv-facelift\nnpm ci\nnpm run build</code></pre>',
@@ -269,7 +277,7 @@
       'home.hero.lead':
         '<strong>WHTV Facelift</strong> es una interfaz alternativa y no oficial para <code>warhammertv.com</code>. Convierte el catálogo en una biblioteca tipo plataforma de streaming —con búsqueda, categorías, fichas de serie, temporadas y tu progreso— manteniendo tu sesión y el reproductor oficial.',
       'home.hero.ctaInstall': 'Cómo instalarlo',
-      'home.hero.ctaStore': 'Ver en Edge Add-ons ↗',
+      'home.hero.ctaStore': 'Instalar desde Edge Add-ons ↗',
       'home.hero.ctaGithub': 'Ver código en GitHub ↗',
       'home.hero.note': 'Proyecto personal no oficial · Sin afiliación con Games Workshop ni Warhammer TV',
       'home.hero.imgAlt':
@@ -342,8 +350,16 @@
       'home.install.eyebrow': 'Instalación',
       'home.install.title': 'Elige cómo instalarlo.',
       'home.install.intro':
-        'La extensión y el userscript ejecutan el mismo código; instala solo uno. Está pensado y probado en Microsoft Edge con una cuenta de Warhammer TV.',
-      'home.install.edgeTag': 'Recomendado',
+        'Instala WHTV Facelift desde Microsoft Edge Add-ons (recomendado) o elige una de las alternativas. La extensión y el userscript ejecutan el mismo código; instala solo uno.',
+      'home.install.storeTag': 'Recomendado',
+      'home.install.storeTitle': 'Microsoft Edge Add-ons',
+      'home.install.store1':
+        'Abre la ficha de la tienda (listado <em>Hidden</em>, enlace directo): <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">WHTV Facelift en Edge Add-ons ↗</a>.',
+      'home.install.store2': 'Pulsa <strong>Obtener</strong> y confirma la instalación en Microsoft Edge.',
+      'home.install.store3': 'Recarga <code>https://warhammertv.com/</code> o abre una pestaña nueva.',
+      'home.install.storeNote':
+        '<strong>Nota:</strong> la versión <code>1.1.0</code> está en revisión; hasta que se apruebe, la ficha de la tienda instala la <code>1.0.0</code>. El listado tiene visibilidad <code>Hidden</code>, por lo que solo es accesible mediante su enlace directo.',
+      'home.install.edgeTag': 'Local / desarrollo',
       'home.install.edgeTitle': 'Extensión local para Edge',
       'home.install.edge1':
         'Descarga el último <code>whtv-facelift-extension-&lt;version&gt;.zip</code> desde <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> y descomprímelo, o clona y compila desde el código:<pre><code>git clone https://github.com/Rassell/whtv-facelift.git\ncd whtv-facelift\nnpm ci\nnpm run build</code></pre>',

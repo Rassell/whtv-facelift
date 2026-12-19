@@ -69,11 +69,20 @@ site's own internal API and cached in your browser (IndexedDB).
 
 ## Installation
 
-### Option A (recommended): Edge Add-ons or local extension
+### Option A (recommended): Microsoft Edge Add-ons
 
-**From Microsoft Edge Add-ons (Hidden listing, direct link):** open
-https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp and click
-**Get**. Version `1.1.0` is currently in review; until it is approved the listing installs `1.0.0`.
+1. Open the store listing (Hidden listing, direct link):
+   https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp
+2. Click **Get** and confirm the installation in Microsoft Edge.
+3. Reload `https://warhammertv.com/` (or open a new tab).
+
+> The listing has `Hidden` visibility, so it is only reachable through its direct link. Version
+> `1.1.0` is currently in review; until it is approved, the store listing installs `1.0.0`.
+
+You will see the new interface. If you want to disable it, turn off the extension in
+`edge://extensions` or click "View original site" inside the app.
+
+### Option B: Local Edge extension (GitHub release or source)
 
 **From a GitHub release (latest version):**
 
@@ -92,14 +101,14 @@ npm ci
 npm run build        # generates extension/content.js (git-ignored)
 ```
 
-You will see the new interface. If you want to disable it, turn off the extension in
-`edge://extensions` or click "View original site" inside the app.
+Then click **Load unpacked** and choose the `extension` folder. If you want to disable it, turn
+off the extension in `edge://extensions` or click "View original site" inside the app.
 
-> It is an unpacked development extension: Edge may show the usual "developer mode extensions"
-> warning on startup. This is normal and does not affect how it works. The extension does not
-> request extra permissions: it only runs on `warhammertv.com`.
+> It is an unpacked extension: Edge may show the usual "developer mode extensions" warning on
+> startup. This is normal and does not affect how it works. The extension does not request extra
+> permissions: it only runs on `warhammertv.com`.
 
-### Option B: Tampermonkey / Violentmonkey
+### Option C: Tampermonkey / Violentmonkey
 
 1. Install **Tampermonkey** (or Violentmonkey) from Edge extensions. If Edge shows a warning,
    enable "Allow user scripts" in the extension details.

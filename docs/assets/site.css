@@ -628,6 +628,10 @@ p {
   background: linear-gradient(180deg, rgb(210 169 79 / 7%) 0%, var(--panel) 42%);
 }
 
+.install-card--wide {
+  grid-column: 1 / -1;
+}
+
 .tag {
   display: inline-block;
   margin-bottom: 10px;

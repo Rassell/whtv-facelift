@@ -19,8 +19,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/home.jpg" />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
-    <script src="assets/site-i18n.js?v=3"></script>
-    <link rel="stylesheet" href="assets/site.css?v=2" />
+    <script src="assets/site-i18n.js?v=4"></script>
+    <link rel="stylesheet" href="assets/site.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#contenido" data-i18n="common.skip">Skip to content</a>
@@ -61,8 +61,8 @@
               categories, series pages, seasons and your progress — while keeping your session and the official player.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#instalacion" data-i18n="home.hero.ctaInstall">How to install it</a>
-              <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener" data-i18n="home.hero.ctaStore">Get it on Edge Add-ons ↗</a>
+              <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener" data-i18n="home.hero.ctaStore">Get it on Edge Add-ons ↗</a>
+              <a class="btn btn-ghost" href="#instalacion" data-i18n="home.hero.ctaInstall">How to install it</a>
               <a class="btn btn-ghost" href="https://github.com/Rassell/whtv-facelift" rel="noopener" data-i18n="home.hero.ctaGithub">View code on GitHub ↗</a>
             </div>
             <p class="unofficial-note">
@@ -298,13 +298,49 @@
             <p class="eyebrow" data-i18n="home.install.eyebrow">Installation</p>
             <h2 data-i18n="home.install.title">Choose how to install it.</h2>
             <p data-i18n="home.install.intro">
-              The extension and the userscript run the same code; install only one. It is designed and tested on
-              Microsoft Edge with a Warhammer TV account.
+              Install WHTV Facelift from Microsoft Edge Add-ons (recommended), or choose one of the alternatives below.
+              The extension and the userscript run the same code; install only one.
             </p>
           </div>
           <div class="install-grid">
             <article class="install-card recommended">
-              <span class="tag" data-i18n="home.install.edgeTag">Recommended</span>
+              <span class="tag" data-i18n="home.install.storeTag">Recommended</span>
+              <h3 data-i18n="home.install.storeTitle">Microsoft Edge Add-ons</h3>
+              <ol>
+                <li data-i18n="home.install.store1">
+                  Open the store listing (Hidden listing, direct link):
+                  <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">WHTV Facelift on Edge Add-ons ↗</a>.
+                </li>
+                <li data-i18n="home.install.store2">Click <strong>Get</strong> and confirm the installation in Microsoft Edge.</li>
+                <li data-i18n="home.install.store3">Reload <code>https://warhammertv.com/</code> or open a new tab.</li>
+              </ol>
+              <p class="callout" data-i18n="home.install.storeNote">
+                <strong>Note:</strong> version <code>1.1.0</code> is currently in review; until it is approved, the
+                store listing installs <code>1.0.0</code>. The listing uses <code>Hidden</code> visibility, so it is
+                only reachable through its direct link.
+              </p>
+            </article>
+            <article class="install-card">
+              <span class="tag" data-i18n="home.install.tmTag">Alternative</span>
+              <h3 data-i18n="home.install.tmTitle">Tampermonkey or Violentmonkey</h3>
+              <ol>
+                <li data-i18n="home.install.tm1">Install <strong>Tampermonkey</strong> or <strong>Violentmonkey</strong> from Edge extensions.</li>
+                <li data-i18n="home.install.tm2">
+                  Install <code>whtv-facelift.user.js</code> from
+                  <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a>,
+                  or create a new script in its panel and paste the build output from
+                  <code>dist/whtv-facelift.user.js</code> (run <code>npm run build</code> first).
+                </li>
+                <li data-i18n="home.install.tm3">Reload <code>https://warhammertv.com/</code>.</li>
+              </ol>
+              <p class="callout" data-i18n="home.install.tmNote">
+                <strong>Requirements:</strong> you need your own active Warhammer TV account and subscription for
+                premium content, just like on the official site. WHTV Facelift does not include, unlock or distribute
+                content.
+              </p>
+            </article>
+            <article class="install-card install-card--wide">
+              <span class="tag" data-i18n="home.install.edgeTag">Local / development</span>
               <h3 data-i18n="home.install.edgeTitle">Local Edge extension</h3>
               <ol>
                 <li data-i18n="home.install.edge1">
@@ -327,25 +363,6 @@ npm run build</code></pre>
                 <strong>Note:</strong> it is an unpacked development extension: Edge may show the usual “developer mode
                 extensions” warning. This is normal and does not affect how it works. It does not request permissions
                 for other sites: it only runs on <code>warhammertv.com</code>.
-              </p>
-            </article>
-            <article class="install-card">
-              <span class="tag" data-i18n="home.install.tmTag">Alternative</span>
-              <h3 data-i18n="home.install.tmTitle">Tampermonkey or Violentmonkey</h3>
-              <ol>
-                <li data-i18n="home.install.tm1">Install <strong>Tampermonkey</strong> or <strong>Violentmonkey</strong> from Edge extensions.</li>
-                <li data-i18n="home.install.tm2">
-                  Install <code>whtv-facelift.user.js</code> from
-                  <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a>,
-                  or create a new script in its panel and paste the build output from
-                  <code>dist/whtv-facelift.user.js</code> (run <code>npm run build</code> first).
-                </li>
-                <li data-i18n="home.install.tm3">Reload <code>https://warhammertv.com/</code>.</li>
-              </ol>
-              <p class="callout" data-i18n="home.install.tmNote">
-                <strong>Requirements:</strong> you need your own active Warhammer TV account and subscription for
-                premium content, just like on the official site. WHTV Facelift does not include, unlock or distribute
-                content.
               </p>
             </article>
           </div>
