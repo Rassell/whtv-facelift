@@ -6,6 +6,19 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Added
+
+- Web pública (`docs/`) multiidioma **Español / English**: detecta el idioma del navegador
+  (`navigator.languages`), selector ES/EN en la cabecera con preferencia guardada en
+  `localStorage`, seguimiento de `languagechange` mientras no haya elección manual y traducción
+  de textos, títulos, metaetiquetas, `aria-label` y textos alternativos.
+
+### Changed
+
+- `README.md` traducido íntegramente al inglés.
+- Corregido el desbordamiento horizontal en móvil de la sección de instalación de la web
+  (bloques `pre` dentro de tarjetas en rejilla).
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

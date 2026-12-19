@@ -1,279 +1,287 @@
 # WHTV Facelift
 
-**WHTV Facelift** es una interfaz alternativa, limpia y ordenada para **Warhammer TV**
-(`warhammertv.com`), pensada para suscriptores del servicio. Se instala en Edge como extensión
-local (o como userscript en Tampermonkey) y sustituye la UI original por una biblioteca tipo
-plataforma de streaming moderna: catálogo completo, búsqueda, categorías, fichas de serie,
-temporadas, episodios, progreso y "Continuar viendo".
+**WHTV Facelift** is an alternative, clean and tidy interface for **Warhammer TV**
+(`warhammertv.com`), aimed at subscribers to the service. It installs in Edge as a local
+extension (or as a userscript in Tampermonkey) and replaces the original UI with a modern
+streaming-style library: full catalog, search, categories, series pages, seasons, episodes,
+progress and "Continue watching".
 
-- **Web del proyecto**: https://rassell.github.io/whtv-facelift/
-- **Política de privacidad**: https://rassell.github.io/whtv-facelift/privacy.html
+- **Project website**: https://rassell.github.io/whtv-facelift/ (available in Spanish and English, following your browser language)
+- **Privacy policy**: https://rassell.github.io/whtv-facelift/privacy.html
 
-> **Aviso legal**: WHTV Facelift es un proyecto personal **no oficial** y no está afiliado,
-> patrocinado, respaldado ni asociado con Games Workshop Ltd. ni con Warhammer TV. "Warhammer",
-> "Warhammer TV", "Warhammer+" y sus logotipos son marcas de Games Workshop Ltd. Este proyecto no
-> descarga contenido ni elude la suscripción, el DRM ni el reproductor oficial.
+> **Legal notice**: WHTV Facelift is a personal, **unofficial** project and is not affiliated
+> with, sponsored by, endorsed by or associated with Games Workshop Ltd. or Warhammer TV.
+> "Warhammer", "Warhammer TV", "Warhammer+" and their logos are trademarks of Games Workshop
+> Ltd. This project does not download content or bypass the subscription, DRM or the official
+> player.
 
-**No descarga vídeos ni toca el reproductor oficial**: usa tu sesión ya iniciada de Warhammer TV
-y abre el player original de la web para reproducir. Los datos se leen de la propia API interna
-del sitio y se cachean en tu navegador (IndexedDB).
+**It does not download videos or touch the official player**: it uses your already signed-in
+Warhammer TV session and opens the website's original player for playback. Data is read from the
+site's own internal API and cached in your browser (IndexedDB).
 
-![Inicio](preview/home.jpg)
+![Home](preview/home.jpg)
 
-| Series                       | Ficha de serie             |
-| ---------------------------- | -------------------------- |
-| ![Series](preview/shows.jpg) | ![Ficha](preview/show.jpg) |
+| Series                       | Series page                      |
+| ---------------------------- | -------------------------------- |
+| ![Series](preview/shows.jpg) | ![Series page](preview/show.jpg) |
 
-![Búsqueda](preview/search.jpg)
+![Search](preview/search.jpg)
 
-## Qué hace
+## What it does
 
-- **Inicio**: hero con "Continuar viendo" (progreso y episodio exacto), filas de Continuar viendo,
-  Mi lista, Nuevos estrenos, Top 10 de la semana, Exclusivos Warhammer+, Animaciones originales,
-  Episodios de animación, Charlas y programas, Gratis para todos y Tráilers cinematográficos.
-- **Catálogo completo indexado**: 46 series con episodios y 869 episodios (72 temporadas con contenido).
-  Las 2 fichas de la web que ahora mismo no tienen episodios en la API se ocultan automáticamente.
-- **Series**: filtro por categoría (Animaciones, Pintura y modelismo, Batallas y partidas,
-  Lore y libros, Charlas y programas, Bandas sonoras), orden A–Z / más recientes / más episodios
-  y filtro por título.
-- **Búsqueda instantánea local** de series y episodios (atajo `/` para enfocar; `Enter` abre la
-  primera serie; `Esc` limpia).
-- **Ficha de serie**: sinopsis, año, edad, nº de temporadas/episodios, póster, fondo, botón
-  "Reanudar T·E" o "Reproducir", pestañas de temporada, lista de episodios con miniatura,
-  duración, edad, descripción, progreso ("En curso · 84%", "Visto") y fila "Más de <categoría>".
-- **Continuar viendo / Mi lista**: lee tus bookmarks y favoritos reales de Warhammer TV.
-  "Reanudar" abre el reproductor oficial en el punto guardado.
-- **Reproductor**: se mantiene el original; solo se añaden dos botones flotantes discretos,
-  "Biblioteca" y "Episodios" (este último si el episodio está en el catálogo en caché).
-- **Idioma y tema (Ajustes ⚙)**: interfaz disponible en **Español** y **English**. Al abrirse
-  detecta el idioma del navegador (`navigator.languages`); se puede cambiar al vuelo desde el menú
-  de ajustes de la barra superior y la elección se guarda en `localStorage` (el ayudante del
-  reproductor usa el idioma guardado). El tema se puede fijar en **Sistema / Oscuro / Claro**,
-  también persistido: en modo Sistema sigue `prefers-color-scheme` en vivo.
-- **Caché local**: el catálogo (~1,5 MB) se guarda en IndexedDB. Primera sincronización ≈ 6 s
-  (se muestra pantalla de carga con progreso); después la app abre al instante y se refresca
-  sola en segundo plano. Botón "Actualizar catálogo" para forzar recarga completa.
-- **Vuelta a la web original**: enlace "Ver la web original" en la barra lateral. En la web
-  nativa aparece un botón flotante "Activar Facelift" para volver.
+- **Home**: hero with "Continue watching" (progress and exact episode), rows for Continue
+  watching, My list, New releases, Top 10 this week, Warhammer+ exclusives, Original animations,
+  Animated episodes, Talks and shows, Free for everyone and Cinematic trailers.
+- **Full indexed catalog**: 46 series with episodes and 869 episodes (72 seasons with content).
+  The 2 series pages on the website that currently have no episodes in the API are hidden
+  automatically.
+- **Series**: filter by category (Animation, Painting & hobby, Battles & tabletop, Lore & books,
+  Talks and shows, Soundtracks), sort A–Z / newest / most episodes and filter by title.
+- **Instant local search** for series and episodes (`/` shortcut to focus; `Enter` opens the
+  first series; `Esc` clears).
+- **Series page**: synopsis, year, age rating, number of seasons/episodes, poster, backdrop,
+  "Resume S·E" or "Play" button, season tabs, episode list with thumbnail, duration, age rating,
+  description, progress ("In progress · 84%", "Watched") and a "More from <category>" row.
+- **Continue watching / My list**: reads your real Warhammer TV bookmarks and favorites.
+  "Resume" opens the official player at the saved point.
+- **Player**: the original player is kept; only two discreet floating buttons are added,
+  "Library" and "Episodes" (the latter if the episode is in the cached catalog).
+- **Language and theme (Settings ⚙)**: interface available in **Español** and **English**. On
+  open it detects the browser language (`navigator.languages`); you can switch on the fly from
+  the settings menu in the top bar and the choice is saved in `localStorage` (the player helper
+  uses the saved language). The theme can be set to **System / Dark / Light**, also persisted: in
+  System mode it follows `prefers-color-scheme` live.
+- **Local cache**: the catalog (~1.5 MB) is stored in IndexedDB. First sync ≈ 6 s (a loading
+  screen with progress is shown); after that the app opens instantly and refreshes itself in the
+  background. "Refresh catalog" button to force a full reload.
+- **Back to the original website**: "View original site" link in the sidebar. On the native
+  website a floating "Enable Facelift" button appears to switch back.
 
-## Qué NO hace
+## What it does NOT do
 
-- No descarga vídeos ni salta DRM, paywall o límites de suscripción. El playback siempre pasa por
-  el reproductor oficial de Warhammer TV con tu sesión.
-- No manda datos a servidores propios: todo corre en tu navegador y las peticiones van a
-  `warhammertv.com` (proxy interno `/api/client-feed`).
-- No toca ajustes de cuenta, suscripción, favoritos ni progreso salvo lo que hace el propio
-  reproductor oficial al ver un episodio.
+- It does not download videos or bypass DRM, paywall or subscription limits. Playback always goes
+  through the official Warhammer TV player with your session.
+- It does not send data to its own servers: everything runs in your browser and requests go to
+  `warhammertv.com` (internal `/api/client-feed` proxy).
+- It does not touch account settings, subscription, favorites or progress except for what the
+  official player itself does when you watch an episode.
 
-## Instalación
+## Installation
 
-### Opción A (recomendada): extensión local de Edge
+### Option A (recommended): local Edge extension
 
-1. Abre Edge y ve a `edge://extensions`.
-2. Activa **Modo de desarrollador** (interruptor de la izquierda).
-3. Pulsa **Cargar descomprimida** y elige la carpeta:
+1. Open Edge and go to `edge://extensions`.
+2. Enable **Developer mode** (the switch on the left).
+3. Click **Load unpacked** and choose the folder:
    `~/Documents/programacion/GitHub/whtv-facelift/extension`
-4. Recarga `https://warhammertv.com/` (o abre una pestaña nueva).
-5. Verás la interfaz nueva. Si quieres desactivarla, apaga la extensión en `edge://extensions`
-   o pulsa "Ver la web original" dentro de la app.
+4. Reload `https://warhammertv.com/` (or open a new tab).
+5. You will see the new interface. If you want to disable it, turn off the extension in
+   `edge://extensions` or click "View original site" inside the app.
 
-> Es una extensión desempaquetada de desarrollo: Edge puede mostrar el aviso habitual de
-> "extensiones en modo desarrollador" al arrancar. Es normal y no afecta al funcionamiento.
-> La extensión no pide permisos extra: solo se ejecuta en `warhammertv.com`.
+> It is an unpacked development extension: Edge may show the usual "developer mode extensions"
+> warning on startup. This is normal and does not affect how it works. The extension does not
+> request extra permissions: it only runs on `warhammertv.com`.
 
-### Opción B: Tampermonkey / Violentmonkey
+### Option B: Tampermonkey / Violentmonkey
 
-1. Instala **Tampermonkey** (o Violentmonkey) desde las extensiones de Edge. Si Edge muestra un
-   aviso, activa "Permitir scripts de usuario" en los detalles de la extensión.
-2. Sirve el archivo en local y ábrelo en Edge:
+1. Install **Tampermonkey** (or Violentmonkey) from Edge extensions. If Edge shows a warning,
+   enable "Allow user scripts" in the extension details.
+2. Serve the file locally and open it in Edge:
    ```bash
    cd ~/Documents/programacion/GitHub/whtv-facelift
    node tools/dev-server.mjs 8787
    ```
-   Abre `http://127.0.0.1:8787/dist/whtv-facelift.user.js` → Tampermonkey mostrará la pantalla
-   de instalación → **Instalar**.
-   (Alternativa: crea un script nuevo en el panel de Tampermonkey y pega el contenido de
+   Open `http://127.0.0.1:8787/dist/whtv-facelift.user.js` → Tampermonkey will show the
+   installation screen → **Install**.
+   (Alternative: create a new script in Tampermonkey's panel and paste the contents of
    `dist/whtv-facelift.user.js`.)
-3. Recarga `https://warhammertv.com/`.
+3. Reload `https://warhammertv.com/`.
 
-La extensión y el userscript hacen exactamente lo mismo; instala solo uno de los dos
-(el código detecta si ya hay otra instancia activa).
+The extension and the userscript do exactly the same thing; install only one of the two (the
+code detects if another instance is already active).
 
-## Uso
+## Usage
 
-- **Navegación**: barra lateral (Inicio, Series, Continuar viendo, Mi lista y las 6 categorías).
-  En pantallas estrechas se convierte en menú lateral desplegable.
-- **Buscar**: escribe en la barra superior (o pulsa `/`). Resultados separados en Series y
-  Episodios; `Enter` abre la primera serie; `Esc` sale de la búsqueda.
-- **Ver algo**: pulsa una serie para abrir su ficha; el botón dorado reproduce o reanuda.
-  Dentro de la ficha, las pestañas de temporada cambian sin perder el scroll.
-- **Reanudar**: en Inicio, las tarjetas de "Continuar viendo" y el botón del hero abren el
-  episodio en el reproductor oficial en el minuto guardado.
-- **Actualizar catálogo**: botón de la barra lateral; vuelve a leer playlists, progreso,
-  favoritos y todas las series/episodios (~6–8 s con progreso en directo).
-- **Volver a la web original**: enlace inferior de la barra lateral. En la web nativa aparece
-  "Activar Facelift" abajo a la derecha para regresar.
+- **Navigation**: sidebar (Home, Series, Continue watching, My list and the 6 categories). On
+  narrow screens it becomes a slide-out side menu.
+- **Search**: type in the top bar (or press `/`). Results are split into Series and Episodes;
+  `Enter` opens the first series; `Esc` leaves the search.
+- **Watch something**: click a series to open its page; the gold button plays or resumes. Inside
+  the series page, season tabs switch without losing scroll.
+- **Resume**: on Home, the "Continue watching" cards and the hero button open the episode in the
+  official player at the saved minute.
+- **Refresh catalog**: sidebar button; re-reads playlists, progress, favorites and all
+  series/episodes (~6–8 s with live progress).
+- **Back to the original website**: bottom link in the sidebar. On the native website an "Enable
+  Facelift" button appears at the bottom right to return.
+- **Settings**: gear button (⚙) in the top bar to change the interface language (Español /
+  English) and theme (System / Dark / Light).
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 whtv-facelift/
-├── .husky/                    # Hooks de git (pre-commit y commit-msg)
-├── .editorconfig              # Estilo de edición común (UTF-8, LF, 2 espacios)
-├── .nvmrc / .node-version     # Node fijado (22.19.0)
+├── .husky/                    # Git hooks (pre-commit and commit-msg)
+├── .editorconfig              # Shared editing style (UTF-8, LF, 2 spaces)
+├── .nvmrc / .node-version     # Pinned Node (22.19.0)
 ├── .npmrc                     # engine-strict, save-exact, fund=false
-├── .prettierrc.json           # Formato de código (Prettier)
+├── .prettierrc.json           # Code formatting (Prettier)
 ├── .prettierignore
-├── .stylelintrc.json          # Reglas de CSS (Stylelint)
+├── .stylelintrc.json          # CSS rules (Stylelint)
 ├── .stylelintignore
 ├── .commitlintrc.json         # Conventional Commits (Commitlint)
-├── .lintstagedrc.json         # Comprobaciones de archivos en staging
-├── .gitmessage                # Plantilla de mensaje de commit
+├── .lintstagedrc.json         # Checks for staged files
+├── .gitmessage                # Commit message template
 ├── .gitattributes
 ├── eslint.config.js           # ESLint flat config
 ├── package.json / package-lock.json
-├── CONTRIBUTING.md            # Guía de entorno, estilo, commits y changelog
+├── CONTRIBUTING.md            # Environment, style, commits and changelog guide
 ├── CHANGELOG.md               # Keep a Changelog + SemVer
-├── extension/                 # Extensión Edge lista para "Cargar descomprimida"
-│   ├── manifest.json          # MV3, content script en document_start (world: MAIN)
-│   ├── content.js             # Generado por build.mjs (código + estilos)
+├── extension/                 # Edge extension ready for "Load unpacked"
+│   ├── manifest.json          # MV3, document_start content script (world: MAIN)
+│   ├── content.js             # Generated by build.mjs (code + styles)
 │   └── icons/                 # icon16/48/128.png
 ├── dist/
-│   ├── whtv-facelift.user.js  # Userscript autocontenido (Tampermonkey/Violentmonkey)
-│   └── whtv-facelift-extension-<version>.zip  # Paquete para la tienda (manifest en la raíz)
+│   ├── whtv-facelift.user.js  # Self-contained userscript (Tampermonkey/Violentmonkey)
+│   └── whtv-facelift-extension-<version>.zip  # Store package (manifest at root)
 ├── src/
-│   ├── meta.txt               # Cabecera ==UserScript==
-│   ├── styles.css             # Diseño (se inyecta en un Shadow DOM aislado)
-│   └── app.js                 # Lógica: sync, catálogo, router por hash, vistas, player helper
+│   ├── meta.txt               # ==UserScript== header
+│   ├── styles.css             # Design (injected into an isolated Shadow DOM)
+│   └── app.js                 # Logic: sync, catalog, hash router, views, player helper
 ├── tools/
-│   ├── dev-server.mjs         # Servidor estático local con CORS (puerto 8787)
-│   ├── make_icon.py           # Genera iconos PNG e icono de tienda 300×300
-│   └── package-extension.sh   # Reconstruye y empaqueta el zip de la tienda
+│   ├── dev-server.mjs         # Local static server with CORS (port 8787)
+│   ├── make_icon.py           # Generates PNG icons and 300×300 store icon
+│   └── package-extension.sh   # Rebuilds and packages the store zip
 ├── store/
-│   ├── partner-center.md      # Textos y respuestas listas para Partner Center
-│   ├── screenshots/           # Capturas 1280×800 para el listado
-│   └── assets/logo-300.png    # Logo 300×300 para el listado
-├── docs/                      # Web pública (GitHub Pages): index.html, privacy.html y assets
-├── preview/                   # Capturas de la interfaz (uso interno)
-├── PRIVACY.md                 # Fuente de la política de privacidad (publicada en docs/privacy.html)
-├── build.mjs                  # Genera dist/whtv-facelift.user.js y extension/content.js
+│   ├── partner-center.md      # Copy-ready texts and answers for Partner Center
+│   ├── screenshots/           # 1280×800 screenshots for the listing
+│   └── assets/logo-300.png    # 300×300 logo for the listing
+├── docs/                      # Public website (GitHub Pages): ES/EN index.html, privacy.html and assets
+├── preview/                   # Interface screenshots (internal use)
+├── PRIVACY.md                 # Source of the privacy policy (published at docs/privacy.html)
+├── build.mjs                  # Generates dist/whtv-facelift.user.js and extension/content.js
 └── README.md
 ```
 
-## Publicación en la tienda (Microsoft Edge Add-ons)
+## Store publishing (Microsoft Edge Add-ons)
 
-**Estado:** versión `1.0.0` **en revisión** en Microsoft Edge Add-ons con visibilidad `Hidden` desde
-el 19 de diciembre de 2026 (Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`;
-publisher `RassellDev`). Cuando pase la certificación, la URL de la ficha aparecerá en Partner
-Center y se añadirá aquí.
+**Status:** version `1.0.0` **in review** on Microsoft Edge Add-ons with `Hidden` visibility since
+December 19, 2026 (Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`;
+publisher `RassellDev`). Once it passes certification, the listing URL will appear in Partner
+Center and will be added here.
 
-La versión **1.1.0** (interfaz multiidioma Español/English y temas Sistema/Oscuro/Claro) ya está
-construida en `dist/whtv-facelift-extension-1.1.0.zip`; se enviará como actualización cuando termine
-la revisión de la 1.0.0.
+Version **1.1.0** (multilingual Spanish/English interface and System/Dark/Light themes) is
+already built at `dist/whtv-facelift-extension-1.1.0.zip`; it will be submitted as an update once
+the 1.0.0 review finishes.
 
-Guía detallada y textos listos para copiar/pegar: [`store/partner-center.md`](store/partner-center.md).
+Detailed guide and copy-paste texts: [`store/partner-center.md`](store/partner-center.md).
 
-Resumen:
+Summary:
 
-1. **Cuenta de desarrollador**: entra en
-   [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login) con una
-   cuenta Microsoft (o GitHub) y regístrate en el programa Microsoft Edge. Es gratis.
-2. **Paquete**: `npm run package` (o `bash tools/package-extension.sh`) genera
-   `dist/whtv-facelift-extension-1.1.0.zip` con `manifest.json` en la raíz. La descripción del
-   manifest está limitada a 132 caracteres para que pase la validación de la tienda.
-3. **Política de privacidad**: ya está publicada en
-   https://rassell.github.io/whtv-facelift/privacy.html (fuente: `PRIVACY.md`); pégala en
+1. **Developer account**: sign in to
+   [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/public/login) with a
+   Microsoft (or GitHub) account and register for the Microsoft Edge program. It is free.
+2. **Package**: `npm run package` (or `bash tools/package-extension.sh`) generates
+   `dist/whtv-facelift-extension-1.1.0.zip` with `manifest.json` at the root. The manifest
+   description is limited to 132 characters so it passes the store validation.
+3. **Privacy policy**: it is already published at
+   https://rassell.github.io/whtv-facelift/privacy.html (source: `PRIVACY.md`); paste it into
    Partner Center.
-4. **Crear extensión** en Partner Center → subir el zip → rellenar Availability (se recomienda
-   `Hidden` al principio), Properties, Privacy (single purpose, justificación del content script,
-   "no remote code", data usage) y Store listing (descripción ≥250 caracteres, logo 300×300,
-   capturas 1280×800, hasta 7 términos de búsqueda).
-5. **Notas para certificación** (incluidas en `store/partner-center.md`): explica cómo probar la
-   extensión sin cuenta (catálogo, búsqueda, filas "Gratis para todos", reproductor oficial) y
-   por qué las funciones de cuenta (Continuar viendo / Mi lista / contenido premium) requieren
-   una suscripción real de Warhammer TV.
-6. **Enviar** y esperar la certificación (hasta 7 días laborables). Para actualizar: sube
-   `version` en `extension/manifest.json`, ejecuta `tools/package-extension.sh` y sube el zip.
+4. **Create extension** in Partner Center → upload the zip → fill in Availability (initially
+   `Hidden` is recommended), Properties, Privacy (single purpose, content script justification,
+   "no remote code", data usage) and Store listing (description ≥250 characters, 300×300 logo,
+   1280×800 screenshots, up to 7 search terms).
+5. **Certification notes** (included in `store/partner-center.md`): explain how to test the
+   extension without an account (catalog, search, "Free for everyone" rows, official player) and
+   why account features (Continue watching / My list / premium content) require a real Warhammer
+   TV subscription.
+6. **Submit** and wait for certification (up to 7 business days). To update: bump `version` in
+   `extension/manifest.json`, run `tools/package-extension.sh` and upload the zip.
 
-> Aviso: "Warhammer TV" y el arte del catálogo son marcas/contenido de Games Workshop. La
-> política 2.2 de Edge Add-ons exige contenido propio o licenciado; revisa las recomendaciones
-> de `store/partner-center.md` (nombre neutro, visibilidad `Hidden`, descargo de no afiliación)
-> antes de publicar en modo público.
+> Notice: "Warhammer TV" and the catalog artwork are trademarks/content of Games Workshop.
+> Edge Add-ons policy 2.2 requires own or licensed content; check the recommendations in
+> `store/partner-center.md` (neutral name, `Hidden` visibility, non-affiliation disclaimer)
+> before publishing publicly.
 
-## Cómo funciona por dentro
+## How it works under the hood
 
-- **Rutas**: la app intercepta `/`, `/series/<id>`, `/search` y "My Selection"
-  (`/player` se deja intacto). Las rutas propias usan hash (`/#/home`, `/#/shows`,
-  `/#/show/<id>?t=<temporada>`, `/#/search?q=...`, `/#/list`, `/#/continue`) para no recargar
-  ni chocar con el router de React de la web.
-- **API utilizada** (siempre a través del proxy same-origin que ya usa la web):
+- **Routes**: the app intercepts `/`, `/series/<id>`, `/search` and "My Selection" (`/player` is
+  left untouched). Its own routes use hashes (`/#/home`, `/#/shows`, `/#/show/<id>?t=<season>`,
+  `/#/search?q=...`, `/#/list`, `/#/continue`) to avoid reloading or clashing with the website's
+  React router.
+- **API used** (always through the same-origin proxy the website already uses):
   - `GET /api/client-feed?feed-url=https://zapp-gw.web.app/beacon/assets/<id>?overrideType=video`
-    → metadatos de serie y lista de temporadas.
+    → series metadata and season list.
   - `GET /api/client-feed?feed-url=https://zapp-gw.web.app/beacon/series/<id>/episodes?seasonNum=<n>&layout_id=363&loadPlaylist=true&include_total=true&limit=100`
-    → episodios de cada temporada (título, sinopsis, duración, edad, miniatura, `_webLink` al player).
+    → episodes for each season (title, synopsis, duration, age rating, thumbnail, `_webLink` to
+    the player).
   - `GET /api/client-feed?feed-url=https://zapp-gw.web.app/beacon/filtered-playlists/<id>/assets?...`
-    → filas destacadas (4, 51, 6, 34, 43, 13, 19, 20).
-  - `GET /api/client-feed?feed-url=https://zapp-gw.web.app/beacon/user-data/bookmarks?...` y
-    `.../user-data/favorites?...` → Continuar viendo y Mi lista.
-- **Sincronización**: 48 fichas semilla (descubiertas navegando el catálogo) + lo que aparezca
-  en playlists, favoritos y bookmarks. Se descargan en paralelo (6 workers) y se guardan en
-  IndexedDB (`whtvfx-db` → `kv/catalog`). El catálogo se refresca en segundo plano si tiene más
-  de 3 min (playlists/usuario) o si alguna serie supera 24 h; "Actualizar catálogo" fuerza todo.
-- **Progreso**: se mapea por `id` de episodio con los bookmarks de la cuenta; por eso los
-  episodios muestran porcentaje aunque el bookmark solo traiga el id del episodio.
-- **Aislamiento**: la UI vive en un Shadow DOM (`#whtvfx-host`) con CSS propio; se oculta el
-  contenido nativo por CSS y se bloquea el scroll del body. La web original sigue cargando
-  detrás (invisible) para no romper cookies/sesión.
-- **Reproductor**: los enlaces `_webLink` son exactamente los que usa la web nativa
-  (`/player?self-link=...video-preload...&screen-id=...`). El helper de `/player` solo añade
-  botones fijos que se autoocultan.
+    → featured rows (4, 51, 6, 34, 43, 13, 19, 20).
+  - `GET /api/client-feed?feed-url=https://zapp-gw.web.app/beacon/user-data/bookmarks?...` and
+    `.../user-data/favorites?...` → Continue watching and My list.
+- **Sync**: 48 seed series (discovered browsing the catalog) + whatever appears in playlists,
+  favorites and bookmarks. Downloaded in parallel (6 workers) and stored in IndexedDB
+  (`whtvfx-db` → `kv/catalog`). The catalog refreshes in the background if older than 3 min
+  (playlists/user) or if any series is older than 24 h; "Refresh catalog" forces everything.
+- **Progress**: mapped by episode `id` with the account's bookmarks; that is why episodes show a
+  percentage even when the bookmark only carries the episode id.
+- **Isolation**: the UI lives in a Shadow DOM (`#whtvfx-host`) with its own CSS; native content is
+  hidden with CSS and body scroll is blocked. The original website keeps loading behind (invisible)
+  so cookies/session are not broken.
+- **Player**: `_webLink` links are exactly the ones used by the native website
+  (`/player?self-link=...video-preload...&screen-id=...`). The `/player` helper only adds fixed
+  buttons that auto-hide.
 
-## Desarrollo
+## Development
 
-Requisitos: **Node 22.19.0** y **npm 10.9.3** (fijados en `.nvmrc`, `.node-version`, `package.json`
-y `.npmrc`). La guía completa de entorno, estilo, commits y changelog está en
+Requirements: **Node 22.19.0** and **npm 10.9.3** (pinned in `.nvmrc`, `.node-version`,
+`package.json` and `.npmrc`). The full guide to environment, style, commits and changelog is in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ```bash
 cd ~/Documents/programacion/GitHub/whtv-facelift
 nvm use                        # Node 22.19.0
-npm ci                         # instala devDependencies y activa los hooks de Husky
-npm run dev                    # servidor local (http://127.0.0.1:8787)
-npm run build                  # reconstruye dist/ y extension/content.js
-npm run package                # build + zip de la tienda
+npm ci                         # installs devDependencies and enables Husky hooks
+npm run dev                    # local server (http://127.0.0.1:8787)
+npm run build                  # rebuilds dist/ and extension/content.js
+npm run package                # build + store zip
 npm run check                  # ESLint + Stylelint + Prettier + node --check
-npm run fix                    # arreglos automáticos de estilo
-python3 tools/make_icon.py     # regenera iconos PNG y logo 300×300
+npm run fix                    # automatic style fixes
+python3 tools/make_icon.py     # regenerates PNG icons and 300×300 logo
 ```
 
-- **Tooling y estilo**: Prettier (`.prettierrc.json`), ESLint (`eslint.config.js`, flat config),
-  Stylelint (`.stylelintrc.json`), EditorConfig (`.editorconfig`) y `.gitattributes`.
-- **Commits estructurados (forzados)**: Conventional Commits con Commitlint (`.commitlintrc.json`)
-  - Husky (`.husky/commit-msg` rechaza cabeceras inválidas) + lint-staged
-    (`.husky/pre-commit` pasa ESLint, Stylelint y Prettier a los archivos en staging). Plantilla de
-    mensaje opcional: `git config commit.template .gitmessage`.
-- **Changelog y versionado**: [`CHANGELOG.md`](CHANGELOG.md) sigue Keep a Changelog + SemVer. Anota
-  los cambios en `[Unreleased]`; al publicar una versión actualiza también la versión en
-  `package.json`, `extension/manifest.json` y `src/meta.txt`, y regenera con `npm run package`.
-- **Generados**: no edites a mano `dist/**` ni `extension/content.js`; se reconstruyen con
-  `npm run build` o `npm run package` y se commitean junto a `src/`.
-- Para probar sin instalar: abre `warhammertv.com` en Edge, abre DevTools → Console y pega el
-  contenido completo de `dist/whtv-facelift.user.js`. El script se puede reinyectar varias veces
-  (se limpia solo con `window.__whtvfxTeardown`).
-- Endpoints y datos de la web pueden cambiar sin aviso; si Warhammer TV renombra una playlist o
-  cambia el formato de `_webLink`, habrá que ajustar `src/app.js`. El catálogo semilla está en
-  `SEED_SERIES` y las categorías en `SERIES_CATEGORY`.
+- **Tooling and style**: Prettier (`.prettierrc.json`), ESLint (`eslint.config.js`, flat config),
+  Stylelint (`.stylelintrc.json`), EditorConfig (`.editorconfig`) and `.gitattributes`.
+- **Structured commits (enforced)**: Conventional Commits with Commitlint (`.commitlintrc.json`)
+  - Husky (`.husky/commit-msg` rejects invalid headers) + lint-staged (`.husky/pre-commit` runs
+    ESLint, Stylelint and Prettier on staged files). Optional message template:
+    `git config commit.template .gitmessage`.
+- **Changelog and versioning**: [`CHANGELOG.md`](CHANGELOG.md) follows Keep a Changelog + SemVer.
+  Record changes under `[Unreleased]`; when releasing a version, also update the version in
+  `package.json`, `extension/manifest.json` and `src/meta.txt`, and rebuild with
+  `npm run package`.
+- **Generated files**: do not edit `dist/**` or `extension/content.js` by hand; rebuild them with
+  `npm run build` or `npm run package` and commit them together with `src/`.
+- To test without installing: open `warhammertv.com` in Edge, open DevTools → Console and paste the
+  full contents of `dist/whtv-facelift.user.js`. The script can be re-injected several times (it
+  cleans itself up via `window.__whtvfxTeardown`).
+- The website in `docs/` is plain static HTML/CSS/JS; its translations live in
+  `docs/assets/site-i18n.js` and follow the browser language (`navigator.languages`), with an
+  ES/EN selector in the header that stores the manual choice in `localStorage`.
+- Endpoints and website data may change without notice; if Warhammer TV renames a playlist or
+  changes the `_webLink` format, `src/app.js` will need adjusting. The seed catalog is in
+  `SEED_SERIES` and the categories in `SERIES_CATEGORY`.
 
-## Notas y limitaciones conocidas
+## Notes and known limitations
 
-- Algunos pósters originales ya traen su propio banner ("EXCLUSIVE", "GRATIS") integrado en la
-  imagen; se muestran tal cual.
-- "Battle Report ...Report?" y "Blacktalon Original Score" existen como fichas en la web pero su
-  API no devuelve episodios; se ocultan del catálogo hasta que tengan contenido.
-- "Continuar viendo" depende de lo que Warhammer TV devuelva en `bookmarks`; tras terminar un
-  episodio puede tardar unos minutos en reflejarse (el reproductor oficial actualiza el progreso
-  y la app lo lee en la siguiente sincronización).
-- La app no implementa añadir/quitar favoritos; "Mi lista" muestra los favoritos que ya tengas
-  marcados en Warhammer TV.
-- Proyecto personal/local, sin relación con Games Workshop. Úsalo solo con tu suscripción y bajo
-  los términos de Warhammer TV.
+- Some original posters already include their own banner ("EXCLUSIVE", "FREE") in the image;
+  they are shown as is.
+- "Battle Report ...Report?" and "Blacktalon Original Score" exist as pages on the website but
+  their API returns no episodes; they are hidden from the catalog until they have content.
+- "Continue watching" depends on what Warhammer TV returns in `bookmarks`; after finishing an
+  episode it may take a few minutes to update (the official player updates progress and the app
+  reads it on the next sync).
+- The app does not implement adding/removing favorites; "My list" shows the favorites you already
+  have marked on Warhammer TV.
+- Personal/local project, unrelated to Games Workshop. Use it only with your subscription and
+  under Warhammer TV's terms.
