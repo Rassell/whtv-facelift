@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WHTV Facelift — Interfaz alternativa no oficial para Warhammer TV</title>
+    <meta
+      name="description"
+      content="WHTV Facelift es una extensión para Edge y userscript no oficial que reorganiza Warhammer TV (warhammertv.com) en una biblioteca clara: catálogo, búsqueda, episodios y progreso. Sin afiliación con Games Workshop ni Warhammer TV."
+    />
+    <meta name="theme-color" content="#090a0c" />
+    <meta property="og:title" content="WHTV Facelift — Interfaz alternativa no oficial para Warhammer TV" />
+    <meta
+      property="og:description"
+      content="Una biblioteca ordenada para warhammertv.com: catálogo completo, búsqueda, series, episodios y progreso. Mantiene tu sesión y el reproductor oficial. Proyecto no oficial, sin afiliación con Games Workshop."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/home.jpg" />
+    <link rel="icon" type="image/png" href="assets/icon128.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="WHTV Facelift, inicio">
+          <img src="assets/icon128.png" alt="" width="36" height="36" />
+          <span class="brand-text">
+            <span class="brand-kicker">WHTV</span>
+            <span class="brand-name">Facelift</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#caracteristicas">Características</a>
+          <a href="#capturas">Capturas</a>
+          <a href="#instalacion">Instalación</a>
+          <a href="#faq">Preguntas</a>
+          <a href="privacy.html">Privacidad</a>
+          <a class="nav-cta" href="https://github.com/Rassell/whtv-facelift" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Extensión para Edge · Userscript</p>
+            <h1>Tu biblioteca de Warhammer TV, por fin ordenada.</h1>
+            <p class="lead">
+              <strong>WHTV Facelift</strong> es una interfaz alternativa y no oficial para
+              <code>warhammertv.com</code>. Convierte el catálogo en una biblioteca tipo plataforma de streaming —con
+              búsqueda, categorías, fichas de serie, temporadas y tu progreso— manteniendo tu sesión y el reproductor
+              oficial.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#instalacion">Cómo instalarlo</a>
+              <a class="btn btn-ghost" href="https://github.com/Rassell/whtv-facelift" rel="noopener">Ver código en GitHub ↗</a>
+            </div>
+            <p class="unofficial-note">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Proyecto personal no oficial · Sin afiliación con Games Workshop ni Warhammer TV</span>
+            </p>
+          </div>
+          <div class="hero-visual">
+            <figure class="shot-frame">
+              <img
+                src="assets/home.jpg"
+                alt="Captura de la interfaz de WHTV Facelift: inicio con el hero de Continuar viendo y filas de series"
+                width="1280"
+                height="800"
+              />
+              <figcaption>Inicio: «Continuar viendo» y filas del catálogo</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Datos del catálogo">
+        <div class="wrap">
+          <div class="metrics-grid">
+            <div class="metric"><strong>46</strong><span>series con episodios indexadas</span></div>
+            <div class="metric"><strong>869</strong><span>episodios con título, duración y descripción</span></div>
+            <div class="metric"><strong>6</strong><span>categorías para encontrar lo que buscas</span></div>
+            <div class="metric"><strong>0</strong><span>datos enviados al desarrollador</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="caracteristicas">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Qué hace</p>
+            <h2>Todo el catálogo, bien organizado y sin ruido.</h2>
+            <p>
+              WHTV Facelift sustituye la interfaz de Warhammer TV por una capa propia más clara, pero sigue usando la
+              web y el reproductor oficiales por debajo. Tú inicias sesión y reproduces como siempre; la extensión solo
+              pone orden.
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6" /></svg>
+              </div>
+              <h3>Inicio tipo plataforma de streaming</h3>
+              <p>
+                Hero con «Continuar viendo» y filas claras: Mi lista, Nuevos estrenos, Top 10 de la semana, Exclusivos
+                Warhammer+, Animaciones originales, Episodios de animación, Charlas y programas, Gratis para todos y
+                Tráilers.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 4v16M16 4v16M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5" /></svg>
+              </div>
+              <h3>Catálogo completo y ordenado</h3>
+              <p>
+                46 series con episodios y 869 episodios en 6 categorías: Animaciones, Pintura y modelismo, Batallas y
+                partidas, Lore y libros, Charlas y programas y Bandas sonoras. Filtra, ordena y encuentra por título.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6" /></svg>
+              </div>
+              <h3>Búsqueda instantánea</h3>
+              <p>
+                Encuentra series y episodios mientras escribes. Pulsa <code>/</code> en cualquier pantalla para enfocar
+                la búsqueda; <code>Enter</code> abre la primera serie y <code>Esc</code> la limpia.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" /></svg>
+              </div>
+              <h3>Fichas de serie completas</h3>
+              <p>
+                Póster, fondo, sinopsis, año, clasificación por edad, pestañas de temporada y lista de episodios con
+                miniatura, duración, descripción y progreso. Sabes qué ves y por dónde vas antes de darle a play.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.4L5.5 21V4a1 1 0 0 1 1-1z" /></svg>
+              </div>
+              <h3>Continúa donde lo dejaste</h3>
+              <p>
+                «Continuar viendo» y «Mi lista» leen tu progreso y tus favoritos reales de Warhammer TV. El botón
+                «Reanudar» abre el reproductor oficial en el punto exacto donde lo dejaste.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.3 5.6 3.7-5.6 3.7z" fill="currentColor" stroke="none" /></svg>
+              </div>
+              <h3>El reproductor oficial, intacto</h3>
+              <p>
+                La reproducción siempre pasa por el reproductor oficial de Warhammer TV. La extensión solo añade dos
+                botones discretos en esa página: «Biblioteca» y «Episodios».
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="transparencia-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Transparencia</p>
+            <h2 id="transparencia-title">Claro sobre lo que hace y lo que no.</h2>
+          </div>
+          <div class="split">
+            <div class="list-card list-card--yes">
+              <h3>Lo que sí hace</h3>
+              <ul>
+                <li>Reorganiza la interfaz de <code>warhammertv.com</code> en una biblioteca más clara y navegable.</li>
+                <li>Lee el catálogo y tus datos de usuario directamente del propio sitio, con tu sesión.</li>
+                <li>Guarda una caché local del catálogo en tu navegador para abrir al instante.</li>
+                <li>Te permite volver a la web original en cualquier momento con «Ver la web original».</li>
+                <li>Es gratis y no incluye anuncios, analítica, rastreadores ni código remoto.</li>
+              </ul>
+            </div>
+            <div class="list-card list-card--no">
+              <h3>Lo que no hace</h3>
+              <ul>
+                <li>No descarga vídeos ni aloja contenido.</li>
+                <li>No elude la suscripción de Warhammer TV, el DRM ni el paywall.</li>
+                <li>No envía tus datos al desarrollador ni a terceros.</li>
+                <li>No modifica tu cuenta, tus favoritos ni tu suscripción.</li>
+                <li>No es una web ni una app oficial de Games Workshop o Warhammer TV.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="capturas">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Capturas</p>
+            <h2>Así se ve por dentro.</h2>
+            <p>Interfaz en español sobre el catálogo de Warhammer TV; el contenido y sus imágenes pertenecen a sus titulares.</p>
+          </div>
+          <div class="gallery">
+            <figure class="wide">
+              <img src="assets/home.jpg" alt="Inicio de WHTV Facelift con hero de Continuar viendo y filas de series" loading="lazy" width="1280" height="800" />
+              <figcaption>Inicio · Continuar viendo y filas destacadas</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/series.jpg" alt="Catálogo de series en cuadrícula con filtros por categoría" loading="lazy" width="1280" height="800" />
+              <figcaption>Series · filtros por categoría y orden</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/show.jpg" alt="Ficha de la serie Warhammer Colour Masterclass con temporadas y episodios" loading="lazy" width="1280" height="800" />
+              <figcaption>Ficha de serie · temporadas y episodios</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/search.jpg" alt="Búsqueda de astartes con resultados de series y episodios" loading="lazy" width="1280" height="800" />
+              <figcaption>Búsqueda instantánea de series y episodios</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/continue.jpg" alt="Pantalla de Continuar viendo con tarjetas de episodios en curso" loading="lazy" width="1280" height="800" />
+              <figcaption>Continuar viendo · retoma en el punto guardado</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="instalacion">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Instalación</p>
+            <h2>Elige cómo instalarlo.</h2>
+            <p>
+              La extensión y el userscript ejecutan el mismo código; instala solo uno. Está pensado y probado en
+              Microsoft Edge con una cuenta de Warhammer TV.
+            </p>
+          </div>
+          <div class="install-grid">
+            <article class="install-card recommended">
+              <span class="tag">Recomendado</span>
+              <h3>Extensión local para Edge</h3>
+              <ol>
+                <li>
+                  Clona o descarga el repositorio:
+                  <pre><code>git clone https://github.com/Rassell/whtv-facelift.git</code></pre>
+                </li>
+                <li>Abre <code>edge://extensions</code> y activa <strong>Modo de desarrollador</strong>.</li>
+                <li>Pulsa <strong>Cargar descomprimida</strong> y elige la carpeta <code>whtv-facelift/extension</code>.</li>
+                <li>Recarga <code>https://warhammertv.com/</code> o abre una pestaña nueva.</li>
+              </ol>
+              <p class="callout">
+                <strong>Nota:</strong> es una extensión desempaquetada de desarrollo: Edge puede mostrar el aviso habitual
+                de «extensiones en modo desarrollador». No pide permisos para otros sitios: solo se ejecuta en
+                <code>warhammertv.com</code>.
+              </p>
+            </article>
+            <article class="install-card">
+              <span class="tag">Alternativa</span>
+              <h3>Tampermonkey o Violentmonkey</h3>
+              <ol>
+                <li>Instala <strong>Tampermonkey</strong> o <strong>Violentmonkey</strong> desde las extensiones de Edge.</li>
+                <li>
+                  Crea un script nuevo en su panel y pega el contenido de
+                  <code>dist/whtv-facelift.user.js</code> del repositorio (o instálalo desde una URL local servida con
+                  <code>npm run dev</code>).
+                </li>
+                <li>Recarga <code>https://warhammertv.com/</code>.</li>
+              </ol>
+              <p class="callout">
+                <strong>Requisitos:</strong> necesitas tu propia cuenta y suscripción activa de Warhammer TV para el
+                contenido premium, igual que en la web oficial. WHTV Facelift no incluye, desbloquea ni distribuye
+                contenido.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2>Dudas habituales.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>¿Es oficial o está afiliado a Games Workshop o Warhammer TV?</summary>
+              <p>
+                No. WHTV Facelift es un proyecto personal e independiente, sin afiliación, patrocinio, respaldo ni
+                asociación con Games Workshop Ltd. ni con Warhammer TV. «Warhammer», «Warhammer TV», «Warhammer+» y sus
+                logotipos son marcas de sus respectivos propietarios. Tienes el detalle en el
+                <a href="#legal">aviso legal</a>.
+              </p>
+            </details>
+            <details>
+              <summary>¿Es gratis?</summary>
+              <p>
+                Sí. Es un proyecto personal sin compras, anuncios ni donaciones dentro de la extensión. No obstante,
+                necesitas tu propia suscripción de Warhammer TV para acceder al contenido premium, igual que en la web
+                oficial.
+              </p>
+            </details>
+            <details>
+              <summary>¿Descarga los vídeos o permite ver contenido sin suscripción?</summary>
+              <p>
+                No. WHTV Facelift no descarga vídeos ni elude la suscripción, el DRM o el paywall. La reproducción
+                siempre se hace en el reproductor oficial de Warhammer TV con tu sesión.
+              </p>
+            </details>
+            <details>
+              <summary>¿Qué datos recoge?</summary>
+              <p>
+                Ninguno se envía al desarrollador. La extensión lee el catálogo y tus datos de usuario (progreso y
+                favoritos) directamente de <code>warhammertv.com</code> con tu sesión, como haría la web original, y
+                guarda una caché local en tu navegador. Sin analítica, anuncios ni rastreadores. Lo explicamos en
+                detalle en la <a href="privacy.html">política de privacidad</a>.
+              </p>
+            </details>
+            <details>
+              <summary>¿Funciona en otros navegadores?</summary>
+              <p>
+                Está pensado y probado en Microsoft Edge. Al ser una extensión Chromium (Manifest V3) y un userscript
+                estándar, puede funcionar en otros navegadores basados en Chromium, aunque no está probado ni garantizado.
+              </p>
+            </details>
+            <details>
+              <summary>¿Está en la tienda de extensiones?</summary>
+              <p>
+                La publicación en Microsoft Edge Add-ons está en preparación. Mientras tanto, se instala como extensión
+                local desde el repositorio o como userscript.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="legal">
+        <div class="wrap">
+          <div class="legal-box">
+            <p class="eyebrow">Aviso legal</p>
+            <h2>Proyecto no oficial, sin afiliación con Games Workshop.</h2>
+            <p>
+              <strong>WHTV Facelift</strong> es un proyecto personal independiente y <strong>no oficial</strong>. No está
+              afiliado, patrocinado, respaldado ni asociado de ninguna forma con <strong>Games Workshop Ltd.</strong>, con
+              <strong>Warhammer TV</strong>, con Warhammer+ ni con ninguna de sus filiales o socios.
+            </p>
+            <p>
+              «Warhammer», «Warhammer TV», «Warhammer+» y sus logotipos, nombres de personajes, ilustraciones, vídeos y
+              demás contenido son marcas registradas y/o propiedad intelectual de Games Workshop Ltd. o de sus
+              respectivos titulares. Las capturas de pantalla de esta web muestran la interfaz de la extensión sobre el
+              sitio oficial <code>warhammertv.com</code> y el contenido del catálogo pertenece a sus titulares; se
+              muestran únicamente con fines ilustrativos y descriptivos de la funcionalidad de la extensión.
+            </p>
+            <p>
+              WHTV Facelift <strong>no descarga, aloja, distribuye ni elude</strong> el sistema de suscripción, DRM o
+              paywall de Warhammer TV: utiliza la sesión del usuario y el reproductor oficial del sitio. Este proyecto no
+              vende ni monetiza el contenido de terceros.
+            </p>
+            <p>
+              Si eres titular de derechos y consideras que algún contenido debe retirarse, escribe a
+              <a href="mailto:sordesos@gmail.com">sordesos@gmail.com</a> y se atenderá lo antes posible.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="footer-brand" href="index.html">
+          <img src="assets/icon128.png" alt="" width="26" height="26" />
+          <span>WHTV Facelift</span>
+        </a>
+        <nav class="footer-links" aria-label="Enlaces del pie">
+          <a href="#caracteristicas">Características</a>
+          <a href="#instalacion">Instalación</a>
+          <a href="privacy.html">Privacidad</a>
+          <a href="#legal">Aviso legal</a>
+          <a href="https://github.com/Rassell/whtv-facelift" rel="noopener">GitHub ↗</a>
+          <a href="mailto:sordesos@gmail.com">Contacto</a>
+        </nav>
+        <p class="footer-legal">
+          © 2026 WHTV Facelift · Proyecto personal no oficial, sin afiliación con Games Workshop Ltd. ni con Warhammer TV.
+          «Warhammer», «Warhammer TV» y sus logotipos son marcas de sus respectivos propietarios.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

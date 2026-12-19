@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de privacidad — WHTV Facelift</title>
+    <meta
+      name="description"
+      content="Política de privacidad de WHTV Facelift: la extensión no recopila, transmite ni vende datos personales. Todo el procesamiento ocurre localmente en tu navegador."
+    />
+    <meta name="theme-color" content="#090a0c" />
+    <link rel="icon" type="image/png" href="assets/icon128.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="WHTV Facelift, inicio">
+          <img src="assets/icon128.png" alt="" width="36" height="36" />
+          <span class="brand-text">
+            <span class="brand-kicker">WHTV</span>
+            <span class="brand-name">Facelift</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="index.html#caracteristicas">Características</a>
+          <a href="index.html#instalacion">Instalación</a>
+          <a href="privacy.html" aria-current="page">Privacidad</a>
+          <a class="nav-cta" href="https://github.com/Rassell/whtv-facelift" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <div class="wrap">
+        <header class="page-hero">
+          <p class="eyebrow">Legal</p>
+          <h1>Política de privacidad</h1>
+          <p class="meta">
+            Última actualización: 19 de diciembre de 2026 · Fuente en el repositorio:
+            <a href="https://github.com/Rassell/whtv-facelift/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a>
+          </p>
+        </header>
+
+        <article class="prose">
+          <p>
+            Esta política describe cómo la extensión <strong>WHTV Facelift</strong> (y su versión equivalente en
+            userscript) trata la información cuando la usas en Microsoft Edge o en otro navegador compatible.
+          </p>
+          <p>
+            <strong>Responsable / contacto:</strong> Gonzalo Soriano —
+            <a href="mailto:sordesos@gmail.com">sordesos@gmail.com</a><br />
+            <strong>Sitio web:</strong> <a href="https://rassell.github.io/whtv-facelift/">https://rassell.github.io/whtv-facelift/</a>
+          </p>
+
+          <nav class="toc" aria-label="Contenido de la política">
+            <strong>Contenido</strong>
+            <ul>
+              <li><a href="#resumen">Resumen</a></li>
+              <li><a href="#datos">Datos a los que accede localmente</a></li>
+              <li><a href="#uso">Cómo se usa y dónde se guarda</a></li>
+              <li><a href="#terceros">Terceros</a></li>
+              <li><a href="#controles">Tus controles</a></li>
+              <li><a href="#menores">Menores</a></li>
+              <li><a href="#cambios">Cambios en esta política</a></li>
+              <li><a href="#descargo">Descargo de responsabilidad</a></li>
+              <li><a href="#english">English summary (for store reviewers)</a></li>
+            </ul>
+          </nav>
+
+          <h2 id="resumen">Resumen</h2>
+          <ul class="summary-list">
+            <li>
+              La extensión <strong>no recopila, transmite, vende ni comparte datos personales</strong> con el
+              desarrollador ni con terceros.
+            </li>
+            <li>
+              <strong>No hay analítica, anuncios, rastreadores ni código remoto</strong>: todo el código JavaScript va
+              incluido en el paquete de la extensión.
+            </li>
+            <li>Todo el procesamiento y almacenamiento ocurre <strong>localmente en tu navegador</strong>.</li>
+            <li>La extensión no tiene servidores propios.</li>
+          </ul>
+
+          <h2 id="datos">Datos a los que accede localmente</h2>
+          <p>
+            Para funcionar como una interfaz alternativa de Warhammer TV (<code>https://warhammertv.com</code>), la
+            extensión realiza peticiones al propio sitio web de Warhammer TV, con tu sesión existente, igual que haría la
+            web original:
+          </p>
+          <ol>
+            <li>
+              <strong>Contenido del catálogo</strong>: series, temporadas, episodios, miniaturas, sinopsis y playlists que
+              la web de Warhammer TV devuelve en sus endpoints públicos/internos.
+            </li>
+            <li>
+              <strong>Tu sesión de Warhammer TV</strong>: las peticiones se hacen al mismo origen
+              (<code>warhammertv.com</code>) y el navegador adjunta tus cookies de sesión como en cualquier visita normal
+              a la web. La extensión <strong>no lee, guarda ni transmite tus credenciales</strong> ni tus cookies.
+            </li>
+            <li>
+              <strong>Tus datos de usuario de Warhammer TV</strong>: la lista de «Continuar viendo» (progreso de
+              reproducción) y tus favoritos, tal como la API de Warhammer TV los devuelve para tu cuenta, para poder
+              mostrar las secciones «Continuar viendo» y «Mi lista» y el botón «Reanudar».
+            </li>
+          </ol>
+
+          <h2 id="uso">Cómo se usa y dónde se guarda</h2>
+          <ul>
+            <li>
+              El catálogo sincronizado (~1,5 MB) y los datos de progreso/favoritos se guardan en el almacenamiento local
+              del navegador para el origen <code>warhammertv.com</code>: <strong>IndexedDB</strong> (base de datos
+              <code>whtvfx-db</code>) y algunos indicadores en <code>localStorage</code> / <code>sessionStorage</code> (por
+              ejemplo, si prefieres ver la web original en esa pestaña).
+            </li>
+            <li>Estos datos <strong>no salen de tu dispositivo</strong> ni se envían al desarrollador.</li>
+            <li>
+              La extensión no solicita permisos de otros sitios: su content script solo se ejecuta en
+              <code>warhammertv.com</code> (y <code>www.warhammertv.com</code>).
+            </li>
+          </ul>
+
+          <h2 id="terceros">Terceros</h2>
+          <ul>
+            <li>
+              Las peticiones de datos van a <strong>Warhammer TV</strong> (<code>warhammertv.com</code> y los dominios que
+              la propia web utiliza para su catálogo y su reproductor oficial, p. ej. Brightcove) y están sujetas a las
+              políticas de privacidad y términos de Warhammer TV / Games Workshop.
+            </li>
+            <li>
+              Al reproducir un vídeo se abre el <strong>reproductor oficial</strong> de Warhammer TV, por lo que aplican
+              sus propias prácticas.
+            </li>
+            <li>La extensión no comparte datos con ningún otro tercero.</li>
+          </ul>
+
+          <h2 id="controles">Tus controles</h2>
+          <ul>
+            <li>Puedes desactivar o desinstalar la extensión en cualquier momento desde <code>edge://extensions</code>.</li>
+            <li>
+              Puedes borrar los datos almacenados localmente borrando los datos del sitio <code>warhammertv.com</code> en
+              la configuración de Edge (Privacidad, búsqueda y servicios → Cookies y datos del sitio).
+            </li>
+            <li>
+              Dentro de la interfaz, el enlace <strong>«Ver la web original»</strong> desactiva el facelift en esa
+              pestaña y muestra la web nativa de Warhammer TV.
+            </li>
+          </ul>
+
+          <h2 id="menores">Menores</h2>
+          <p>
+            La extensión no está dirigida a menores de 13 años y no recopila datos de ningún usuario. El contenido al que
+            da acceso es el del propio servicio Warhammer TV, con sus clasificaciones por edad.
+          </p>
+
+          <h2 id="cambios">Cambios en esta política</h2>
+          <p>
+            Si la extensión cambia la forma en que trata los datos, se actualizará esta política y la fecha de «Última
+            actualización» antes de publicar la nueva versión.
+          </p>
+
+          <h2 id="descargo">Descargo de responsabilidad</h2>
+          <p>
+            WHTV Facelift es un proyecto personal <strong>no oficial</strong> y no está afiliado, patrocinado ni
+            respaldado por Games Workshop. «Warhammer», «Warhammer TV» y sus logotipos son marcas de sus respectivos
+            propietarios. La extensión no descarga contenido ni elude el sistema de suscripción o el reproductor oficial:
+            se limita a reorganizar la interfaz de la web utilizando tu propia sesión.
+          </p>
+
+          <hr />
+
+          <h2 id="english">English summary (for store reviewers)</h2>
+          <p>
+            <strong>WHTV Facelift</strong> is an unofficial browser extension that provides an alternative, organized
+            library UI for <code>warhammertv.com</code>. It does <strong>not</strong> collect, transmit, sell, or share
+            any personal data. It makes same-origin requests to Warhammer TV (using the user's existing browser session,
+            just like the website itself) to read the public catalog and the user's own watch progress and favorites,
+            and stores the catalog and those preferences locally in the browser (IndexedDB/localStorage). No analytics,
+            ads, trackers, or remote code are used. No data is sent to the developer. Playback always happens through
+            Warhammer TV's official player. You can disable/uninstall the extension or clear site data at any time.
+            Contact: <a href="mailto:sordesos@gmail.com">sordesos@gmail.com</a>.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="footer-brand" href="index.html">
+          <img src="assets/icon128.png" alt="" width="26" height="26" />
+          <span>WHTV Facelift</span>
+        </a>
+        <nav class="footer-links" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="index.html#caracteristicas">Características</a>
+          <a href="index.html#instalacion">Instalación</a>
+          <a href="index.html#legal">Aviso legal</a>
+          <a href="https://github.com/Rassell/whtv-facelift" rel="noopener">GitHub ↗</a>
+          <a href="mailto:sordesos@gmail.com">Contacto</a>
+        </nav>
+        <p class="footer-legal">
+          © 2026 WHTV Facelift · Proyecto personal no oficial, sin afiliación con Games Workshop Ltd. ni con Warhammer TV.
+          «Warhammer», «Warhammer TV» y sus logotipos son marcas de sus respectivos propietarios.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
