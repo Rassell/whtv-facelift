@@ -986,6 +986,20 @@
   let searchTimer = null;
   let searchInputEl = null;
 
+  // Persistent SPA lifecycle controller (survives React hydration and route changes).
+  const ui = { host: null, earlyStyle: null, active: false, mounted: false };
+  const controllerCleanups = [];
+  let controllerStopped = false;
+  let siteReady = false;
+  let routeSyncTimer = null;
+  let tickInterval = null;
+  let watchInterval = null;
+  let completeSince = 0;
+  let lastKnownHref = location.href;
+  let guardObs = null;
+  let reactivateBtn = null;
+  let playerHelperStarted = false;
+
   /* ---------------------------------------------------------------- */
   /* Sync                                                              */
   /* ---------------------------------------------------------------- */
@@ -2400,13 +2414,13 @@
   }
 
   function onHashChange() {
-    if (state.dead || !state.ready) return;
+    if (state.dead || !state.ready || !ui.active) return;
     if (location.hash === state.lastHash) return;
     renderRoute();
   }
 
   function onKeyDown(e) {
-    if (state.dead || !state.ready) return;
+    if (state.dead || !state.ready || !ui.active) return;
     if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const ae = sh.activeElement;
       if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
@@ -2423,13 +2437,13 @@
   }
 
   function onSearchInput() {
-    if (state.dead || !state.ready) return;
+    if (state.dead || !state.ready || !ui.active) return;
     const si = $id('search-input');
     if (!si) return;
     const q = si.value.trim();
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
-      if (state.dead || !state.ready) return;
+      if (state.dead || !state.ready || !ui.active) return;
       const wasSearch = state.route && state.route.name === 'search';
       const newHash = '#/search' + (q ? '?q=' + encodeURIComponent(q) : '');
       try {
@@ -2446,7 +2460,7 @@
   }
 
   function onSearchKey(e) {
-    if (state.dead || !state.ready) return;
+    if (state.dead || !state.ready || !ui.active) return;
     const si = $id('search-input');
     if (!si) return;
     if (e.key === 'Enter') {
@@ -2864,6 +2878,8 @@
   }
 
   async function initApp() {
+    if (ui.mounted || !document.body) return;
+    ui.mounted = true;
     // Early styles & host
     const earlyStyle = document.createElement('style');
     earlyStyle.id = 'whtvfx-early-style';
@@ -2872,6 +2888,7 @@
       'html.whtvfx-active, html.whtvfx-active body { overflow: hidden !important; height: 100% !important; }' +
       'html.whtvfx-active body > *:not(#whtvfx-host) { display: none !important; }';
     (document.head || document.documentElement).appendChild(earlyStyle);
+    ui.earlyStyle = earlyStyle;
     cleanups.push(() => earlyStyle.remove());
 
     mapInitialUrl();
@@ -2880,6 +2897,8 @@
     host.id = 'whtvfx-host';
     host.style.cssText = 'position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;';
     document.body.appendChild(host);
+    ui.host = host;
+    ui.active = true;
     cleanups.push(() => host.remove());
 
     sh = host.attachShadow({ mode: 'open' });
@@ -2896,6 +2915,7 @@
     document.documentElement.classList.remove('whtvfx-boot');
     document.documentElement.classList.add('whtvfx-active');
     applyTheme();
+    observeDomGuards();
     state.onBootProgress = (text, pct) => setBootProgress(text, pct);
 
     const cached = await idbGet(CACHE_KEY);
@@ -3019,50 +3039,257 @@
   }
 
   /* ---------------------------------------------------------------- */
-  /* Entry point                                                       */
+  /* Entry point & SPA lifecycle                                       */
   /* ---------------------------------------------------------------- */
 
-  function boot() {
-    const p = location.pathname;
-    const hijack = isHijackPath(p);
-    if (!hijack) return;
+  // Warhammer TV is a Remix/React app that hydrates the whole document. Any DOM
+  // we touch before hydration finishes makes React bail out and re-render the
+  // document from scratch, wiping our UI (the "flash" then native site). So we
+  // wait until React has committed its tree, then mount; and we follow the SPA
+  // router (pushState/replaceState/hashchange) so we step aside on /oauth and
+  // come back after login without needing a reload.
 
-    let nativeMode = false;
+  function sessionNative() {
     try {
-      nativeMode = sessionStorage.getItem('whtvfx:native') === '1';
-    } catch (e) {}
+      return sessionStorage.getItem('whtvfx:native') === '1';
+    } catch (e) {
+      return false;
+    }
+  }
 
-    if (nativeMode) {
-      // Leave the original site; offer a small way back.
+  function removeReactivate() {
+    if (reactivateBtn) {
       try {
-        document.documentElement.classList.remove('whtvfx-boot');
+        reactivateBtn.remove();
       } catch (e) {}
-      const btn = document.createElement('button');
-      btn.id = 'whtvfx-reactivate';
-      btn.type = 'button';
-      btn.textContent = t('native.reactivate');
-      btn.style.cssText =
-        'position:fixed;right:16px;bottom:16px;z-index:2147483600;padding:9px 14px;border-radius:999px;border:1px solid rgba(210,169,79,.55);background:rgba(9,10,12,.86);color:#f0d58a;font:600 12.5px "Avenir Next","Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.4)';
-      btn.addEventListener('click', () => {
-        try {
-          sessionStorage.removeItem('whtvfx:native');
-        } catch (e) {}
-        location.reload();
+      reactivateBtn = null;
+    }
+    const stale = document.getElementById('whtvfx-reactivate');
+    if (stale) stale.remove();
+  }
+
+  function showReactivate() {
+    if (!document.body || document.getElementById('whtvfx-reactivate')) return;
+    const btn = document.createElement('button');
+    btn.id = 'whtvfx-reactivate';
+    btn.type = 'button';
+    btn.textContent = t('native.reactivate');
+    btn.style.cssText =
+      'position:fixed;right:16px;bottom:16px;z-index:2147483600;padding:9px 14px;border-radius:999px;border:1px solid rgba(210,169,79,.55);background:rgba(9,10,12,.86);color:#f0d58a;font:600 12.5px "Avenir Next","Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    btn.addEventListener('click', () => {
+      try {
+        sessionStorage.removeItem('whtvfx:native');
+      } catch (e) {}
+      location.reload();
+    });
+    document.body.appendChild(btn);
+    reactivateBtn = btn;
+  }
+
+  function observeDomGuards() {
+    if (controllerStopped) return;
+    if (!guardObs) {
+      guardObs = new MutationObserver(() => {
+        if (ui.active && !controllerStopped) ensureUiAttached();
       });
-      document.body.appendChild(btn);
-      cleanups.push(() => btn.remove());
+    }
+    guardObs.disconnect();
+    if (!ui.active) return;
+    const de = document.documentElement;
+    const head = document.head;
+    const body = document.body;
+    try {
+      if (de) guardObs.observe(de, { attributes: true, attributeFilter: ['class', 'style'], childList: true });
+      if (head) guardObs.observe(head, { childList: true });
+      if (body) guardObs.observe(body, { childList: true });
+    } catch (e) {}
+  }
+
+  // Re-attach our host and classes if React (or anything else) removed them.
+  function ensureUiAttached() {
+    if (!ui.active || !ui.host || controllerStopped) return;
+    if (guardObs) guardObs.disconnect();
+    const de = document.documentElement;
+    const head = document.head || de;
+    const body = document.body;
+    if (ui.earlyStyle && !ui.earlyStyle.isConnected && head) head.appendChild(ui.earlyStyle);
+    if (!ui.host.isConnected && body) body.appendChild(ui.host);
+    if (de) {
+      if (de.classList.contains('whtvfx-boot')) de.classList.remove('whtvfx-boot');
+      if (!de.classList.contains('whtvfx-active')) de.classList.add('whtvfx-active');
+      try {
+        de.style.setProperty('background-color', themeBackground(), 'important');
+      } catch (e) {}
+    }
+    observeDomGuards();
+  }
+
+  // Step aside on routes where our UI does not belong (e.g. /oauth login).
+  function suspendApp() {
+    if (!ui.active) return;
+    ui.active = false;
+    if (guardObs) guardObs.disconnect();
+    try {
+      if (ui.host) ui.host.remove();
+    } catch (e) {}
+    try {
+      if (ui.earlyStyle) ui.earlyStyle.remove();
+    } catch (e) {}
+    const bs = document.getElementById('whtvfx-boot-style');
+    if (bs) bs.remove();
+    const de = document.documentElement;
+    if (de) {
+      de.classList.remove('whtvfx-boot', 'whtvfx-active');
+      de.style.removeProperty('background-color');
+    }
+  }
+
+  // Put the already-built UI back after returning from /oauth (SPA navigation).
+  function resumeApp() {
+    if (!ui.host || ui.active) return;
+    ui.active = true;
+    ensureUiAttached();
+    try {
+      state.route = parseHash();
+      state.lastHash = location.hash;
+    } catch (e) {}
+    if (state.ready) {
+      renderRoute({ noScroll: true });
+      backgroundRefresh();
+    } else if (!state.syncing && !state.syncPromise && state.bootActive) {
+      retryBoot();
+    }
+  }
+
+  function boot() {
+    if (!isHijackPath(location.pathname)) return;
+    if (sessionNative()) return;
+    // Another instance (e.g. extension + userscript both installed) is already active.
+    if (ui.mounted || ui.host || document.getElementById('whtvfx-host')) return;
+    initApp();
+  }
+
+  function runPlayerHelperOnce() {
+    if (playerHelperStarted) return;
+    playerHelperStarted = true;
+    try {
+      initPlayerHelper();
+    } catch (e) {}
+  }
+
+  function syncRoute() {
+    if (controllerStopped || !siteReady) return;
+    lastKnownHref = location.href;
+    const native = sessionNative();
+
+    // Player helper path (official player untouched).
+    if (/^\/player\/?$/.test(location.pathname)) {
+      if (ui.active) suspendApp();
+      removeReactivate();
+      if (!native) runPlayerHelperOnce();
       return;
     }
 
-    // Another instance (e.g. extension + userscript both installed) is already active.
-    if (document.getElementById('whtvfx-host')) return;
+    if (!isHijackPath(location.pathname)) {
+      removeReactivate();
+      if (ui.active) suspendApp();
+      return;
+    }
 
-    // Hide native UI from the very first paint on hijacked pages (style is set in earlyHide()).
-    initApp();
+    if (native) {
+      if (ui.active) suspendApp();
+      showReactivate();
+      return;
+    }
+
+    removeReactivate();
+    if (ui.active) {
+      ensureUiAttached();
+      return;
+    }
+    if (ui.mounted) {
+      resumeApp();
+      return;
+    }
+    boot();
+  }
+
+  function scheduleRouteSync() {
+    if (controllerStopped) return;
+    clearTimeout(routeSyncTimer);
+    routeSyncTimer = setTimeout(() => {
+      if (!controllerStopped && siteReady) syncRoute();
+    }, 0);
+  }
+
+  function pageHasReactRoot() {
+    try {
+      const de = document.documentElement;
+      const body = document.body;
+      const has = (el) => !!el && Object.keys(el).some((k) => k.indexOf('__reactFiber$') === 0 || k.indexOf('__reactContainer$') === 0);
+      return has(de) || has(body);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markSiteReady() {
+    if (siteReady || controllerStopped) return;
+    siteReady = true;
+    if (tickInterval) {
+      clearInterval(tickInterval);
+      tickInterval = null;
+    }
+    syncRoute();
+    // Fallback watcher for URL changes that don't emit events.
+    watchInterval = setInterval(() => {
+      if (!controllerStopped && location.href !== lastKnownHref) syncRoute();
+    }, 350);
+  }
+
+  function pageExpectsReact() {
+    try {
+      return !!(window.__remixContext || window.__remixRouteModules);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function controllerTick() {
+    if (controllerStopped || siteReady) return;
+    if (pageHasReactRoot()) {
+      markSiteReady();
+      return;
+    }
+    if (document.readyState === 'complete') {
+      if (!completeSince) completeSince = Date.now();
+      // Fallback for non-React pages; Remix pages always hydrate, so wait longer there.
+      const wait = pageExpectsReact() ? 4000 : 450;
+      if (Date.now() - completeSince > wait) markSiteReady();
+    }
   }
 
   // Keep the global teardown fresh for every injection
   window.__whtvfxTeardown = () => {
+    controllerStopped = true;
+    clearTimeout(routeSyncTimer);
+    if (tickInterval) clearInterval(tickInterval);
+    if (watchInterval) clearInterval(watchInterval);
+    tickInterval = null;
+    watchInterval = null;
+    for (const fn of controllerCleanups.splice(0)) {
+      try {
+        fn();
+      } catch (e) {}
+    }
+    if (guardObs) guardObs.disconnect();
+    guardObs = null;
+    removeReactivate();
+    ui.active = false;
+    ui.mounted = false;
+    ui.host = null;
+    ui.earlyStyle = null;
+
     state.dead = true;
     try {
       window.removeEventListener('hashchange', onHashChange);
@@ -3075,47 +3302,40 @@
     }
     const bs = document.getElementById('whtvfx-boot-style');
     if (bs) bs.remove();
-    document.documentElement.classList.remove('whtvfx-boot', 'whtvfx-active');
-    document.documentElement.style.removeProperty('background-color');
+    try {
+      document.documentElement.classList.remove('whtvfx-boot', 'whtvfx-active');
+      document.documentElement.style.removeProperty('background-color');
+    } catch (e) {}
     sh = null;
     searchInputEl = null;
     state.ready = false;
   };
 
-  // Hide the native UI from the very first paint on hijacked routes (runs at document-start).
-  (function earlyHide() {
-    try {
-      if (!isHijackPath(location.pathname)) return;
-      if (sessionStorage.getItem('whtvfx:native') === '1') return;
-      document.documentElement.classList.add('whtvfx-boot');
-      try {
-        document.documentElement.style.setProperty('background-color', themeBackground(), 'important');
-      } catch (e) {}
-      const st = document.createElement('style');
-      st.id = 'whtvfx-boot-style';
-      st.textContent = 'html.whtvfx-boot body > * { visibility: hidden !important; }';
-      (document.head || document.documentElement).appendChild(st);
-    } catch (e) {}
-  })();
-
-  // Player helper path (official player untouched)
-  if (/^\/player\/?$/.test(location.pathname)) {
-    const runPlayer = () => {
-      let nativeMode = false;
-      try {
-        nativeMode = sessionStorage.getItem('whtvfx:native') === '1';
-      } catch (e) {}
-      if (nativeMode) return; // user chose the original site in this tab
-      initPlayerHelper();
+  // Watch SPA route changes (Remix router / history API).
+  window.addEventListener('popstate', scheduleRouteSync);
+  window.addEventListener('hashchange', scheduleRouteSync);
+  controllerCleanups.push(() => {
+    window.removeEventListener('popstate', scheduleRouteSync);
+    window.removeEventListener('hashchange', scheduleRouteSync);
+  });
+  for (const method of ['pushState', 'replaceState']) {
+    const orig = history[method];
+    if (typeof orig !== 'function') continue;
+    const wrapped = function () {
+      const result = orig.apply(this, arguments);
+      scheduleRouteSync();
+      return result;
     };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runPlayer, { once: true });
-    else runPlayer();
-    return;
+    try {
+      history[method] = wrapped;
+      controllerCleanups.push(() => {
+        if (history[method] === wrapped) history[method] = orig;
+      });
+    } catch (e) {}
   }
 
-  if (isHijackPath(location.pathname)) {
-    const run = () => boot();
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
-    else run();
-  }
+  // Wait for React to hydrate before touching the DOM.
+  if (document.readyState === 'complete') completeSince = Date.now();
+  tickInterval = setInterval(controllerTick, 25);
+  controllerTick();
 })();
