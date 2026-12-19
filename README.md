@@ -6,7 +6,7 @@
 Tampermonkey. It replaces the original UI with a modern streaming-style library: full catalog,
 search, categories, series pages, seasons, episodes, progress and "Continue watching".
 
-- **Stores**: [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available) · Chrome Web Store (coming soon) · Firefox Add-ons (planned)
+- **Stores**: [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (in review) · Firefox Add-ons (planned)
 - **Direct download**: [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest) (extension zip + userscript)
 - **Project website**: https://rassell.github.io/whtv-facelift/ (available in Spanish and English, following your browser language)
 - **Privacy policy**: https://rassell.github.io/whtv-facelift/privacy.html
@@ -23,12 +23,12 @@ site's own internal API and cached in your browser (IndexedDB).
 
 ## Where to get it
 
-| Store / channel                                                                                              | Browsers                                       | Status                                                                                         |
-| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — 1.1.0 in review with Public visibility; 1.0.0 live through the direct link     |
-| Chrome Web Store                                                                                             | Chrome, Brave, Vivaldi, Arc and other Chromium | **Coming soon** — API v2 publishing is automated; first listing pending                        |
-| Firefox Add-ons (AMO)                                                                                        | Firefox desktop and Android                    | **Planned** — research done, see [`store/browsers.md`](store/browsers.md)                      |
-| [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest)                                  | Manual install (extension zip / userscript)    | **Available now** — latest `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js` |
+| Store / channel                                                                                              | Browsers                                       | Status                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — 1.1.0 in review with Public visibility; 1.0.0 live through the direct link                                      |
+| [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg)                | Chrome, Brave, Vivaldi, Arc and other Chromium | **In review** — 1.1.0 submitted on 19 Dec 2026 (Extension ID `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); future releases are automated |
+| Firefox Add-ons (AMO)                                                                                        | Firefox desktop and Android                    | **Planned** — research done, see [`store/browsers.md`](store/browsers.md)                                                       |
+| [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest)                                  | Manual install (extension zip / userscript)    | **Available now** — latest `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js`                                  |
 
 Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](store/browsers.md) for the research and feasibility notes.
 
@@ -90,7 +90,7 @@ Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](st
 
 > The Edge listing currently has `Hidden` visibility, so it is only reachable through its direct
 > link. Version `1.1.0` is in review with Public visibility; until it is approved, the store
-> listing installs `1.0.0`. Chrome Web Store and Firefox Add-ons are coming soon.
+> listing installs `1.0.0`. Chrome Web Store is in review and Firefox Add-ons is planned.
 
 You will see the new interface. If you want to disable it, turn off the extension in
 `edge://extensions` or click "View original site" inside the app.
@@ -274,18 +274,19 @@ Manual initial setup (already done for the 1.0.0 listing):
 
 ## Chrome Web Store
 
+- **Status:** **In review** — item created and submitted on 19 December 2026 (Public, free, all
+  regions, automatic publish on approval).
+- **Extension ID:** `ilgbphnfmbodndekpkpcbnbcelkmnnhg` —
+  https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg (public once approved).
 - **Publisher ID:** `f6e5e409-64b0-4766-a9af-2bae7e8406e6`.
 - **GCP project:** `whtv-facelift-cws` with the Chrome Web Store API enabled and service account
-  `whtv-publisher@whtv-facelift-cws.iam.gserviceaccount.com`.
-- **GitHub secrets configured:** `CHROME_SERVICE_ACCOUNT_JSON` and `CHROME_PUBLISHER_ID`.
-- **Pending one-time manual step:** the Chrome Web Store API v2 cannot create the first item (and
-  browser automation is blocked on the Chrome Web Store dashboard), so the first upload, listing,
-  privacy fields and review submission must be done once in the Developer Dashboard. After that,
-  add the service account email in **Account**, copy the **Extension ID** and store it as the
-  `CHROME_EXTENSION_ID` GitHub secret.
-- Once configured, every release is uploaded and submitted automatically by
-  `.github/workflows/publish-chrome.yml` through `tools/publish-chrome.mjs` (API v2, service
-  account JWT auth, upload polling and `DEFAULT_PUBLISH`/`STAGED_PUBLISH`).
+  `whtv-publisher@whtv-facelift-cws.iam.gserviceaccount.com`, added under the store's service
+  account settings.
+- **GitHub secrets configured:** `CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID` and
+  `CHROME_EXTENSION_ID`.
+- Every release is uploaded and submitted automatically by `.github/workflows/publish-chrome.yml`
+  through `tools/publish-chrome.mjs` (API v2, service account JWT auth, upload polling and
+  `DEFAULT_PUBLISH`/`STAGED_PUBLISH`).
 
 Full checklist, copy-paste listing text and required assets:
 [`store/chrome-web-store.md`](store/chrome-web-store.md). Research on other browsers (Firefox AMO,
@@ -309,8 +310,7 @@ Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md
   finish.
 - **Publish to Chrome Web Store** (`.github/workflows/publish-chrome.yml`): reusable and manually
   dispatchable workflow that checks out the tag, rebuilds the package and submits it through the
-  Chrome Web Store API v2 via `tools/publish-chrome.mjs`. It skips gracefully with a notice until
-  the three `CHROME_*` secrets are configured.
+  Chrome Web Store API v2 via `tools/publish-chrome.mjs` using the three `CHROME_*` secrets.
 
 ## Security
 

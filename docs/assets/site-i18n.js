@@ -46,10 +46,10 @@
       'home.stores.edgeBody':
         'Version 1.1.0 is in review with Public visibility; until it is approved, version 1.0.0 is live through the store\'s direct link.',
       'home.stores.edgeCta': 'Get it on Edge Add-ons ↗',
-      'home.stores.chromeStatus': 'Coming soon',
+      'home.stores.chromeStatus': 'In review',
       'home.stores.chromeBody':
-        'Publishing automation is ready; the first Chrome Web Store listing is pending. It will cover Chrome, Brave, Vivaldi, Arc and other Chromium browsers.',
-      'home.stores.chromeNote': 'Listing in preparation',
+        'Version 1.1.0 was submitted to the Chrome Web Store on December 19, 2026 and is pending review. It will cover Chrome, Brave, Vivaldi, Arc and other Chromium browsers.',
+      'home.stores.chromeNote': 'Pending approval',
       'home.stores.firefoxStatus': 'Planned',
       'home.stores.firefoxBody': 'Firefox support and AMO publishing are researched and planned as the next store.',
       'home.stores.firefoxNote': 'Not published yet',
@@ -136,7 +136,7 @@
       'home.install.eyebrow': 'Installation',
       'home.install.title': 'Choose how to install it.',
       'home.install.intro':
-        'Install WHTV Facelift from Microsoft Edge Add-ons (recommended), or choose one of the alternatives below. Chrome Web Store and Firefox Add-ons are coming soon. The extension and the userscript run the same code; install only one.',
+        'Install WHTV Facelift from Microsoft Edge Add-ons (recommended), or choose one of the alternatives below. Chrome Web Store is in review and Firefox Add-ons is planned. The extension and the userscript run the same code; install only one.',
       'home.install.storeTag': 'Recommended',
       'home.install.storeTitle': 'Microsoft Edge Add-ons',
       'home.install.store1':
@@ -185,7 +185,7 @@
         'Yes. WHTV Facelift detects your browser language (Spanish or English) and the system theme on load. The settings button (⚙) in the top bar lets you switch between Español and English and choose System, Dark or Light theme; your choices are saved in this browser. This website also follows your browser language and lets you switch it with the ES / EN selector in the header.',
       'home.faq.q7': 'Where can I get it?',
       'home.faq.a7':
-        'It is available on <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> (version 1.1.0 is in review with Public visibility; 1.0.0 is live through the direct link). Chrome Web Store is coming soon and Firefox Add-ons (AMO) is planned. You can also install the latest version from <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> as a local extension or userscript.',
+        'It is available on <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> (version 1.1.0 is in review with Public visibility; 1.0.0 is live through the direct link). Chrome Web Store is in review and Firefox Add-ons (AMO) is planned. You can also install the latest version from <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> as a local extension or userscript.',
       'home.legal.eyebrow': 'Legal notice',
       'home.legal.title': 'Unofficial project, not affiliated with Games Workshop.',
       'home.legal.p1':
@@ -303,10 +303,10 @@
       'home.stores.edgeBody':
         'La versión 1.1.0 está en revisión con visibilidad pública; hasta que se apruebe, la versión 1.0.0 está disponible mediante el enlace directo de la tienda.',
       'home.stores.edgeCta': 'Instalar desde Edge Add-ons ↗',
-      'home.stores.chromeStatus': 'Próximamente',
+      'home.stores.chromeStatus': 'En revisión',
       'home.stores.chromeBody':
-        'La automatización de publicación está lista; falta crear la primera ficha en Chrome Web Store. Cubrirá Chrome, Brave, Vivaldi, Arc y otros navegadores Chromium.',
-      'home.stores.chromeNote': 'Ficha en preparación',
+        'La versión 1.1.0 se envió a Chrome Web Store el 19 de diciembre de 2026 y está pendiente de revisión. Cubrirá Chrome, Brave, Vivaldi, Arc y otros navegadores Chromium.',
+      'home.stores.chromeNote': 'Pendiente de aprobación',
       'home.stores.firefoxStatus': 'Planificado',
       'home.stores.firefoxBody':
         'La compatibilidad con Firefox y la publicación en AMO están investigadas y planificadas como siguiente tienda.',
@@ -395,7 +395,7 @@
       'home.install.eyebrow': 'Instalación',
       'home.install.title': 'Elige cómo instalarlo.',
       'home.install.intro':
-        'Instala WHTV Facelift desde Microsoft Edge Add-ons (recomendado) o elige una de las alternativas. Chrome Web Store y Firefox Add-ons llegarán próximamente. La extensión y el userscript ejecutan el mismo código; instala solo uno.',
+        'Instala WHTV Facelift desde Microsoft Edge Add-ons (recomendado) o elige una de las alternativas. Chrome Web Store está en revisión y Firefox Add-ons está planificado. La extensión y el userscript ejecutan el mismo código; instala solo uno.',
       'home.install.storeTag': 'Recomendado',
       'home.install.storeTitle': 'Microsoft Edge Add-ons',
       'home.install.store1':
@@ -445,7 +445,7 @@
         'Sí. WHTV Facelift detecta el idioma del navegador (español o inglés) y el tema del sistema al abrirse. El botón de ajustes (⚙) de la barra superior permite cambiar entre Español y English y elegir tema Sistema, Oscuro o Claro; tus elecciones se guardan en este navegador. Esta web también sigue el idioma de tu navegador y puedes cambiarlo con el selector ES / EN de la cabecera.',
       'home.faq.q7': '¿Dónde puedo conseguirla?',
       'home.faq.a7':
-        'Está disponible en <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> (la versión 1.1.0 está en revisión con visibilidad pública; la 1.0.0 está disponible mediante el enlace directo). Chrome Web Store llegará próximamente y Firefox Add-ons (AMO) está planificado. También puedes instalar la última versión desde <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> como extensión local o userscript.',
+        'Está disponible en <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> (la versión 1.1.0 está en revisión con visibilidad pública; la 1.0.0 está disponible mediante el enlace directo). Chrome Web Store está en revisión y Firefox Add-ons (AMO) está planificado. También puedes instalar la última versión desde <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> como extensión local o userscript.',
       'home.legal.eyebrow': 'Aviso legal',
       'home.legal.title': 'Proyecto no oficial, sin afiliación con Games Workshop.',
       'home.legal.p1':

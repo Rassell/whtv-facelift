@@ -7,22 +7,26 @@ ahí, las actualizaciones se publican automáticamente desde GitHub Actions.
 
 ## Estado (19 dic 2026)
 
+- **Estado:** **Pendiente de revisión** — ítem creado y enviado a revisión el 19 de diciembre de 2026 con publicación automática al aprobarse.
+- **Extension ID:** `ilgbphnfmbodndekpkpcbnbcelkmnnhg`
+- **URL de la ficha:** https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg (pública cuando se apruebe).
 - **Publisher ID:** `f6e5e409-64b0-4766-a9af-2bae7e8406e6` (visible en la URL de la Developer Dashboard).
 - **Proyecto GCP:** `whtv-facelift-cws` con la **Chrome Web Store API** habilitada.
-- **Service account:** `whtv-publisher@whtv-facelift-cws.iam.gserviceaccount.com`.
-- **Secretos de GitHub configurados:** `CHROME_SERVICE_ACCOUNT_JSON` (clave JSON de la service account) y `CHROME_PUBLISHER_ID`.
-- **Pendiente:**
-  1. Añadir el email de la service account en Developer Dashboard → **Account** (sección de service accounts) y guardar.
-  2. Crear el ítem subiendo `dist/whtv-facelift-extension-1.1.0.zip` (generado con `npm run package`).
-  3. Rellenar Store listing, Privacy, Distribution y Test instructions, y enviar a revisión.
-  4. Copiar el **Extension ID** (32 caracteres) y añadirlo como secreto `CHROME_EXTENSION_ID` en GitHub.
+- **Service account:** `whtv-publisher@whtv-facelift-cws.iam.gserviceaccount.com` (añadida en Configuración → Cuenta de servicio).
+- **Secretos de GitHub configurados:** `CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID` y `CHROME_EXTENSION_ID`.
+- **Correo de contacto del editor:** `sordesos@gmail.com` verificado.
+
+El ítem se subió con `dist/whtv-facelift-extension-1.1.0.zip`, ficha en español, categoría Entretenimiento,
+icono 128×128, 5 capturas 1280×800, imagen promocional 440×280, URLs de homepage/soporte/privacidad,
+campos de privacidad (finalidad única, justificación del permiso de host y certificaciones de uso de
+datos), distribución pública/gratuita/todas las regiones e instrucciones de prueba.
 
 Con los tres secretos (`CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID`, `CHROME_EXTENSION_ID`) el
 workflow `Publish to Chrome Web Store` (`.github/workflows/publish-chrome.yml`) se ejecuta al
 publicar una release y sube el zip y lo envía a revisión con `tools/publish-chrome.mjs`. También se
 puede lanzar a mano (`workflow_dispatch`) indicando el tag.
 
-## Primera publicación manual (solo una vez)
+## Primera publicación manual (referencia histórica ya completada)
 
 1. **Añadir la service account:** [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/f6e5e409-64b0-4766-a9af-2bae7e8406e6) → **Account** → pegar
    `whtv-publisher@whtv-facelift-cws.iam.gserviceaccount.com` en el campo de service accounts → guardar.

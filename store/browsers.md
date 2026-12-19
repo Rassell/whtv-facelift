@@ -5,7 +5,7 @@ Resumen de la investigación sobre el resto de tiendas de extensiones (diciembre
 | Tienda                       | Navegadores                                             | Estado en este repo                                                                                        | Automatización posible                                                                                              |
 | ---------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Microsoft Edge Add-ons       | Microsoft Edge                                          | **Automatizado** con Publish API v1.1 (`publish-edge.yml`). 1.0.0 Live (Hidden), 1.1.0 In review (Public). | **Sí**, ya funcionando en cada release.                                                                             |
-| Chrome Web Store             | Chrome, Brave, Vivaldi, Arc y demás basados en Chromium | **Automatización lista** (`publish-chrome.yml` + API v2 con service account). Falta el primer ítem manual. | **Sí** para actualizaciones; el primer ítem y la ficha se crean una vez en la Developer Dashboard.                  |
+| Chrome Web Store             | Chrome, Brave, Vivaldi, Arc y demás basados en Chromium | **En revisión** desde el 19 dic 2026 (1.1.0, `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); automatización lista.    | **Sí**, ya configurada en cada release vía API v2 con service account.                                              |
 | Firefox Add-ons (AMO)        | Firefox escritorio y Android                            | No implementado; investigación completada.                                                                 | **Sí**, con `web-ext sign --channel listed --amo-metadata` y credenciales API de AMO. Requiere ajustes de manifest. |
 | Opera Add-ons                | Opera                                                   | No implementado.                                                                                           | **No fiable**: sin API pública; solo endpoints internos no documentados y cookies de sesión efímeras.               |
 | Safari / Safari iOS          | Safari (macOS/iOS)                                      | No implementado.                                                                                           | **Complejo**: convertir con Xcode y publicar vía App Store Connect (Apple Developer Program, firma, revisión).      |
@@ -20,9 +20,11 @@ Resumen de la investigación sobre el resto de tiendas de extensiones (diciembre
 - Una vez existe el ítem, la API v2 con **service account** (sin caducidad de refresh token como en
   OAuth en modo testing) permite subir el zip, esperar la subida y enviar a revisión
   (`DEFAULT_PUBLISH` o `STAGED_PUBLISH`).
-- Pasos pendientes y textos listos para copiar: [`chrome-web-store.md`](chrome-web-store.md).
-- Secretos necesarios: `CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID`,
-  `CHROME_EXTENSION_ID`. Los dos primeros ya están configurados en el repo.
+- La ficha ya está creada y enviada a revisión el 19 dic 2026 (Extension ID
+  `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); la service account está añadida en la Developer Dashboard.
+- Secretos configurados: `CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID` y
+  `CHROME_EXTENSION_ID`.
+- Detalles y textos: [`chrome-web-store.md`](chrome-web-store.md).
 - Publicar en Chrome Web Store cubre también Brave, Vivaldi, Arc y otros Chromium que usan la
   Chrome Web Store como fuente de extensiones.
 
