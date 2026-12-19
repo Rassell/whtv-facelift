@@ -118,10 +118,10 @@
       'home.install.edgeTag': 'Recommended',
       'home.install.edgeTitle': 'Local Edge extension',
       'home.install.edge1':
-        'Clone or download the repository:<pre><code>git clone https://github.com/Rassell/whtv-facelift.git</code></pre>',
+        'Download the latest <code>whtv-facelift-extension-&lt;version&gt;.zip</code> from <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> and unzip it, or clone and build from source:<pre><code>git clone https://github.com/Rassell/whtv-facelift.git\ncd whtv-facelift\nnpm ci\nnpm run build</code></pre>',
       'home.install.edge2': 'Open <code>edge://extensions</code> and enable <strong>Developer mode</strong>.',
       'home.install.edge3':
-        'Click <strong>Load unpacked</strong> and choose the <code>whtv-facelift/extension</code> folder.',
+        'Click <strong>Load unpacked</strong> and choose the unzipped folder (or <code>whtv-facelift/extension</code> if you built from source).',
       'home.install.edge4': 'Reload <code>https://warhammertv.com/</code> or open a new tab.',
       'home.install.edgeNote':
         '<strong>Note:</strong> it is an unpacked development extension: Edge may show the usual “developer mode extensions” warning. This is normal and does not affect how it works. It does not request permissions for other sites: it only runs on <code>warhammertv.com</code>.',
@@ -129,7 +129,7 @@
       'home.install.tmTitle': 'Tampermonkey or Violentmonkey',
       'home.install.tm1': 'Install <strong>Tampermonkey</strong> or <strong>Violentmonkey</strong> from Edge extensions.',
       'home.install.tm2':
-        'Create a new script in its panel and paste the contents of <code>dist/whtv-facelift.user.js</code> from the repository (or install it from a local URL served with <code>npm run dev</code>).',
+        'Install <code>whtv-facelift.user.js</code> from <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a>, or create a new script in its panel and paste the build output from <code>dist/whtv-facelift.user.js</code> (run <code>npm run build</code> first).',
       'home.install.tm3': 'Reload <code>https://warhammertv.com/</code>.',
       'home.install.tmNote':
         '<strong>Requirements:</strong> you need your own active Warhammer TV account and subscription for premium content, just like on the official site. WHTV Facelift does not include, unlock or distribute content.',
@@ -346,10 +346,10 @@
       'home.install.edgeTag': 'Recomendado',
       'home.install.edgeTitle': 'Extensión local para Edge',
       'home.install.edge1':
-        'Clona o descarga el repositorio:<pre><code>git clone https://github.com/Rassell/whtv-facelift.git</code></pre>',
+        'Descarga el último <code>whtv-facelift-extension-&lt;version&gt;.zip</code> desde <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> y descomprímelo, o clona y compila desde el código:<pre><code>git clone https://github.com/Rassell/whtv-facelift.git\ncd whtv-facelift\nnpm ci\nnpm run build</code></pre>',
       'home.install.edge2': 'Abre <code>edge://extensions</code> y activa <strong>Modo de desarrollador</strong>.',
       'home.install.edge3':
-        'Pulsa <strong>Cargar descomprimida</strong> y elige la carpeta <code>whtv-facelift/extension</code>.',
+        'Pulsa <strong>Cargar descomprimida</strong> y elige la carpeta descomprimida (o <code>whtv-facelift/extension</code> si compilaste desde el código).',
       'home.install.edge4': 'Recarga <code>https://warhammertv.com/</code> o abre una pestaña nueva.',
       'home.install.edgeNote':
         '<strong>Nota:</strong> es una extensión desempaquetada de desarrollo: Edge puede mostrar el aviso habitual de «extensiones en modo desarrollador». Es normal y no afecta al funcionamiento. No pide permisos para otros sitios: solo se ejecuta en <code>warhammertv.com</code>.',
@@ -358,7 +358,7 @@
       'home.install.tm1':
         'Instala <strong>Tampermonkey</strong> o <strong>Violentmonkey</strong> desde las extensiones de Edge.',
       'home.install.tm2':
-        'Crea un script nuevo en su panel y pega el contenido de <code>dist/whtv-facelift.user.js</code> del repositorio (o instálalo desde una URL local servida con <code>npm run dev</code>).',
+        'Instala <code>whtv-facelift.user.js</code> desde <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a>, o crea un script nuevo en su panel y pega el resultado de <code>dist/whtv-facelift.user.js</code> (ejecuta antes <code>npm run build</code>).',
       'home.install.tm3': 'Recarga <code>https://warhammertv.com/</code>.',
       'home.install.tmNote':
         '<strong>Requisitos:</strong> necesitas tu propia cuenta y suscripción activa de Warhammer TV para el contenido premium, igual que en la web oficial. WHTV Facelift no incluye, desbloquea ni distribuye contenido.',

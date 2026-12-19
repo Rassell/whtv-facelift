@@ -6,3 +6,5 @@ npm-debug.log*
 .env
 .env.*
 coverage/
+dist/
+extension/content.js

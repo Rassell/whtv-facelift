@@ -19,7 +19,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/home.jpg" />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
-    <script src="assets/site-i18n.js"></script>
+    <script src="assets/site-i18n.js?v=3"></script>
     <link rel="stylesheet" href="assets/site.css?v=2" />
   </head>
   <body>
@@ -308,11 +308,19 @@
               <h3 data-i18n="home.install.edgeTitle">Local Edge extension</h3>
               <ol>
                 <li data-i18n="home.install.edge1">
-                  Clone or download the repository:
-                  <pre><code>git clone https://github.com/Rassell/whtv-facelift.git</code></pre>
+                  Download the latest <code>whtv-facelift-extension-&lt;version&gt;.zip</code> from
+                  <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a>
+                  and unzip it, or clone and build from source:
+                  <pre><code>git clone https://github.com/Rassell/whtv-facelift.git
+cd whtv-facelift
+npm ci
+npm run build</code></pre>
                 </li>
                 <li data-i18n="home.install.edge2">Open <code>edge://extensions</code> and enable <strong>Developer mode</strong>.</li>
-                <li data-i18n="home.install.edge3">Click <strong>Load unpacked</strong> and choose the <code>whtv-facelift/extension</code> folder.</li>
+                <li data-i18n="home.install.edge3">
+                  Click <strong>Load unpacked</strong> and choose the unzipped folder (or
+                  <code>whtv-facelift/extension</code> if you built from source).
+                </li>
                 <li data-i18n="home.install.edge4">Reload <code>https://warhammertv.com/</code> or open a new tab.</li>
               </ol>
               <p class="callout" data-i18n="home.install.edgeNote">
@@ -327,9 +335,10 @@
               <ol>
                 <li data-i18n="home.install.tm1">Install <strong>Tampermonkey</strong> or <strong>Violentmonkey</strong> from Edge extensions.</li>
                 <li data-i18n="home.install.tm2">
-                  Create a new script in its panel and paste the contents of
-                  <code>dist/whtv-facelift.user.js</code> from the repository (or install it from a local URL served
-                  with <code>npm run dev</code>).
+                  Install <code>whtv-facelift.user.js</code> from
+                  <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a>,
+                  or create a new script in its panel and paste the build output from
+                  <code>dist/whtv-facelift.user.js</code> (run <code>npm run build</code> first).
                 </li>
                 <li data-i18n="home.install.tm3">Reload <code>https://warhammertv.com/</code>.</li>
               </ol>

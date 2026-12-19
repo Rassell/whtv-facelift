@@ -18,19 +18,20 @@ changelog.
 
 ## Scripts
 
-| Script                 | Qué hace                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| `npm run build`        | Genera `dist/whtv-facelift.user.js` y `extension/content.js`.                |
-| `npm run package`      | `build` + zip de la extensión en `dist/whtv-facelift-extension-<ver>.zip`.   |
-| `npm run dev`          | Servidor local con CORS en `http://127.0.0.1:8787` (`tools/dev-server.mjs`). |
-| `npm run lint`         | ESLint + Stylelint + `prettier --check`.                                     |
-| `npm run lint:js`      | ESLint (flat config en `eslint.config.js`).                                  |
-| `npm run lint:css`     | Stylelint sobre `src/**/*.css`.                                              |
-| `npm run lint:format`  | Comprueba formato con Prettier.                                              |
-| `npm run format`       | Formatea todo con Prettier.                                                  |
-| `npm run fix`          | Aplica arreglos automáticos de ESLint, Stylelint y Prettier.                 |
-| `npm run check:syntax` | `node --check` sobre los scripts y el bundle generado.                       |
-| `npm run check`        | `lint` + `check:syntax` (lo que deberías ejecutar antes de cada commit).     |
+| Script                  | Qué hace                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run build`         | Genera `dist/whtv-facelift.user.js` y `extension/content.js`.                                    |
+| `npm run package`       | `build` + zip de la extensión en `dist/whtv-facelift-extension-<ver>.zip`.                       |
+| `npm run dev`           | Servidor local con CORS en `http://127.0.0.1:8787` (`tools/dev-server.mjs`).                     |
+| `npm run lint`          | ESLint + Stylelint + `prettier --check`.                                                         |
+| `npm run lint:js`       | ESLint (flat config en `eslint.config.js`).                                                      |
+| `npm run lint:css`      | Stylelint sobre `src/**/*.css`.                                                                  |
+| `npm run lint:format`   | Comprueba formato con Prettier.                                                                  |
+| `npm run format`        | Formatea todo con Prettier.                                                                      |
+| `npm run fix`           | Aplica arreglos automáticos de ESLint, Stylelint y Prettier.                                     |
+| `npm run check:syntax`  | `node --check` sobre los scripts JS/MJS.                                                         |
+| `npm run check:version` | Comprueba que `package.json`, `package-lock.json` y `extension/manifest.json` comparten versión. |
+| `npm run check`         | `lint` + `check:version` + `check:syntax` (lo que deberías ejecutar antes de cada commit).       |
 
 ## Estilo de código
 
@@ -45,10 +46,10 @@ changelog.
   especificidad descendente.
 - **EditorConfig** (`.editorconfig`): UTF-8, LF, espacios de 2, newline final y sin espacios
   finales (excepto Markdown).
-- **Git** (`.gitattributes`): normaliza a LF; marca binarios (`png`, `jpg`, `zip`) y archivos
-  generados (`dist/**`, `extension/content.js`) como `linguist-generated`.
-- **No editar a mano** `dist/**` ni `extension/content.js`: se regeneran con `npm run build` o
-  `npm run package` y se commitean junto al cambio de `src/`.
+- **Git** (`.gitattributes`): normaliza a LF y marca binarios (`png`, `jpg`, `zip`).
+- **No editar a mano** `dist/**` ni `extension/content.js`: son artefactos de build ignorados por
+  git (`.gitignore`). Se regeneran con `npm run build` o `npm run package` y no se commitean; CI y
+  el workflow de release los construyen desde `src/`.
 
 ## Commits: Conventional Commits (forzado)
 
@@ -106,23 +107,29 @@ ci(commits): enforce conventional commits with commitlint and husky
 1. `nvm use` y `npm ci`.
 2. Cambia el código en `src/`, `tools/`, docs, etc.
 3. `npm run fix` y después `npm run check`.
-4. Si el cambio afecta al bundle: `npm run package` (regenera `dist/` y `extension/content.js` y el
-   zip) y añade los generados al commit.
+4. Si el cambio afecta al bundle puedes probar `npm run package` en local; los artefactos
+   generados (`dist/` y `extension/content.js`) están ignorados por git y no se commitean.
 5. Commit con Conventional Commits (el hook de commit-msg lo valida):
    `git commit -m "fix(sync): ..."`.
-6. `git push`.
+6. `git push` a `main`. release-please abrirá o actualizará la Release PR cuando haya cambios
+   `feat:`, `fix:` o breaking changes.
 
-## Changelog y versionado
+## Changelog y versionado (automatizado con release-please)
 
 - El changelog está en [`CHANGELOG.md`](CHANGELOG.md) y sigue
   [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/).
-- Cualquier cambio visible para el usuario o para el desarrollo se anota bajo `## [Unreleased]` en
-  la sección correspondiente: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`.
-- Al publicar una versión se aplica [Semantic Versioning](https://semver.org/lang/es/):
-  1. Renombrar `## [Unreleased]` a `## [x.y.z] - AAAA-MM-DD` y crear un nuevo `## [Unreleased]`
-     vacío arriba.
-  2. Actualizar la versión en `package.json`, `extension/manifest.json` y la cabecera
-     `@version` de `src/meta.txt`.
-  3. Ejecutar `npm run package` y commitear los generados (incluido el zip nuevo).
-  4. Commit tipo `chore(release): release x.y.z` (o `docs(changelog): ...` si solo cambia el
-     changelog).
+- El versionado sigue [Semantic Versioning](https://semver.org/lang/es/) y lo gestiona
+  [release-please](https://github.com/googleapis/release-please) en el workflow
+  `.github/workflows/release.yml`:
+  - `feat:` → nueva feature (minor); `fix:` → corrección (patch); `feat!:` / `fix!:` o un footer
+    `BREAKING CHANGE:` → major.
+  - Los tipos `docs`, `ci`, `chore`, `refactor`, `test`, `build` y `style` no generan release ni
+    aparecen en el changelog (configurado en `release-please-config.json`).
+  - release-please mantiene una **Release PR** con el bump de versión en `package.json`,
+    `package-lock.json` y `extension/manifest.json` (vía `extra-files`) y la sección nueva del
+    CHANGELOG.
+  - Al mergear la Release PR se crea el tag `vX.Y.Z` y el GitHub Release; el mismo workflow
+    construye el zip y el userscript, los adjunta al release y envía la actualización a Microsoft
+    Edge Add-ons.
+- No edites a mano las versiones ni las cabeceras de versión del changelog. Para forzar una
+  versión concreta, añade el footer `Release-As: x.y.z` a un commit vacío en `main`.

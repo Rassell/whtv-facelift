@@ -2,25 +2,43 @@ name: Release
 
 on:
   push:
-    tags:
-      - 'v*.*.*'
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
+  pull-requests: write
 
 concurrency:
-  group: release-${{ github.ref_name }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Build and create GitHub release
+  release-please:
+    name: Update release pull request
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - name: Run release-please
+        id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  assets:
+    name: Attach release assets
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout release tag
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          ref: ${{ needs.release-please.outputs.tag_name }}
 
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -35,39 +53,30 @@ jobs:
         run: npm run check
 
       - name: Verify version matches tag
-        run: node tools/check-version.mjs "${{ github.ref_name }}"
+        run: node tools/check-version.mjs "${{ needs.release-please.outputs.tag_name }}"
 
       - name: Build package
         run: npm run package
 
-      - name: Generate release notes from changelog
-        run: node tools/release-notes.mjs "${{ github.ref_name }}" > release-notes.md
-
-      - name: Create or update GitHub release
+      - name: Format release and attach assets
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release edit "$GITHUB_REF_NAME" --title "WHTV Facelift v${VERSION}" --notes-file release-notes.md
-            gh release upload "$GITHUB_REF_NAME" --clobber \
-              "dist/whtv-facelift-extension-${VERSION}.zip" \
-              "dist/whtv-facelift.user.js"
-          else
-            gh release create "$GITHUB_REF_NAME" \
-              --title "WHTV Facelift v${VERSION}" \
-              --notes-file release-notes.md \
-              --verify-tag \
-              "dist/whtv-facelift-extension-${VERSION}.zip" \
-              "dist/whtv-facelift.user.js"
-          fi
+          VERSION="${TAG#v}"
+          node tools/release-notes.mjs "$TAG" > release-notes.md
+          gh release edit "$TAG" --title "WHTV Facelift v${VERSION}" --notes-file release-notes.md
+          gh release upload "$TAG" --clobber \
+            "dist/whtv-facelift-extension-${VERSION}.zip" \
+            "dist/whtv-facelift.user.js"
 
   edge:
     name: Publish to Edge Add-ons
-    needs: release
+    needs: [release-please, assets]
+    if: needs.release-please.outputs.release_created == 'true'
     uses: ./.github/workflows/publish-edge.yml
     with:
-      tag: ${{ github.ref_name }}
+      tag: ${{ needs.release-please.outputs.tag_name }}
     secrets:
       EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
       EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
