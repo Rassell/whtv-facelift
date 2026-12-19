@@ -2,11 +2,11 @@
 
 **WHTV Facelift** is an alternative, clean and tidy interface for **Warhammer TV**
 (`warhammertv.com`), aimed at subscribers to the service. It is available as a browser extension
-(Edge Add-ons, with Chrome Web Store and Firefox Add-ons on the way) or as a userscript in
-Tampermonkey. It replaces the original UI with a modern streaming-style library: full catalog,
-search, categories, series pages, seasons, episodes, progress and "Continue watching".
+and as a userscript in Tampermonkey. It replaces the original UI with a modern streaming-style
+library: full catalog, search, categories, series pages, seasons, episodes, progress and "Continue
+watching".
 
-- **Stores**: [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (in review) · Firefox Add-ons (planned)
+- **Stores**: <!-- store-status:stores:start -->[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available, v1.1.1) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (in review, v1.1.1) · Firefox Add-ons (planned)<!-- store-status:stores:end -->
 - **Direct download**: [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest) (extension zip + userscript)
 - **Project website**: https://rassell.github.io/whtv-facelift/ (available in Spanish and English, following your browser language)
 - **Privacy policy**: https://rassell.github.io/whtv-facelift/privacy.html
@@ -23,12 +23,16 @@ site's own internal API and cached in your browser (IndexedDB).
 
 ## Where to get it
 
-| Store / channel                                                                                              | Browsers                                       | Status                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — 1.0.0 live (Hidden listing, direct link); 1.1.1 in review with Public visibility requested                      |
-| [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg)                | Chrome, Brave, Vivaldi, Arc and other Chromium | **In review** — 1.1.1 submitted on 19 Dec 2026 (Extension ID `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); future releases are automated |
-| Firefox Add-ons (AMO)                                                                                        | Firefox desktop and Android                    | **Planned** — research done, see [`store/browsers.md`](store/browsers.md)                                                       |
-| [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest)                                  | Manual install (extension zip / userscript)    | **Available now** — latest `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js`                                  |
+<!-- store-status:table:start -->
+
+| Store / channel                                                                                              | Browsers                                       | Status                                                                                         |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — version `1.1.1` live on the store                                              |
+| [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg)                | Chrome, Brave, Vivaldi, Arc and other Chromium | **In review** — version `1.1.1` pending approval                                               |
+| Firefox Add-ons (AMO)                                                                                        | Firefox desktop and Android                    | **Planned** — research done, see [`store/browsers.md`](store/browsers.md)                      |
+| [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest)                                  | Manual install (extension zip / userscript)    | **Available now** — latest `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js` |
+
+<!-- store-status:table:end -->
 
 Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](store/browsers.md) for the research and feasibility notes.
 
@@ -83,17 +87,17 @@ Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](st
 
 ### Option A (recommended): Microsoft Edge Add-ons
 
-1. Open the store listing (Hidden listing, direct link):
+1. Open the Microsoft Edge Add-ons listing:
    https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp
 2. Click **Get** and confirm the installation in Microsoft Edge.
 3. Reload `https://warhammertv.com/` (or open a new tab).
 
-> The live Edge listing (`1.0.0`) currently has `Hidden` visibility, so it is only reachable through
-> its direct link. Version `1.1.1` is in review with Public visibility; until it is approved, the
-> store listing installs `1.0.0`. Chrome Web Store is in review (`1.1.1`) and Firefox Add-ons is
-> planned. Version `1.1.1` fixes the UI mounting after the site's React hydration and follows its
-> client-side routes (so it stays active after login instead of flashing and reverting to the
-> original site).
+<!-- store-status:install-note:start -->
+
+> Microsoft Edge Add-ons currently serves version `1.1.1`. Chrome Web Store version `1.1.1` is in
+> review. Firefox Add-ons is planned.
+
+<!-- store-status:install-note:end -->
 
 You will see the new interface. If you want to disable it, turn off the extension in
 `edge://extensions` or click "View original site" inside the app.
@@ -203,8 +207,10 @@ whtv-facelift/
 │   ├── check-version.mjs      # Checks package/lock/manifest/tag version consistency
 │   ├── release-notes.mjs      # Extracts the CHANGELOG section for release notes
 │   ├── publish-edge.mjs       # Uploads and submits a package via Edge Publish API
-│   └── publish-chrome.mjs     # Uploads and publishes via Chrome Web Store API v2 (service account)
+│   ├── publish-chrome.mjs     # Uploads and publishes via Chrome Web Store API v2 (service account)
+│   └── store-status.mjs       # Syncs published store versions into README and the website
 ├── store/
+│   ├── status.json            # Last synchronized store versions (Edge live / Chrome published + pending)
 │   ├── partner-center.md      # Copy-ready texts and answers for Partner Center
 │   ├── chrome-web-store.md    # Chrome Web Store setup checklist, listing copy and pending steps
 │   ├── screenshots/           # 1280×800 screenshots for the listing
@@ -218,16 +224,17 @@ whtv-facelift/
 
 ## Store publishing (Microsoft Edge Add-ons)
 
-**Status:** version `1.0.0` is **live** on Microsoft Edge Add-ons with `Hidden` visibility since
-December 19, 2026: https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp
-(Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`, Product ID
-`d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`). Version `1.1.1` was built and
-submitted by the release workflow for tag `v1.1.1` on December 19, 2026 and is currently **in
-review** (it superseded the pending `1.1.0` submission); `1.0.0` remains live until it is
-approved.
+<!-- store-status:edge-status:start -->
 
-The GitHub release for `v1.1.1` is at https://github.com/Rassell/whtv-facelift/releases/tag/v1.1.1
-(attached: `whtv-facelift-extension-1.1.1.zip` and `whtv-facelift.user.js`).
+**Status:** version `1.1.1` is **live** on Microsoft Edge Add-ons:
+https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp (Store ID
+`0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`, Product ID
+`d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`).
+
+The latest GitHub release is
+[`v1.1.1`](https://github.com/Rassell/whtv-facelift/releases/tag/v1.1.1) (attached:
+`whtv-facelift-extension-1.1.1.zip` and `whtv-facelift.user.js`).
+<!-- store-status:edge-status:end -->
 
 Updates are fully automated with GitHub Actions (release-please + Microsoft Edge Add-ons
 Publish API):
@@ -280,12 +287,15 @@ Manual initial setup (already done for the 1.0.0 listing):
 
 ## Chrome Web Store
 
-- **Status:** **In review** — version `1.1.1` submitted on 19 December 2026 (Public, free, all
-  regions, automatic publish on approval). The initial `1.1.0` submission was withdrawn through
-  the API to ship the hydration/lifecycle fix; an in-review submission is cancelled automatically
-  when a newer release is published.
+<!-- store-status:chrome-status:start -->
+
+- **Status:** **In review** — version `1.1.1` was submitted and is pending review (automatic publish
+  on approval).
 - **Extension ID:** `ilgbphnfmbodndekpkpcbnbcelkmnnhg` —
   https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg (public once approved).
+
+<!-- store-status:chrome-status:end -->
+
 - **Publisher ID:** `f6e5e409-64b0-4766-a9af-2bae7e8406e6`.
 - **GCP project:** `whtv-facelift-cws` with the Chrome Web Store API enabled and service account
   `whtv-publisher@whtv-facelift-cws.iam.gserviceaccount.com`, added under the store's service
@@ -321,6 +331,15 @@ Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md
   dispatchable workflow that checks out the tag, rebuilds the package and submits it through the
   Chrome Web Store API v2 via `tools/publish-chrome.mjs` using the three `CHROME_*` secrets. If
   the item is in review, the script calls `cancelSubmission`, re-uploads and submits the release.
+- **Store status** (`.github/workflows/store-status.yml`): runs on a schedule (every 6 hours) and
+  manually (`workflow_dispatch`, with an optional `dry_run` input). `tools/store-status.mjs` reads
+  the live Edge Add-ons version from the public store details endpoint and the Chrome Web Store
+  published/pending versions from API v2 `:fetchStatus`, saves `store/status.json` and regenerates
+  the version/status blocks in `README.md`, `docs/index.html` and `docs/assets/site-i18n.js`
+  (bumping the script cache-buster when translations change). If anything changed, the workflow
+  runs `npm run check`, commits `docs(stores): sync published versions from store status check`
+  and pushes to `main`, then dispatches CI and the website deploy workflow (pushes made with the
+  workflow token do not trigger other workflows by themselves).
 
 ## Security
 
@@ -328,8 +347,8 @@ Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md
   `EDGE_CLIENT_ID`, `EDGE_API_KEY`, `EDGE_PRODUCT_ID`, `CHROME_SERVICE_ACCOUNT_JSON`,
   `CHROME_PUBLISHER_ID` and `CHROME_EXTENSION_ID` live only in encrypted GitHub Actions secrets
   (or the corresponding store dashboards).
-- The publish scripts read credentials from environment variables and never print them; token
-  exchange and error messages only report HTTP status/body without echoing secrets.
+- The publish and status scripts read credentials from environment variables and never print them;
+  token exchange and error messages only report HTTP status/body without echoing secrets.
 - Workflows use least-privilege `permissions`, pass untrusted dispatch inputs through environment
   variables instead of shell interpolation, disable checkout credential persistence
   (`persist-credentials: false`), and pin third-party/GitHub Actions to full commit SHAs.
@@ -393,6 +412,7 @@ npm run check                  # ESLint + Stylelint + Prettier + version + synta
 npm run check:version          # package/lock/manifest versions must match
 npm run publish:edge           # submit dist zip via Edge Publish API (needs EDGE_* env)
 npm run publish:chrome         # submit dist zip via Chrome Web Store API v2 (needs CHROME_* env)
+npm run stores:status          # sync published versions from both stores into docs (needs CHROME_* env)
 npm run fix                    # automatic style fixes
 python3 tools/make_icon.py     # regenerates PNG icons and 300×300 logo
 ```
