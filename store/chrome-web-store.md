@@ -7,7 +7,8 @@ ahí, las actualizaciones se publican automáticamente desde GitHub Actions.
 
 ## Estado (19 dic 2026)
 
-- **Estado:** **Pendiente de revisión** — ítem creado y enviado a revisión el 19 de diciembre de 2026 con publicación automática al aprobarse.
+- **Estado:** **En revisión** — versión `1.1.1` subida y enviada a revisión el 19 de diciembre de 2026 con publicación automática al aprobarse.
+- **Historial de envíos:** la `1.1.0` estuvo pendiente de revisión desde el 19 dic 2026; al publicarse la release `v1.1.1` (fix de montaje tras la hidratación de React y rutas SPA), `tools/publish-chrome.mjs` canceló automáticamente esa revisión con `cancelSubmission` y subió/envíó la `1.1.1`.
 - **Extension ID:** `ilgbphnfmbodndekpkpcbnbcelkmnnhg`
 - **URL de la ficha:** https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg (pública cuando se apruebe).
 - **Publisher ID:** `f6e5e409-64b0-4766-a9af-2bae7e8406e6` (visible en la URL de la Developer Dashboard).
@@ -16,15 +17,18 @@ ahí, las actualizaciones se publican automáticamente desde GitHub Actions.
 - **Secretos de GitHub configurados:** `CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID` y `CHROME_EXTENSION_ID`.
 - **Correo de contacto del editor:** `sordesos@gmail.com` verificado.
 
-El ítem se subió con `dist/whtv-facelift-extension-1.1.0.zip`, ficha en español, categoría Entretenimiento,
+El ítem se creó con `dist/whtv-facelift-extension-1.1.0.zip`, ficha en español, categoría Entretenimiento,
 icono 128×128, 5 capturas 1280×800, imagen promocional 440×280, URLs de homepage/soporte/privacidad,
 campos de privacidad (finalidad única, justificación del permiso de host y certificaciones de uso de
-datos), distribución pública/gratuita/todas las regiones e instrucciones de prueba.
+datos), distribución pública/gratuita/todas las regiones e instrucciones de prueba. La release
+`v1.1.1` subió después `dist/whtv-facelift-extension-1.1.1.zip` con la misma ficha.
 
 Con los tres secretos (`CHROME_SERVICE_ACCOUNT_JSON`, `CHROME_PUBLISHER_ID`, `CHROME_EXTENSION_ID`) el
 workflow `Publish to Chrome Web Store` (`.github/workflows/publish-chrome.yml`) se ejecuta al
 publicar una release y sube el zip y lo envía a revisión con `tools/publish-chrome.mjs`. También se
-puede lanzar a mano (`workflow_dispatch`) indicando el tag.
+puede lanzar a mano (`workflow_dispatch`) indicando el tag. Si el ítem está en revisión de una
+versión anterior, el script llama a `:cancelSubmission`, reintenta la subida y envía la nueva
+versión (así se pasó de `1.1.0` a `1.1.1`).
 
 ## Primera publicación manual (referencia histórica ya completada)
 

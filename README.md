@@ -25,8 +25,8 @@ site's own internal API and cached in your browser (IndexedDB).
 
 | Store / channel                                                                                              | Browsers                                       | Status                                                                                                                          |
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — 1.1.0 in review with Public visibility; 1.0.0 live through the direct link                                      |
-| [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg)                | Chrome, Brave, Vivaldi, Arc and other Chromium | **In review** — 1.1.0 submitted on 19 Dec 2026 (Extension ID `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); future releases are automated |
+| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — 1.0.0 live (Hidden listing, direct link); 1.1.1 in review with Public visibility requested                      |
+| [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg)                | Chrome, Brave, Vivaldi, Arc and other Chromium | **In review** — 1.1.1 submitted on 19 Dec 2026 (Extension ID `ilgbphnfmbodndekpkpcbnbcelkmnnhg`); future releases are automated |
 | Firefox Add-ons (AMO)                                                                                        | Firefox desktop and Android                    | **Planned** — research done, see [`store/browsers.md`](store/browsers.md)                                                       |
 | [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest)                                  | Manual install (extension zip / userscript)    | **Available now** — latest `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js`                                  |
 
@@ -88,9 +88,12 @@ Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](st
 2. Click **Get** and confirm the installation in Microsoft Edge.
 3. Reload `https://warhammertv.com/` (or open a new tab).
 
-> The Edge listing currently has `Hidden` visibility, so it is only reachable through its direct
-> link. Version `1.1.0` is in review with Public visibility; until it is approved, the store
-> listing installs `1.0.0`. Chrome Web Store is in review and Firefox Add-ons is planned.
+> The live Edge listing (`1.0.0`) currently has `Hidden` visibility, so it is only reachable through
+> its direct link. Version `1.1.1` is in review with Public visibility; until it is approved, the
+> store listing installs `1.0.0`. Chrome Web Store is in review (`1.1.1`) and Firefox Add-ons is
+> planned. Version `1.1.1` fixes the UI mounting after the site's React hydration and follows its
+> client-side routes (so it stays active after login instead of flashing and reverting to the
+> original site).
 
 You will see the new interface. If you want to disable it, turn off the extension in
 `edge://extensions` or click "View original site" inside the app.
@@ -218,12 +221,13 @@ whtv-facelift/
 **Status:** version `1.0.0` is **live** on Microsoft Edge Add-ons with `Hidden` visibility since
 December 19, 2026: https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp
 (Store ID `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`, Product ID
-`d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`). Version `1.1.0` was built and
-submitted by the release workflow for tag `v1.1.0` on December 19, 2026 and is currently **in
-review**; 1.0.0 remains live until it is approved.
+`d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`). Version `1.1.1` was built and
+submitted by the release workflow for tag `v1.1.1` on December 19, 2026 and is currently **in
+review** (it superseded the pending `1.1.0` submission); `1.0.0` remains live until it is
+approved.
 
-The GitHub release for `v1.1.0` is at https://github.com/Rassell/whtv-facelift/releases/tag/v1.1.0
-(attached: `whtv-facelift-extension-1.1.0.zip` and `whtv-facelift.user.js`).
+The GitHub release for `v1.1.1` is at https://github.com/Rassell/whtv-facelift/releases/tag/v1.1.1
+(attached: `whtv-facelift-extension-1.1.1.zip` and `whtv-facelift.user.js`).
 
 Updates are fully automated with GitHub Actions (release-please + Microsoft Edge Add-ons
 Publish API):
@@ -246,8 +250,10 @@ Release flow:
    `ci`, `chore`, `refactor`, `test`, `build` and `style` are hidden from the changelog and do not
    trigger a version bump.
 2. Review the release-please PR (version bump, changelog and `.release-please-manifest.json`).
-3. Merge the Release PR. GitHub release, assets and Edge Add-ons submission run automatically.
-   To force a specific version, add a `Release-As: x.y.z` footer to an empty commit on `main`.
+3. Merge the Release PR. GitHub release, assets and Edge Add-ons / Chrome Web Store submissions
+   run automatically (Edge accepts an update while an earlier version is in review; for Chrome
+   the script withdraws an in-review submission first). To force a specific version, add a
+   `Release-As: x.y.z` footer to an empty commit on `main`.
 
 Details and copy-paste texts for the store listing: [`store/partner-center.md`](store/partner-center.md).
 
@@ -274,8 +280,10 @@ Manual initial setup (already done for the 1.0.0 listing):
 
 ## Chrome Web Store
 
-- **Status:** **In review** — item created and submitted on 19 December 2026 (Public, free, all
-  regions, automatic publish on approval).
+- **Status:** **In review** — version `1.1.1` submitted on 19 December 2026 (Public, free, all
+  regions, automatic publish on approval). The initial `1.1.0` submission was withdrawn through
+  the API to ship the hydration/lifecycle fix; an in-review submission is cancelled automatically
+  when a newer release is published.
 - **Extension ID:** `ilgbphnfmbodndekpkpcbnbcelkmnnhg` —
   https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg (public once approved).
 - **Publisher ID:** `f6e5e409-64b0-4766-a9af-2bae7e8406e6`.
@@ -286,7 +294,8 @@ Manual initial setup (already done for the 1.0.0 listing):
   `CHROME_EXTENSION_ID`.
 - Every release is uploaded and submitted automatically by `.github/workflows/publish-chrome.yml`
   through `tools/publish-chrome.mjs` (API v2, service account JWT auth, upload polling and
-  `DEFAULT_PUBLISH`/`STAGED_PUBLISH`).
+  `DEFAULT_PUBLISH`/`STAGED_PUBLISH`). If the item is still in review from a previous release,
+  the script cancels that active submission (`cancelSubmission`) and uploads the new package.
 
 Full checklist, copy-paste listing text and required assets:
 [`store/chrome-web-store.md`](store/chrome-web-store.md). Research on other browsers (Firefox AMO,
@@ -310,7 +319,8 @@ Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md
   finish.
 - **Publish to Chrome Web Store** (`.github/workflows/publish-chrome.yml`): reusable and manually
   dispatchable workflow that checks out the tag, rebuilds the package and submits it through the
-  Chrome Web Store API v2 via `tools/publish-chrome.mjs` using the three `CHROME_*` secrets.
+  Chrome Web Store API v2 via `tools/publish-chrome.mjs` using the three `CHROME_*` secrets. If
+  the item is in review, the script calls `cancelSubmission`, re-uploads and submits the release.
 
 ## Security
 
@@ -336,6 +346,13 @@ Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md
   left untouched). Its own routes use hashes (`/#/home`, `/#/shows`, `/#/show/<id>?t=<season>`,
   `/#/search?q=...`, `/#/list`, `/#/continue`) to avoid reloading or clashing with the website's
   React router.
+- **React hydration & SPA lifecycle**: `warhammertv.com` is a Remix/React app that hydrates the
+  whole document and navigates client-side (for example `/oauth` → `/#/home` after login). The
+  content script waits until React has committed its tree before touching the DOM (mounting
+  earlier makes React discard the mismatched tree and wipe the UI), then follows
+  `pushState`/`replaceState`/`popstate`/`hashchange`: it steps aside on `/oauth`, re-attaches on
+  hijacked routes, resumes the app after login and re-adds the host/classes if the site removes
+  them.
 - **API used** (always through the same-origin proxy the website already uses):
   - `GET /api/client-feed?feed-url=https://zapp-gw.web.app/beacon/assets/<id>?overrideType=video`
     → series metadata and season list.
