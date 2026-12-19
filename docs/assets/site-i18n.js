@@ -15,6 +15,7 @@
       'common.brandHome': 'WHTV Facelift, home',
       'common.mainNav': 'Main navigation',
       'common.nav.home': 'Home',
+      'common.nav.stores': 'Stores',
       'common.nav.features': 'Features',
       'common.nav.screenshots': 'Screenshots',
       'common.nav.install': 'Install',
@@ -37,6 +38,27 @@
       'home.meta.ogTitle': 'WHTV Facelift — Unofficial alternative interface for Warhammer TV',
       'home.meta.ogDescription':
         'An organized library for warhammertv.com: full catalog, search, series, episodes and progress. Keeps your session and the official player. Unofficial project, not affiliated with Games Workshop.',
+      'home.stores.eyebrow': 'Stores',
+      'home.stores.title': 'Where to get it.',
+      'home.stores.intro':
+        'WHTV Facelift is available from these stores and channels. Once published, the Chrome Web Store listing will also cover Brave, Vivaldi, Arc and other Chromium browsers.',
+      'home.stores.edgeStatus': 'Available',
+      'home.stores.edgeBody':
+        'Version 1.1.0 is in review with Public visibility; until it is approved, version 1.0.0 is live through the store\'s direct link.',
+      'home.stores.edgeCta': 'Get it on Edge Add-ons ↗',
+      'home.stores.chromeStatus': 'Coming soon',
+      'home.stores.chromeBody':
+        'Publishing automation is ready; the first Chrome Web Store listing is pending. It will cover Chrome, Brave, Vivaldi, Arc and other Chromium browsers.',
+      'home.stores.chromeNote': 'Listing in preparation',
+      'home.stores.firefoxStatus': 'Planned',
+      'home.stores.firefoxBody': 'Firefox support and AMO publishing are researched and planned as the next store.',
+      'home.stores.firefoxNote': 'Not published yet',
+      'home.stores.releaseStatus': 'Direct download',
+      'home.stores.releaseBody':
+        'Latest extension zip for manual installation and the userscript for Tampermonkey/Violentmonkey.',
+      'home.stores.releaseCta': 'View latest release ↗',
+      'home.stores.note':
+        'Opera Add-ons and Safari are not published for now; see the <a href="https://github.com/Rassell/whtv-facelift/blob/main/store/browsers.md" rel="noopener">browser store research</a> for details.',
       'home.hero.eyebrow': 'Edge extension · Userscript',
       'home.hero.title': 'Your Warhammer TV library, finally organized.',
       'home.hero.lead':
@@ -114,7 +136,7 @@
       'home.install.eyebrow': 'Installation',
       'home.install.title': 'Choose how to install it.',
       'home.install.intro':
-        'Install WHTV Facelift from Microsoft Edge Add-ons (recommended), or choose one of the alternatives below. The extension and the userscript run the same code; install only one.',
+        'Install WHTV Facelift from Microsoft Edge Add-ons (recommended), or choose one of the alternatives below. Chrome Web Store and Firefox Add-ons are coming soon. The extension and the userscript run the same code; install only one.',
       'home.install.storeTag': 'Recommended',
       'home.install.storeTitle': 'Microsoft Edge Add-ons',
       'home.install.store1':
@@ -161,9 +183,9 @@
       'home.faq.q6': 'Can I change the language or theme?',
       'home.faq.a6':
         'Yes. WHTV Facelift detects your browser language (Spanish or English) and the system theme on load. The settings button (⚙) in the top bar lets you switch between Español and English and choose System, Dark or Light theme; your choices are saved in this browser. This website also follows your browser language and lets you switch it with the ES / EN selector in the header.',
-      'home.faq.q7': 'Is it on the extensions store?',
+      'home.faq.q7': 'Where can I get it?',
       'home.faq.a7':
-        'Version 1.0.0 is published on <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> with Hidden visibility (reachable by direct link). Version 1.1.0, with language and theme settings, is in review as a store update; once certified it will roll out automatically. You can also install the latest version as a local extension from the repository or as a userscript.',
+        'It is available on <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> (version 1.1.0 is in review with Public visibility; 1.0.0 is live through the direct link). Chrome Web Store is coming soon and Firefox Add-ons (AMO) is planned. You can also install the latest version from <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> as a local extension or userscript.',
       'home.legal.eyebrow': 'Legal notice',
       'home.legal.title': 'Unofficial project, not affiliated with Games Workshop.',
       'home.legal.p1':
@@ -250,6 +272,7 @@
       'common.brandHome': 'WHTV Facelift, inicio',
       'common.mainNav': 'Navegación principal',
       'common.nav.home': 'Inicio',
+      'common.nav.stores': 'Tiendas',
       'common.nav.features': 'Características',
       'common.nav.screenshots': 'Capturas',
       'common.nav.install': 'Instalación',
@@ -272,6 +295,28 @@
       'home.meta.ogTitle': 'WHTV Facelift — Interfaz alternativa no oficial para Warhammer TV',
       'home.meta.ogDescription':
         'Una biblioteca ordenada para warhammertv.com: catálogo completo, búsqueda, series, episodios y progreso. Mantiene tu sesión y el reproductor oficial. Proyecto no oficial, sin afiliación con Games Workshop.',
+      'home.stores.eyebrow': 'Tiendas',
+      'home.stores.title': 'Dónde obtenerla.',
+      'home.stores.intro':
+        'WHTV Facelift está disponible en estas tiendas y canales. Cuando se publique, la ficha de Chrome Web Store cubrirá también Brave, Vivaldi, Arc y otros navegadores Chromium.',
+      'home.stores.edgeStatus': 'Disponible',
+      'home.stores.edgeBody':
+        'La versión 1.1.0 está en revisión con visibilidad pública; hasta que se apruebe, la versión 1.0.0 está disponible mediante el enlace directo de la tienda.',
+      'home.stores.edgeCta': 'Instalar desde Edge Add-ons ↗',
+      'home.stores.chromeStatus': 'Próximamente',
+      'home.stores.chromeBody':
+        'La automatización de publicación está lista; falta crear la primera ficha en Chrome Web Store. Cubrirá Chrome, Brave, Vivaldi, Arc y otros navegadores Chromium.',
+      'home.stores.chromeNote': 'Ficha en preparación',
+      'home.stores.firefoxStatus': 'Planificado',
+      'home.stores.firefoxBody':
+        'La compatibilidad con Firefox y la publicación en AMO están investigadas y planificadas como siguiente tienda.',
+      'home.stores.firefoxNote': 'Aún no publicada',
+      'home.stores.releaseStatus': 'Descarga directa',
+      'home.stores.releaseBody':
+        'Último zip de la extensión para instalación manual y el userscript para Tampermonkey/Violentmonkey.',
+      'home.stores.releaseCta': 'Ver última release ↗',
+      'home.stores.note':
+        'Opera Add-ons y Safari no están publicados por ahora; consulta la <a href="https://github.com/Rassell/whtv-facelift/blob/main/store/browsers.md" rel="noopener">investigación de tiendas</a> para más detalles.',
       'home.hero.eyebrow': 'Extensión para Edge · Userscript',
       'home.hero.title': 'Tu biblioteca de Warhammer TV, por fin ordenada.',
       'home.hero.lead':
@@ -350,7 +395,7 @@
       'home.install.eyebrow': 'Instalación',
       'home.install.title': 'Elige cómo instalarlo.',
       'home.install.intro':
-        'Instala WHTV Facelift desde Microsoft Edge Add-ons (recomendado) o elige una de las alternativas. La extensión y el userscript ejecutan el mismo código; instala solo uno.',
+        'Instala WHTV Facelift desde Microsoft Edge Add-ons (recomendado) o elige una de las alternativas. Chrome Web Store y Firefox Add-ons llegarán próximamente. La extensión y el userscript ejecutan el mismo código; instala solo uno.',
       'home.install.storeTag': 'Recomendado',
       'home.install.storeTitle': 'Microsoft Edge Add-ons',
       'home.install.store1':
@@ -398,9 +443,9 @@
       'home.faq.q6': '¿Puedo cambiar el idioma o el tema?',
       'home.faq.a6':
         'Sí. WHTV Facelift detecta el idioma del navegador (español o inglés) y el tema del sistema al abrirse. El botón de ajustes (⚙) de la barra superior permite cambiar entre Español y English y elegir tema Sistema, Oscuro o Claro; tus elecciones se guardan en este navegador. Esta web también sigue el idioma de tu navegador y puedes cambiarlo con el selector ES / EN de la cabecera.',
-      'home.faq.q7': '¿Está en la tienda de extensiones?',
+      'home.faq.q7': '¿Dónde puedo conseguirla?',
       'home.faq.a7':
-        'La versión 1.0.0 está publicada en <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> con visibilidad <em>Hidden</em> (accesible por enlace directo). La versión 1.1.0, con ajustes de idioma y tema, está en revisión como actualización de tienda; cuando se certifique se desplegará automáticamente. También puedes instalar la última versión como extensión local desde el repositorio o como userscript.',
+        'Está disponible en <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a> (la versión 1.1.0 está en revisión con visibilidad pública; la 1.0.0 está disponible mediante el enlace directo). Chrome Web Store llegará próximamente y Firefox Add-ons (AMO) está planificado. También puedes instalar la última versión desde <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> como extensión local o userscript.',
       'home.legal.eyebrow': 'Aviso legal',
       'home.legal.title': 'Proyecto no oficial, sin afiliación con Games Workshop.',
       'home.legal.p1':

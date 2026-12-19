@@ -19,8 +19,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/home.jpg" />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
-    <script src="assets/site-i18n.js?v=4"></script>
-    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <script src="assets/site-i18n.js?v=5"></script>
+    <link rel="stylesheet" href="assets/site.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#contenido" data-i18n="common.skip">Skip to content</a>
@@ -35,6 +35,7 @@
           </span>
         </a>
         <nav class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:common.mainNav">
+          <a href="#tiendas" data-i18n="common.nav.stores">Stores</a>
           <a href="#caracteristicas" data-i18n="common.nav.features">Features</a>
           <a href="#capturas" data-i18n="common.nav.screenshots">Screenshots</a>
           <a href="#instalacion" data-i18n="common.nav.install">Install</a>
@@ -93,6 +94,60 @@
             <div class="metric"><strong>6</strong><span data-i18n="home.metrics.categories">categories to find what you are looking for</span></div>
             <div class="metric"><strong>0</strong><span data-i18n="home.metrics.data">data sent to the developer</span></div>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="tiendas">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="home.stores.eyebrow">Stores</p>
+            <h2 data-i18n="home.stores.title">Where to get it.</h2>
+            <p data-i18n="home.stores.intro">
+              WHTV Facelift is available from these stores and channels. Once published, the Chrome Web Store listing
+              will also cover Brave, Vivaldi, Arc and other Chromium browsers.
+            </p>
+          </div>
+          <div class="store-grid">
+            <article class="store-card is-available">
+              <span class="store-status" data-i18n="home.stores.edgeStatus">Available</span>
+              <h3>Microsoft Edge Add-ons</h3>
+              <p data-i18n="home.stores.edgeBody">
+                Version 1.1.0 is in review with Public visibility; until it is approved, version 1.0.0 is live through
+                the store’s direct link.
+              </p>
+              <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener" data-i18n="home.stores.edgeCta">Get it on Edge Add-ons ↗</a>
+            </article>
+            <article class="store-card is-pending">
+              <span class="store-status" data-i18n="home.stores.chromeStatus">Coming soon</span>
+              <h3>Chrome Web Store</h3>
+              <p data-i18n="home.stores.chromeBody">
+                Publishing automation is ready; the first Chrome Web Store listing is pending. It will cover Chrome,
+                Brave, Vivaldi, Arc and other Chromium browsers.
+              </p>
+              <span class="store-note" data-i18n="home.stores.chromeNote">Listing in preparation</span>
+            </article>
+            <article class="store-card is-planned">
+              <span class="store-status" data-i18n="home.stores.firefoxStatus">Planned</span>
+              <h3>Firefox Add-ons (AMO)</h3>
+              <p data-i18n="home.stores.firefoxBody">
+                Firefox support and AMO publishing are researched and planned as the next store.
+              </p>
+              <span class="store-note" data-i18n="home.stores.firefoxNote">Not published yet</span>
+            </article>
+            <article class="store-card is-available">
+              <span class="store-status" data-i18n="home.stores.releaseStatus">Direct download</span>
+              <h3>GitHub Releases</h3>
+              <p data-i18n="home.stores.releaseBody">
+                Latest extension zip for manual installation and the userscript for Tampermonkey/Violentmonkey.
+              </p>
+              <a class="btn btn-ghost" href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener" data-i18n="home.stores.releaseCta">View latest release ↗</a>
+            </article>
+          </div>
+          <p class="stores-note" data-i18n="home.stores.note">
+            Opera Add-ons and Safari are not published for now; see the
+            <a href="https://github.com/Rassell/whtv-facelift/blob/main/store/browsers.md" rel="noopener">browser store research</a>
+            for details.
+          </p>
         </div>
       </section>
 
@@ -299,7 +354,8 @@
             <h2 data-i18n="home.install.title">Choose how to install it.</h2>
             <p data-i18n="home.install.intro">
               Install WHTV Facelift from Microsoft Edge Add-ons (recommended), or choose one of the alternatives below.
-              The extension and the userscript run the same code; install only one.
+              Chrome Web Store and Firefox Add-ons are coming soon. The extension and the userscript run the same code;
+              install only one.
             </p>
           </div>
           <div class="install-grid">
@@ -425,13 +481,14 @@ npm run build</code></pre>
               </p>
             </details>
             <details>
-              <summary data-i18n="home.faq.q7">Is it on the extensions store?</summary>
+              <summary data-i18n="home.faq.q7">Where can I get it?</summary>
               <p data-i18n="home.faq.a7">
-                Version 1.0.0 is published on
+                It is available on
                 <a href="https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp" rel="noopener">Microsoft Edge Add-ons</a>
-                with Hidden visibility (reachable by direct link). Version 1.1.0, with language and theme settings, is
-                in review as a store update; once certified it will roll out automatically. You can also install the
-                latest version as a local extension from the repository or as a userscript.
+                (version 1.1.0 is in review with Public visibility; 1.0.0 is live through the direct link). Chrome Web
+                Store is coming soon and Firefox Add-ons (AMO) is planned. You can also install the latest version from
+                <a href="https://github.com/Rassell/whtv-facelift/releases/latest" rel="noopener">GitHub Releases</a> as
+                a local extension or userscript.
               </p>
             </details>
           </div>

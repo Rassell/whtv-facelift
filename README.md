@@ -1,12 +1,13 @@
 # WHTV Facelift
 
 **WHTV Facelift** is an alternative, clean and tidy interface for **Warhammer TV**
-(`warhammertv.com`), aimed at subscribers to the service. It installs in Edge as a local
-extension (or as a userscript in Tampermonkey) and replaces the original UI with a modern
-streaming-style library: full catalog, search, categories, series pages, seasons, episodes,
-progress and "Continue watching".
+(`warhammertv.com`), aimed at subscribers to the service. It is available as a browser extension
+(Edge Add-ons, with Chrome Web Store and Firefox Add-ons on the way) or as a userscript in
+Tampermonkey. It replaces the original UI with a modern streaming-style library: full catalog,
+search, categories, series pages, seasons, episodes, progress and "Continue watching".
 
-- **Microsoft Edge Add-ons**: https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp (Hidden listing, direct link)
+- **Stores**: [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available) · Chrome Web Store (coming soon) · Firefox Add-ons (planned)
+- **Direct download**: [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest) (extension zip + userscript)
 - **Project website**: https://rassell.github.io/whtv-facelift/ (available in Spanish and English, following your browser language)
 - **Privacy policy**: https://rassell.github.io/whtv-facelift/privacy.html
 
@@ -19,6 +20,17 @@ progress and "Continue watching".
 **It does not download videos or touch the official player**: it uses your already signed-in
 Warhammer TV session and opens the website's original player for playback. Data is read from the
 site's own internal API and cached in your browser (IndexedDB).
+
+## Where to get it
+
+| Store / channel                                                                                              | Browsers                                       | Status                                                                                         |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — 1.1.0 in review with Public visibility; 1.0.0 live through the direct link     |
+| Chrome Web Store                                                                                             | Chrome, Brave, Vivaldi, Arc and other Chromium | **Coming soon** — API v2 publishing is automated; first listing pending                        |
+| Firefox Add-ons (AMO)                                                                                        | Firefox desktop and Android                    | **Planned** — research done, see [`store/browsers.md`](store/browsers.md)                      |
+| [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest)                                  | Manual install (extension zip / userscript)    | **Available now** — latest `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js` |
+
+Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](store/browsers.md) for the research and feasibility notes.
 
 ![Home](preview/home.jpg)
 
@@ -76,22 +88,22 @@ site's own internal API and cached in your browser (IndexedDB).
 2. Click **Get** and confirm the installation in Microsoft Edge.
 3. Reload `https://warhammertv.com/` (or open a new tab).
 
-> The listing has `Hidden` visibility, so it is only reachable through its direct link. Version
-> `1.1.0` is currently in review; until it is approved, the store listing installs `1.0.0`.
+> The Edge listing currently has `Hidden` visibility, so it is only reachable through its direct
+> link. Version `1.1.0` is in review with Public visibility; until it is approved, the store
+> listing installs `1.0.0`. Chrome Web Store and Firefox Add-ons are coming soon.
 
 You will see the new interface. If you want to disable it, turn off the extension in
 `edge://extensions` or click "View original site" inside the app.
 
-### Option B: Local Edge extension (GitHub release or source)
+### Option B: Local extension (Edge, Chrome or other Chromium)
 
 **From a GitHub release (latest version):**
 
 1. Download `whtv-facelift-extension-<version>.zip` from the
    [latest release](https://github.com/Rassell/whtv-facelift/releases/latest) and unzip it.
-2. Open Edge and go to `edge://extensions`.
-3. Enable **Developer mode** (the switch on the left).
-4. Click **Load unpacked** and choose the unzipped folder.
-5. Reload `https://warhammertv.com/` (or open a new tab).
+2. Open `edge://extensions` (or `chrome://extensions`) and enable **Developer mode**.
+3. Click **Load unpacked** and choose the unzipped folder.
+4. Reload `https://warhammertv.com/` (or open a new tab).
 
 **From source:** generate the extension bundle and load the `extension` folder unpacked:
 
@@ -104,19 +116,20 @@ npm run build        # generates extension/content.js (git-ignored)
 Then click **Load unpacked** and choose the `extension` folder. If you want to disable it, turn
 off the extension in `edge://extensions` or click "View original site" inside the app.
 
-> It is an unpacked extension: Edge may show the usual "developer mode extensions" warning on
-> startup. This is normal and does not affect how it works. The extension does not request extra
-> permissions: it only runs on `warhammertv.com`.
+> It is an unpacked extension: Edge/Chrome may show the usual "developer mode extensions" warning
+> on startup. This is normal and does not affect how it works. The extension does not request
+> extra permissions: it only runs on `warhammertv.com`.
 
 ### Option C: Tampermonkey / Violentmonkey
 
-1. Install **Tampermonkey** (or Violentmonkey) from Edge extensions. If Edge shows a warning,
-   enable "Allow user scripts" in the extension details.
+1. Install **Tampermonkey** (or Violentmonkey) from your browser's extension store. If the browser
+   shows a warning, enable "Allow user scripts" in the extension details.
 2. Install the userscript:
    - **From GitHub Releases:** open the
      [latest release](https://github.com/Rassell/whtv-facelift/releases/latest) and open/install
      `whtv-facelift.user.js` (Tampermonkey shows the installation screen).
-   - **From source:** run `npm ci && npm run build`, then serve it locally and open it in Edge:
+   - **From source:** run `npm ci && npm run build`, then serve it locally and open it in Edge or
+     Chrome:
      ```bash
      cd ~/Documents/programacion/GitHub/whtv-facelift
      node tools/dev-server.mjs 8787
