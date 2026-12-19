@@ -11,8 +11,8 @@ Material listo para copiar/pegar en Partner Center. Ajusta lo que quieras antes 
 - **Publisher display name:** `RassellDev` (cuenta individual, España; el nombre `Rassell` no estaba disponible).
 - **Datos del envío inicial:** paquete `whtv-facelift-extension-1.0.0.zip` verificado sin avisos; descripción y logo en English (US), 5 capturas 1280×800, 7 términos de búsqueda (`whtv`, `library`, `catalog`, `episodes`, `progress`, `player`, `search`); Privacy sin checkboxes de datos (no se recogen), las 3 certificaciones marcadas y URL de privacidad publicada; notas de certificación (1817/2000) explicando prueba sin cuenta y funciones premium.
 - **Actualizaciones automatizadas (GitHub Actions + release-please):** Publish API activada en Partner Center; secretos del repositorio `EDGE_CLIENT_ID`, `EDGE_API_KEY` y `EDGE_PRODUCT_ID` configurados. El workflow `Release` (`.github/workflows/release.yml`) se ejecuta al empujar a `main`: release-please abre/actualiza una Release PR con el bump de versión (`package.json`, `package-lock.json` y `extension/manifest.json` vía `extra-files`) y el CHANGELOG generado desde Conventional Commits. Al mergear esa PR se crea el tag `vX.Y.Z` y el GitHub Release; el mismo workflow construye el zip y el userscript, los adjunta al release y llama a `Publish Edge Add-on` (`.github/workflows/publish-edge.yml`), que sube el paquete y lo envía a certificación con `tools/publish-edge.mjs` (Publish API v1.1 con API key). Los artefactos generados (`dist/` y `extension/content.js`) ya no se commitean: se construyen en CI/release. También se puede lanzar `Publish Edge Add-on` a mano con `workflow_dispatch` indicando el tag.
-- **Versión 1.1.0:** multiidioma (Español/English, detección del idioma del navegador y selector en Ajustes) y tema Sistema/Oscuro/Claro. Publicada como GitHub Release `v1.1.0` (zip + userscript) y **enviada a revisión** en Edge Add-ons el 19 de diciembre de 2026 (estado en Partner Center: `UPDATE` · `In review`; la 1.0.0 sigue `Live` hasta su aprobación).
-- **Siguientes pasos:** esperar la certificación de la actualización `1.1.0`. Para futuras versiones: mergear cambios con Conventional Commits en `main` (`feat:` minor, `fix:` patch, breaking major), revisar y mergear la Release PR de release-please; el resto (tag, GitHub Release, assets y envío a Edge) es automático. Para forzar una versión concreta: commit vacío con footer `Release-As: x.y.z`.
+- **Versión 1.1.0:** multiidioma (Español/English, detección del idioma del navegador y selector en Ajustes) y tema Sistema/Oscuro/Claro. Publicada como GitHub Release `v1.1.0` (zip + userscript) y **enviada a revisión** en Edge Add-ons el 19 de diciembre de 2026 con visibilidad **Public** (se canceló el envío previo con visibilidad Hidden y se reenvió el borrador con Public; estado en Partner Center: `UPDATE` · `In review`). La 1.0.0 sigue `Live` con visibilidad `Hidden` hasta que se apruebe la 1.1.0.
+- **Siguientes pasos:** esperar la certificación de la actualización `1.1.0`; cuando se apruebe, la ficha pasará a ser pública (buscable en Edge Add-ons) y habrá que actualizar README/web para quitar las menciones a `Hidden` y al enlace directo. Para futuras versiones: mergear cambios con Conventional Commits en `main` (`feat:` minor, `fix:` patch, breaking major), revisar y mergear la Release PR de release-please; el resto (tag, GitHub Release, assets y envío a Edge) es automático. Para forzar una versión concreta: commit vacío con footer `Release-As: x.y.z`.
 
 ## Antes de enviar: marca y visibilidad
 
@@ -140,39 +140,25 @@ Unofficial personal project. Not affiliated with, sponsored or endorsed by Games
 ## Notes for certification (EN — puede ir en inglés)
 
 ```text
-WHTV Facelift is an unofficial UI layer for https://warhammertv.com. It does not bypass
-the site's subscription, authentication, DRM or player; it only reorganizes the catalog browsing
-experience using the site's own same-origin API and existing session cookies.
+WHTV Facelift is an unofficial UI layer for https://warhammertv.com. It does not bypass the site's subscription, authentication, DRM or player; it only reorganizes catalog browsing with the site's own same-origin API and existing session cookies.
 
 How to test (no account needed for most features):
-1. Open https://warhammertv.com/ in Microsoft Edge. The extension replaces the page with its
-   library UI. No login is needed to load the public catalog.
-2. Browse "Series" (46 series / 869 episodes), use the category filters and the search box
-   (press "/" or click the search bar at the top) — e.g. search "astartes".
-3. Open any series page, switch season tabs and inspect the episode list.
-4. To test playback, use the "Gratis para todos" (Free to watch) row on the Home screen or a
-   free episode, which opens the official Warhammer TV player in a new page load and plays
-   through the site's own player. On the player page the extension only adds two small floating
-   buttons ("Biblioteca" / "Episodios").
-5. "Ver la web original" (sidebar, bottom) switches back to the original site in that tab; a
-   small "Activar Facelift" button brings the extension UI back.
+1. Open https://warhammertv.com/ in Microsoft Edge; the extension replaces the page with its library UI. No login is needed for the public catalog.
+2. Browse "Series" (46 series / 869 episodes), use category filters and search (press "/" or use the top bar, e.g. "astartes").
+3. Open a series page, switch season tabs and inspect episodes.
+4. For playback, use the "Gratis para todos" (Free to watch) row on Home or a free episode: it opens the official Warhammer TV player. On the player page the extension only adds two floating buttons ("Biblioteca" / "Episodios").
+5. "Ver la web original" (sidebar, bottom) returns to the original site; the "Activar Facelift" button brings the extension UI back.
 
-Account-specific features:
-- "Continuar viendo" (resume progress) and "Mi lista" (favorites) read the user's own data from
-  Warhammer TV's user-data endpoints using the user's existing browser session. They stay empty
-  when not logged in.
-- Premium playback and those account features require an active Warhammer TV subscription. We
-  cannot provide a paid subscription test account because it is tied to a personal paid
-  subscription; the extension never bypasses the site's login or paywall. All catalog browsing,
-  search, filters, series pages and free playback can be fully tested without credentials.
+Account features:
+- "Continuar viendo" and "Mi lista" read the user's own progress and favorites via the site's user-data endpoints with the existing session; they stay empty when logged out.
+- Premium playback and account features require an active subscription. We cannot share a paid test account; the extension never bypasses login or paywall. All catalog browsing, search, filters, series pages and free playback can be tested without credentials.
 
 Other details:
-- No remote code: all JavaScript is bundled in content.js.
-- No data is sent to the developer; no analytics, ads or trackers.
-- No permissions other than running on https://warhammertv.com/*.
+- No remote code: all JavaScript is in content.js. No analytics, ads or trackers.
+- No data is sent to the developer; processing and caching happen locally in the browser.
+- Only runs on https://warhammertv.com/* (content script matches).
 - Single purpose: alternative library UI for Warhammer TV.
-- "Warhammer" and "Warhammer TV" are trademarks of Games Workshop; this is an unofficial
-  personal project and not affiliated with or endorsed by Games Workshop.
+- Unofficial personal project, not affiliated with or endorsed by Games Workshop. Warhammer and Warhammer TV are trademarks of their respective owners.
 ```
 
 ## Lista de comprobación final
