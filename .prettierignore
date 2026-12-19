@@ -1,0 +1,8 @@
+node_modules/
+dist/
+extension/content.js
+preview/
+store/screenshots/
+store/assets/
+*.zip
+package-lock.json
