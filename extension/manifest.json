@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WHTV Facelift",
-  "short_name": "WHTV Facelift",
+  "short_name": "WHTV",
   "version": "1.0.0",
   "description": "Biblioteca ordenada para warhammertv.com: catálogo, búsqueda, series, episodios y progreso. Usa tu sesión y el reproductor oficial.",
   "icons": {
