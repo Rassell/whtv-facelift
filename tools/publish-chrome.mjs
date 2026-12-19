@@ -114,19 +114,44 @@ async function waitForUpload(token) {
 
 const token = await fetchAccessToken();
 
-console.log(`Uploading ${path.basename(absoluteZip)} (${(zip.length / 1024).toFixed(1)} KB) for item ${extensionId}`);
-const uploadResponse = await fetch(`${api}/upload/v2/${itemPath}:upload`, {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${token}`,
-    'X-Goog-Upload-Protocol': 'raw',
-    'X-Goog-Upload-File-Name': path.basename(absoluteZip),
-  },
-  body: zip,
-});
-const uploadBody = await readBody(uploadResponse);
+async function uploadPackage() {
+  console.log(`Uploading ${path.basename(absoluteZip)} (${(zip.length / 1024).toFixed(1)} KB) for item ${extensionId}`);
+  const response = await fetch(`${api}/upload/v2/${itemPath}:upload`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'X-Goog-Upload-Protocol': 'raw',
+      'X-Goog-Upload-File-Name': path.basename(absoluteZip),
+    },
+    body: zip,
+  });
+  return { response, body: await readBody(response) };
+}
+
+async function cancelActiveSubmission(reason) {
+  console.log(`The item is in review (${reason}); cancelling the active submission before uploading ${manifest.version}`);
+  const response = await fetch(`${api}/v2/${itemPath}:cancelSubmission`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!response.ok) {
+    const body = await readBody(response);
+    throw new Error(`Cancel submission failed: HTTP ${response.status} ${describe(body)}`);
+  }
+  console.log('Active submission cancelled.');
+}
+
+let { response: uploadResponse, body: uploadBody } = await uploadPackage();
 if (!uploadResponse.ok) {
-  throw new Error(`Upload failed: HTTP ${uploadResponse.status} ${describe(uploadBody)}`);
+  const text = describe(uploadBody);
+  // A release can supersede a still-pending review: withdraw it and upload the new package.
+  if (uploadResponse.status === 400 && /in review/i.test(text)) {
+    await cancelActiveSubmission(text);
+    ({ response: uploadResponse, body: uploadBody } = await uploadPackage());
+  }
+  if (!uploadResponse.ok) {
+    throw new Error(`Upload failed: HTTP ${uploadResponse.status} ${describe(uploadBody)}`);
+  }
 }
 const uploadState = uploadBody?.uploadState;
 console.log(`Upload state: ${uploadState || 'unknown'} (version ${uploadBody?.crxVersion || manifest.version})`);
