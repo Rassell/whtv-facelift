@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+
+dist/** linguist-generated=true
+extension/content.js linguist-generated=true

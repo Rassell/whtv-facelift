@@ -1,1 +1,8 @@
 .DS_Store
+node_modules/
+.husky/_/
+*.log
+npm-debug.log*
+.env
+.env.*
+coverage/
