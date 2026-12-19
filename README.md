@@ -312,6 +312,24 @@ Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md
   Chrome Web Store API v2 via `tools/publish-chrome.mjs`. It skips gracefully with a notice until
   the three `CHROME_*` secrets are configured.
 
+## Security
+
+- **Publishing credentials are never stored in the repository, website, release assets or logs.**
+  `EDGE_CLIENT_ID`, `EDGE_API_KEY`, `EDGE_PRODUCT_ID`, `CHROME_SERVICE_ACCOUNT_JSON`,
+  `CHROME_PUBLISHER_ID` and `CHROME_EXTENSION_ID` live only in encrypted GitHub Actions secrets
+  (or the corresponding store dashboards).
+- The publish scripts read credentials from environment variables and never print them; token
+  exchange and error messages only report HTTP status/body without echoing secrets.
+- Workflows use least-privilege `permissions`, pass untrusted dispatch inputs through environment
+  variables instead of shell interpolation, disable checkout credential persistence
+  (`persist-credentials: false`), and pin third-party/GitHub Actions to full commit SHAs.
+- Repo secret scanning and push protection are enabled; `.gitignore` blocks `.env*`, private keys,
+  service-account JSON and credential files. The GCP service account has no IAM roles attached:
+  access is granted only through the Chrome Web Store dashboard.
+- If a credential is ever exposed, rotate it in the store dashboard / Google Cloud and update the
+  corresponding GitHub secret (for the Edge API key: Partner Center → Publish API; for Chrome:
+  create a new service-account key and replace `CHROME_SERVICE_ACCOUNT_JSON`).
+
 ## How it works under the hood
 
 - **Routes**: the app intercepts `/`, `/series/<id>`, `/search` and "My Selection" (`/player` is

@@ -8,3 +8,10 @@ npm-debug.log*
 coverage/
 dist/
 extension/content.js
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+*-service-account.json
+*credentials*.json

@@ -62,13 +62,14 @@ jobs:
 
       - name: Checkout tag
         if: steps.config.outputs.configured == 'true'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag }}
+          persist-credentials: false
 
       - name: Set up Node
         if: steps.config.outputs.configured == 'true'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -79,7 +80,9 @@ jobs:
 
       - name: Verify version matches tag
         if: steps.config.outputs.configured == 'true'
-        run: node tools/check-version.mjs "${{ inputs.tag }}"
+        env:
+          TAG: ${{ inputs.tag }}
+        run: node tools/check-version.mjs "$TAG"
 
       - name: Run checks
         if: steps.config.outputs.configured == 'true'
