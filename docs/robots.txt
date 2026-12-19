@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rassell.github.io/whtv-facelift/sitemap.xml

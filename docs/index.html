@@ -3,24 +3,123 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-i18n="home.meta.title">WHTV Facelift — Unofficial alternative interface for Warhammer TV</title>
+    <title data-i18n="home.meta.title">WHTV Facelift — Alternative UI for Warhammer TV</title>
     <meta
       name="description"
-      content="WHTV Facelift is an unofficial Edge extension and userscript that reorganizes Warhammer TV (warhammertv.com) into a clear library: catalog, search, episodes and progress. Not affiliated with Games Workshop or Warhammer TV."
+      content="Unofficial Edge/Chrome extension and userscript for Warhammer TV: organized catalog, search, series, episodes and progress. Keeps your session and official player."
       data-i18n-attr="content:home.meta.description"
     />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="RassellDev" />
+    <meta name="application-name" content="WHTV Facelift" />
+    <meta name="apple-mobile-web-app-title" content="WHTV Facelift" />
     <meta name="theme-color" content="#090a0c" />
-    <meta property="og:title" content="WHTV Facelift — Unofficial alternative interface for Warhammer TV" data-i18n-attr="content:home.meta.ogTitle" />
+    <link rel="canonical" href="https://rassell.github.io/whtv-facelift/" />
+    <link rel="alternate" hreflang="es" href="https://rassell.github.io/whtv-facelift/?lang=es" />
+    <link rel="alternate" hreflang="en" href="https://rassell.github.io/whtv-facelift/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://rassell.github.io/whtv-facelift/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WHTV Facelift" />
+    <meta property="og:url" content="https://rassell.github.io/whtv-facelift/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta
+      property="og:title"
+      content="WHTV Facelift — Alternative UI for Warhammer TV"
+      data-i18n-attr="content:home.meta.ogTitle"
+    />
     <meta
       property="og:description"
-      content="An organized library for warhammertv.com: full catalog, search, series, episodes and progress. Keeps your session and the official player. Unofficial project, not affiliated with Games Workshop."
+      content="Turn warhammertv.com into a clean streaming-style library: catalog, search, series pages, episodes and Continue watching. Free, no ads, unofficial project not affiliated with Games Workshop."
       data-i18n-attr="content:home.meta.ogDescription"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/home.jpg" />
+    <meta property="og:image" content="https://rassell.github.io/whtv-facelift/assets/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://rassell.github.io/whtv-facelift/assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WHTV Facelift — an organized library for Warhammer TV" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="WHTV Facelift — Alternative UI for Warhammer TV"
+      data-i18n-attr="content:home.meta.ogTitle"
+    />
+    <meta
+      name="twitter:description"
+      content="Turn warhammertv.com into a clean streaming-style library: catalog, search, series pages, episodes and Continue watching. Free, no ads, unofficial project not affiliated with Games Workshop."
+      data-i18n-attr="content:home.meta.ogDescription"
+    />
+    <meta name="twitter:image" content="https://rassell.github.io/whtv-facelift/assets/og-image.jpg" />
+    <meta name="twitter:image:alt" content="WHTV Facelift — an organized library for Warhammer TV" />
     <link rel="icon" type="image/png" href="assets/icon128.png" />
-    <script src="assets/site-i18n.js?v=8"></script>
+    <link rel="apple-touch-icon" href="assets/icon128.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <script src="assets/site-i18n.js?v=9"></script>
     <link rel="stylesheet" href="assets/site.css?v=4" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://rassell.github.io/whtv-facelift/#website",
+            "url": "https://rassell.github.io/whtv-facelift/",
+            "name": "WHTV Facelift",
+            "description": "Unofficial alternative interface for Warhammer TV (warhammertv.com): organized catalog, search, series, episodes, progress and Continue watching.",
+            "inLanguage": ["es-ES", "en-US"],
+            "publisher": { "@id": "https://rassell.github.io/whtv-facelift/#publisher" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://rassell.github.io/whtv-facelift/#software",
+            "name": "WHTV Facelift",
+            "alternateName": "WHTV Facelift — Warhammer TV extension and userscript",
+            "url": "https://rassell.github.io/whtv-facelift/",
+            "description": "Unofficial Edge/Chrome extension and userscript that reorganizes Warhammer TV (warhammertv.com) into a clean library: full catalog, search, series pages, seasons, episodes, Continue watching and My list, while keeping the user's session and the official player.",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Browser Extension and Userscript",
+            "operatingSystem": "Microsoft Edge, Google Chrome, Brave, Vivaldi, Arc, Firefox",
+            "browserRequirements": "Microsoft Edge or any Chromium-based browser (Manifest V3 extension); Tampermonkey or Violentmonkey for the userscript",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "downloadUrl": "https://github.com/Rassell/whtv-facelift/releases/latest",
+            "installUrl": "https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp",
+            "sameAs": [
+              "https://github.com/Rassell/whtv-facelift",
+              "https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg"
+            ],
+            "screenshot": [
+              "https://rassell.github.io/whtv-facelift/assets/home.jpg",
+              "https://rassell.github.io/whtv-facelift/assets/series.jpg",
+              "https://rassell.github.io/whtv-facelift/assets/show.jpg",
+              "https://rassell.github.io/whtv-facelift/assets/search.jpg",
+              "https://rassell.github.io/whtv-facelift/assets/continue.jpg"
+            ],
+            "image": "https://rassell.github.io/whtv-facelift/assets/og-image.jpg",
+            "inLanguage": ["es-ES", "en-US"],
+            "featureList": [
+              "Streaming-style home with Continue watching, My list, new releases, top 10 and categories",
+              "Complete organized catalog of series and episodes in six categories",
+              "Instant search for series and episodes",
+              "Series pages with seasons, episodes, synopsis, duration, age rating and progress",
+              "Uses the user's own Warhammer TV session and bookmarks; keeps the official player",
+              "Spanish and English interface with light, dark or system theme"
+            ],
+            "author": { "@id": "https://rassell.github.io/whtv-facelift/#publisher" },
+            "publisher": { "@id": "https://rassell.github.io/whtv-facelift/#publisher" },
+            "disambiguatingDescription": "Unofficial personal project, not affiliated with, sponsored or endorsed by Games Workshop Ltd. or Warhammer TV. Warhammer and Warhammer TV are trademarks of their respective owners."
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://rassell.github.io/whtv-facelift/#publisher",
+            "name": "RassellDev",
+            "url": "https://github.com/Rassell",
+            "sameAs": ["https://github.com/Rassell", "https://github.com/Rassell/whtv-facelift"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#contenido" data-i18n="common.skip">Skip to content</a>
@@ -79,6 +178,8 @@
                 data-i18n-attr="alt:home.hero.imgAlt"
                 width="1280"
                 height="800"
+                fetchpriority="high"
+                decoding="async"
               />
               <figcaption data-i18n="home.hero.figcaption">Home: “Continue watching” and catalog rows</figcaption>
             </figure>
@@ -292,6 +393,7 @@
                 alt="WHTV Facelift home page with the Continue watching hero and series rows"
                 data-i18n-attr="alt:home.gallery.homeAlt"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               />
@@ -303,6 +405,7 @@
                 alt="Series catalog in a grid with category filters"
                 data-i18n-attr="alt:home.gallery.seriesAlt"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               />
@@ -314,6 +417,7 @@
                 alt="Warhammer Colour Masterclass series page with seasons and episodes"
                 data-i18n-attr="alt:home.gallery.showAlt"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               />
@@ -325,6 +429,7 @@
                 alt="Search for astartes with series and episode results"
                 data-i18n-attr="alt:home.gallery.searchAlt"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               />
@@ -336,6 +441,7 @@
                 alt="Continue watching screen with in-progress episode cards"
                 data-i18n-attr="alt:home.gallery.continueAlt"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               />

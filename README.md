@@ -2,9 +2,9 @@
 
 **WHTV Facelift** is an alternative, clean and tidy interface for **Warhammer TV**
 (`warhammertv.com`), aimed at subscribers to the service. It is available as a browser extension
-and as a userscript in Tampermonkey. It replaces the original UI with a modern streaming-style
-library: full catalog, search, categories, series pages, seasons, episodes, progress and "Continue
-watching".
+for Microsoft Edge and Chrome, and as a userscript in Tampermonkey. It replaces the original UI
+with a modern streaming-style library: full catalog, search, categories, series pages, seasons,
+episodes, progress and "Continue watching".
 
 - **Stores**: <!-- store-status:stores:start -->[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available, v1.1.1) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (in review, v1.1.1) · Firefox Add-ons (planned)<!-- store-status:stores:end -->
 - **Direct download**: [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest) (extension zip + userscript)
@@ -215,7 +215,7 @@ whtv-facelift/
 │   ├── chrome-web-store.md    # Chrome Web Store setup checklist, listing copy and pending steps
 │   ├── screenshots/           # 1280×800 screenshots for the listing
 │   └── assets/                # 300×300 logo and 440×280 Chrome promo tile
-├── docs/                      # Public website (GitHub Pages): ES/EN index.html, privacy.html and assets
+├── docs/                      # Public website (GitHub Pages): ES/EN index.html, privacy.html, sitemap.xml, robots.txt, 404 and assets
 ├── preview/                   # Interface screenshots (internal use)
 ├── PRIVACY.md                 # Source of the privacy policy (published at docs/privacy.html)
 ├── build.mjs                  # Generates dist/whtv-facelift.user.js and extension/content.js

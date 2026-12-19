@@ -1,0 +1,21 @@
+{
+  "name": "WHTV Facelift",
+  "short_name": "WHTV Facelift",
+  "description": "Unofficial alternative interface for Warhammer TV: organized catalog, search, series, episodes and progress.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
+  "categories": ["entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

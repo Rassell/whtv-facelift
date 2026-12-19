@@ -32,12 +32,12 @@
         '© 2026 WHTV Facelift · Unofficial personal project, not affiliated with Games Workshop Ltd. or Warhammer TV. “Warhammer”, “Warhammer TV” and their logos are trademarks of their respective owners.',
 
       // Home page
-      'home.meta.title': 'WHTV Facelift — Unofficial alternative interface for Warhammer TV',
+      'home.meta.title': 'WHTV Facelift — Alternative UI for Warhammer TV',
       'home.meta.description':
-        'WHTV Facelift is an unofficial Edge extension and userscript that reorganizes Warhammer TV (warhammertv.com) into a clear library: catalog, search, episodes and progress. Not affiliated with Games Workshop or Warhammer TV.',
-      'home.meta.ogTitle': 'WHTV Facelift — Unofficial alternative interface for Warhammer TV',
+        'Unofficial Edge/Chrome extension and userscript for Warhammer TV: organized catalog, search, series, episodes and progress. Keeps your session and official player.',
+      'home.meta.ogTitle': 'WHTV Facelift — Alternative UI for Warhammer TV',
       'home.meta.ogDescription':
-        'An organized library for warhammertv.com: full catalog, search, series, episodes and progress. Keeps your session and the official player. Unofficial project, not affiliated with Games Workshop.',
+        'Turn warhammertv.com into a clean streaming-style library: catalog, search, series pages, episodes and Continue watching. Free, no ads, unofficial project not affiliated with Games Workshop.',
       'home.stores.eyebrow': 'Stores',
       'home.stores.title': 'Where to get it.',
       'home.stores.intro':
@@ -201,7 +201,7 @@
       // Privacy page
       'privacy.meta.title': 'Privacy Policy — WHTV Facelift',
       'privacy.meta.description':
-        'WHTV Facelift privacy policy: the extension does not collect, transmit or sell personal data. All processing happens locally in your browser.',
+        'Privacy policy of WHTV Facelift (unofficial Warhammer TV extension and userscript): no personal data is collected, transmitted or sold; all processing happens locally in your browser.',
       'privacy.hero.eyebrow': 'Legal',
       'privacy.hero.title': 'Privacy Policy',
       'privacy.hero.meta':
@@ -290,12 +290,12 @@
         '© 2026 WHTV Facelift · Proyecto personal no oficial, sin afiliación con Games Workshop Ltd. ni con Warhammer TV. «Warhammer», «Warhammer TV» y sus logotipos son marcas de sus respectivos propietarios.',
 
       // Home page
-      'home.meta.title': 'WHTV Facelift — Interfaz alternativa no oficial para Warhammer TV',
+      'home.meta.title': 'WHTV Facelift — Interfaz alternativa para Warhammer TV',
       'home.meta.description':
-        'WHTV Facelift es una extensión para Edge y userscript no oficial que reorganiza Warhammer TV (warhammertv.com) en una biblioteca clara: catálogo, búsqueda, episodios y progreso. Sin afiliación con Games Workshop ni Warhammer TV.',
-      'home.meta.ogTitle': 'WHTV Facelift — Interfaz alternativa no oficial para Warhammer TV',
+        'Extensión no oficial (Edge/Chrome) y userscript para Warhammer TV: catálogo ordenado, búsqueda, series, episodios y progreso. Mantiene tu sesión y el reproductor oficial.',
+      'home.meta.ogTitle': 'WHTV Facelift — Interfaz alternativa para Warhammer TV',
       'home.meta.ogDescription':
-        'Una biblioteca ordenada para warhammertv.com: catálogo completo, búsqueda, series, episodios y progreso. Mantiene tu sesión y el reproductor oficial. Proyecto no oficial, sin afiliación con Games Workshop.',
+        'Convierte warhammertv.com en una biblioteca ordenada tipo streaming: catálogo, búsqueda, fichas de serie, episodios y Continuar viendo. Gratis, sin anuncios, proyecto no oficial sin afiliación con Games Workshop.',
       'home.stores.eyebrow': 'Tiendas',
       'home.stores.title': 'Dónde obtenerla.',
       'home.stores.intro':
@@ -462,7 +462,7 @@
       // Privacy page
       'privacy.meta.title': 'Política de privacidad — WHTV Facelift',
       'privacy.meta.description':
-        'Política de privacidad de WHTV Facelift: la extensión no recopila, transmite ni vende datos personales. Todo el procesamiento ocurre localmente en tu navegador.',
+        'Política de privacidad de WHTV Facelift (extensión y userscript no oficiales para Warhammer TV): no recopila, transmite ni vende datos personales; todo se procesa localmente en tu navegador.',
       'privacy.hero.eyebrow': 'Legal',
       'privacy.hero.title': 'Política de privacidad',
       'privacy.hero.meta':
@@ -555,7 +555,37 @@
     return FALLBACK;
   }
 
-  let lang = readStored() || detectBrowserLanguage();
+  function queryLanguage() {
+    try {
+      const value = new URLSearchParams(location.search).get('lang');
+      return SUPPORTED.includes(value) ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function syncUrlLanguage(next) {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', next);
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
+  function syncCanonical() {
+    const link = document.querySelector('link[rel="canonical"]');
+    if (!link) return;
+    try {
+      const url = new URL(location.href);
+      const explicit = queryLanguage();
+      if (explicit) url.searchParams.set('lang', explicit);
+      else url.searchParams.delete('lang');
+      url.hash = '';
+      link.setAttribute('href', url.origin + url.pathname + url.search);
+    } catch (e) {}
+  }
+
+  let lang = queryLanguage() || readStored() || detectBrowserLanguage();
   const root = document.documentElement;
 
   // Set the language before the body renders and hide it briefly so there is no
@@ -599,6 +629,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     applyLanguage(lang);
+    syncCanonical();
 
     document.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target.closest('[data-set-lang]') : null;
@@ -607,18 +638,20 @@
       if (!SUPPORTED.includes(next)) return;
       store(next);
       applyLanguage(next);
+      syncUrlLanguage(next);
+      syncCanonical();
     });
 
     // Follow browser language changes only while the user has not chosen manually.
     window.addEventListener('languagechange', () => {
-      if (readStored()) return;
+      if (queryLanguage() || readStored()) return;
       const next = detectBrowserLanguage();
       if (next !== lang) applyLanguage(next);
     });
 
     // Keep multiple open tabs in sync when a language is chosen in another tab.
     window.addEventListener('storage', (event) => {
-      if (event.key !== STORAGE_KEY) return;
+      if (event.key !== STORAGE_KEY || queryLanguage()) return;
       if (SUPPORTED.includes(event.newValue)) applyLanguage(event.newValue);
       else if (!event.newValue) applyLanguage(detectBrowserLanguage());
     });
