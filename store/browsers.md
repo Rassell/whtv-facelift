@@ -84,8 +84,8 @@ Resumen de la investigación sobre el resto de tiendas de extensiones (diciembre
 
 ## Orden recomendado
 
-1. Terminar la publicación inicial de Chrome Web Store y activar `CHROME_EXTENSION_ID` (ver
-   [`chrome-web-store.md`](chrome-web-store.md)).
+1. Chrome Web Store: aprobación de la `1.1.1` (ficha y `CHROME_EXTENSION_ID` ya creados); el cron
+   `Store status` actualiza README y web cuando cambien las versiones publicadas.
 2. Decidir licencia y crear credenciales de AMO para añadir el workflow de Firefox.
 3. Opera: solo si se necesita ficha propia; envío manual.
 4. Safari: solo con cuenta de desarrollador Apple y presupuesto/tiempo para mantener Xcode.
