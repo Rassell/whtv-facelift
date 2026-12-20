@@ -6,7 +6,7 @@ for Microsoft Edge and Chrome, and as a userscript in Tampermonkey. It replaces 
 with a modern streaming-style library: full catalog, search, categories, series pages, seasons,
 episodes, progress and "Continue watching".
 
-- **Stores**: <!-- store-status:stores:start -->[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available, v1.1.1) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (available, v1.1.1) · Firefox Add-ons (planned)<!-- store-status:stores:end -->
+- **Stores**: <!-- store-status:stores:start -->[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) (available, v1.1.2) · [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg) (available, v1.1.2) · Firefox Add-ons (planned)<!-- store-status:stores:end -->
 - **Direct download**: [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest) (extension zip + userscript)
 - **Project website**: https://rassell.github.io/whtv-facelift/ (available in Spanish and English, following your browser language)
 - **Privacy policy**: https://rassell.github.io/whtv-facelift/privacy.html
@@ -27,8 +27,8 @@ site's own internal API and cached in your browser (IndexedDB).
 
 | Store / channel                                                                                              | Browsers                                       | Status                                                                                         |
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — version `1.1.1` live on the store                                              |
-| [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg)                | Chrome, Brave, Vivaldi, Arc and other Chromium | **Available** — version `1.1.1` live on the store                                              |
+| [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp) | Microsoft Edge                                 | **Available** — version `1.1.2` live on the store                                              |
+| [Chrome Web Store](https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg)                | Chrome, Brave, Vivaldi, Arc and other Chromium | **Available** — version `1.1.2` live on the store                                              |
 | Firefox Add-ons (AMO)                                                                                        | Firefox desktop and Android                    | **Planned** — research done, see [`store/browsers.md`](store/browsers.md)                      |
 | [GitHub Releases](https://github.com/Rassell/whtv-facelift/releases/latest)                                  | Manual install (extension zip / userscript)    | **Available now** — latest `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js` |
 
@@ -94,8 +94,8 @@ Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](st
 
 <!-- store-status:install-note:start -->
 
-> Microsoft Edge Add-ons currently serves version `1.1.1`. Chrome Web Store serves version
-> `1.1.1`. Firefox Add-ons is planned.
+> Microsoft Edge Add-ons currently serves version `1.1.2`. Chrome Web Store serves version
+> `1.1.2`. Firefox Add-ons is planned.
 
 <!-- store-status:install-note:end -->
 
@@ -226,14 +226,14 @@ whtv-facelift/
 
 <!-- store-status:edge-status:start -->
 
-**Status:** version `1.1.1` is **live** on Microsoft Edge Add-ons:
+**Status:** version `1.1.2` is **live** on Microsoft Edge Add-ons:
 https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp (Store ID
 `0RDCKCM94TFQ`, CRX ID `hfkmihajkdkoeopmojidehciihpdbnpp`, Product ID
 `d0acee2e-d66b-4536-8e8d-3556abb5af4b`, publisher `RassellDev`).
 
 The latest GitHub release is
-[`v1.1.1`](https://github.com/Rassell/whtv-facelift/releases/tag/v1.1.1) (attached:
-`whtv-facelift-extension-1.1.1.zip` and `whtv-facelift.user.js`).
+[`v1.1.2`](https://github.com/Rassell/whtv-facelift/releases/tag/v1.1.2) (attached:
+`whtv-facelift-extension-1.1.2.zip` and `whtv-facelift.user.js`).
 <!-- store-status:edge-status:end -->
 
 Updates are fully automated with GitHub Actions (release-please + Microsoft Edge Add-ons
@@ -289,7 +289,7 @@ Manual initial setup (already done for the 1.0.0 listing):
 
 <!-- store-status:chrome-status:start -->
 
-- **Status:** **Available** — version `1.1.1` is live on the Chrome Web Store (public, free, all
+- **Status:** **Available** — version `1.1.2` is live on the Chrome Web Store (public, free, all
   regions).
 - **Extension ID:** `ilgbphnfmbodndekpkpcbnbcelkmnnhg` —
   https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg (public listing).

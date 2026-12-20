@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": "1.1.1",
+  "manifestVersion": "1.1.2",
   "edge": {
     "extensionId": "hfkmihajkdkoeopmojidehciihpdbnpp",
     "storeUrl": "https://microsoftedge.microsoft.com/addons/detail/hfkmihajkdkoeopmojidehciihpdbnpp",
-    "liveVersion": "1.1.1"
+    "liveVersion": "1.1.2"
   },
   "chrome": {
     "extensionId": "ilgbphnfmbodndekpkpcbnbcelkmnnhg",
     "storeUrl": "https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg",
-    "publishedVersion": "1.1.1",
+    "publishedVersion": "1.1.2",
     "publishedState": "PUBLISHED",
     "pendingVersion": null,
     "submittedState": null
