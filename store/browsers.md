@@ -52,8 +52,9 @@ Resumen de la investigación sobre el resto de tiendas de extensiones (diciembre
   - Chrome ignora `browser_specific_settings`, pero conviene no incluirlo en el zip de Chrome/Edge
     para evitar avisos; el empaquetado puede generar `whtv-facelift-firefox-<version>.zip` a partir
     de una copia del manifest.
-- **Licencia**: AMO exige indicar una licencia en la ficha; el repo figura como `UNLICENSED`, así
-  que hay que decidir una (MIT, MPL-2.0, all-rights-reserved, etc.) antes de enviar.
+- **Licencia**: el proyecto usa **MIT** (`LICENSE`, © 2026 Rassell). Para AMO hay que indicar
+  `MIT` en `version.license` de `amo-metadata.json`; la ficha de AMO también puede detectarla desde
+  el repositorio.
 - **Revisión**: revisión humana de Mozilla; si se sube código empaquetado/generado se puede adjuntar
   el código fuente con `--upload-source-code`. El código actual es JS legible y no minificado.
 - **Workflow propuesto**: `publish-firefox.yml` (reusable + `workflow_dispatch`) con secretos
@@ -86,6 +87,6 @@ Resumen de la investigación sobre el resto de tiendas de extensiones (diciembre
 
 1. Chrome Web Store: aprobación de la `1.1.1` (ficha y `CHROME_EXTENSION_ID` ya creados); el cron
    `Store status` actualiza README y web cuando cambien las versiones publicadas.
-2. Decidir licencia y crear credenciales de AMO para añadir el workflow de Firefox.
+2. Crear credenciales de AMO para añadir el workflow de Firefox (la licencia ya es MIT).
 3. Opera: solo si se necesita ficha propia; envío manual.
 4. Safari: solo con cuenta de desarrollador Apple y presupuesto/tiempo para mantener Xcode.

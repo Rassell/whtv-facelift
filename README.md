@@ -218,6 +218,7 @@ whtv-facelift/
 ├── docs/                      # Public website (GitHub Pages): ES/EN index.html, privacy.html, sitemap.xml, robots.txt, 404 and assets
 ├── preview/                   # Interface screenshots (internal use)
 ├── PRIVACY.md                 # Source of the privacy policy (published at docs/privacy.html)
+├── LICENSE                    # MIT License (© 2026 Rassell)
 ├── build.mjs                  # Generates dist/whtv-facelift.user.js and extension/content.js
 └── README.md
 ```
@@ -441,6 +442,21 @@ python3 tools/make_icon.py     # regenerates PNG icons and 300×300 logo
 - Endpoints and website data may change without notice; if Warhammer TV renames a playlist or
   changes the `_webLink` format, `src/app.js` will need adjusting. The seed catalog is in
   `SEED_SERIES` and the categories in `SERIES_CATEGORY`.
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Rassell.
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense and reuse the code,
+including in other projects, provided you keep the copyright notice and the license text in all
+copies or substantial portions of the Software. If you reuse or adapt WHTV Facelift, a link back to
+this repository or to https://rassell.github.io/whtv-facelift/ is appreciated (the MIT notice is the
+only legally required attribution).
+
+The license covers the project's own source code and documentation. It does not grant any rights to
+the Warhammer, Warhammer TV or Warhammer+ names, logos, artwork, videos or other content owned by
+Games Workshop Ltd. or their respective owners, nor permission to use the WHTV Facelift name or logo
+in a way that suggests endorsement or affiliation.
 
 ## Notes and known limitations
 
