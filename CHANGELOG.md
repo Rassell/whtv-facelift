@@ -4,6 +4,13 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.1.2](https://github.com/Rassell/whtv-facelift/compare/v1.1.1...v1.1.2) (2026-12-20)
+
+
+### Fixed
+
+* **extension:** refresh watched progress when returning to the app ([d6d8d1a](https://github.com/Rassell/whtv-facelift/commit/d6d8d1a8ff95b7ee86bf61584e90e77063037930))
+
 ## [1.1.1](https://github.com/Rassell/whtv-facelift/compare/v1.1.0...v1.1.1) (2026-12-19)
 
 ### Fixed
