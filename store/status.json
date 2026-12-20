@@ -9,9 +9,9 @@
   "chrome": {
     "extensionId": "ilgbphnfmbodndekpkpcbnbcelkmnnhg",
     "storeUrl": "https://chromewebstore.google.com/detail/ilgbphnfmbodndekpkpcbnbcelkmnnhg",
-    "publishedVersion": null,
-    "publishedState": null,
-    "pendingVersion": "1.1.1",
-    "submittedState": "PENDING_REVIEW"
+    "publishedVersion": "1.1.1",
+    "publishedState": "PUBLISHED",
+    "pendingVersion": null,
+    "submittedState": null
   }
 }
