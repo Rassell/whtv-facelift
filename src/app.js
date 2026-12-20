@@ -985,6 +985,9 @@
   const cleanups = [];
   let searchTimer = null;
   let searchInputEl = null;
+  let userRefreshPromise = null;
+  let userRefreshAt = 0;
+  const USER_REFRESH_MIN_MS = 5000;
 
   // Persistent SPA lifecycle controller (survives React hydration and route changes).
   const ui = { host: null, earlyStyle: null, active: false, mounted: false };
@@ -1154,6 +1157,48 @@
       updateChrome();
       if (content) content.scrollTop = top;
     } catch (e) {}
+  }
+
+  // Lightweight refresh of the user's Continue watching / My list feeds. Used
+  // when returning to the app (tab focus, visibility, bfcache restore) so the
+  // watched progress and percentages update without reloading the page.
+  async function refreshUserData(opts) {
+    const options = opts || {};
+    if (state.dead || !state.ready || !ui.active || state.syncing) return;
+    if (userRefreshPromise) return userRefreshPromise;
+    const now = Date.now();
+    if (!options.force && now - userRefreshAt < USER_REFRESH_MIN_MS) return;
+    userRefreshAt = now;
+    userRefreshPromise = (async () => {
+      try {
+        const results = await Promise.allSettled([fetchFeed(CW_FEED, true), fetchFeed(FAV_FEED, true)]);
+        if (state.dead || !state.catalog) return;
+        const user = Object.assign({ cw: [], fav: [], updatedAt: 0 }, state.catalog.user || {});
+        let changed = false;
+        if (results[0].status === 'fulfilled') {
+          user.cw = (results[0].value.entry || []).map(normalizeUserEntry);
+          changed = true;
+        }
+        if (results[1].status === 'fulfilled') {
+          user.fav = (results[1].value.entry || []).map(normalizeUserEntry);
+          changed = true;
+        }
+        if (!changed) return;
+        user.updatedAt = Date.now();
+        state.catalog.user = user;
+        await idbSet(CACHE_KEY, state.catalog);
+        if (state.dead || !state.ready || !ui.active) return;
+        const content = $id('content');
+        const top = content ? content.scrollTop : 0;
+        hydrate();
+        renderViewContent();
+        updateChrome();
+        if (content) content.scrollTop = top;
+      } catch (e) {}
+    })().finally(() => {
+      userRefreshPromise = null;
+    });
+    return userRefreshPromise;
   }
 
   /* ---------------------------------------------------------------- */
@@ -2417,6 +2462,9 @@
     if (state.dead || !state.ready || !ui.active) return;
     if (location.hash === state.lastHash) return;
     renderRoute();
+    if (state.route.name === 'continue' || state.route.name === 'list' || state.route.name === 'home') {
+      refreshUserData();
+    }
   }
 
   function onKeyDown(e) {
@@ -2528,6 +2576,16 @@
     window.addEventListener('hashchange', onHashChange);
     window.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('languagechange', onLanguageChange);
+    const onVisibilityChange = () => {
+      if (!document.hidden) refreshUserData();
+    };
+    const onWindowFocus = () => refreshUserData();
+    const onPageShow = (e) => {
+      if (e && e.persisted) refreshUserData();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('focus', onWindowFocus);
+    window.addEventListener('pageshow', onPageShow);
     if (DARK_SCHEME) {
       if (typeof DARK_SCHEME.addEventListener === 'function') DARK_SCHEME.addEventListener('change', onSchemeChange);
       else if (typeof DARK_SCHEME.addListener === 'function') DARK_SCHEME.addListener(onSchemeChange);
@@ -2538,6 +2596,9 @@
       window.removeEventListener('hashchange', onHashChange);
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('languagechange', onLanguageChange);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('focus', onWindowFocus);
+      window.removeEventListener('pageshow', onPageShow);
       if (DARK_SCHEME) {
         if (typeof DARK_SCHEME.removeEventListener === 'function') DARK_SCHEME.removeEventListener('change', onSchemeChange);
         else if (typeof DARK_SCHEME.removeListener === 'function') DARK_SCHEME.removeListener(onSchemeChange);
@@ -2929,6 +2990,7 @@
       renderRoute();
       const age = Date.now() - (cached.builtAt || 0);
       if (age > QUICK_REFRESH) backgroundRefresh();
+      else refreshUserData();
       return;
     }
 
