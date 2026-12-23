@@ -79,6 +79,7 @@
 
   const LANG_KEY = 'whtvfx:lang';
   const THEME_KEY = 'whtvfx:theme';
+  const WATCHED_KEY = 'whtvfx:watched';
   const SUPPORTED_LANGS = ['es', 'en'];
   const THEME_MODES = ['system', 'dark', 'light'];
   const LIGHT_BG = '#f4f1ea';
@@ -218,6 +219,9 @@
       'watch.pct_left': '{pct}% visto · quedan ~{time}',
       'status.in_progress': 'En curso · {pct}%',
       'status.watched': 'Visto',
+      'watch.mark_watched': 'Marcar como visto',
+      'watch.mark_unwatched': 'Quitar marca de visto',
+      'watch.mark_short': 'Marcar visto',
       'hero.continue': 'Continuar viendo',
       'hero.featured': 'Destacado',
       'hero.resume': 'Reanudar · {pct}%',
@@ -372,6 +376,9 @@
       'watch.pct_left': '{pct}% watched · ~{time} left',
       'status.in_progress': 'In progress · {pct}%',
       'status.watched': 'Watched',
+      'watch.mark_watched': 'Mark as watched',
+      'watch.mark_unwatched': 'Mark as unwatched',
+      'watch.mark_short': 'Mark watched',
       'hero.continue': 'Continue watching',
       'hero.featured': 'Featured',
       'hero.resume': 'Resume · {pct}%',
@@ -682,6 +689,7 @@
     arrowLeft: svg('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>', 15),
     menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>', 19),
     close: svg('<path d="m6 6 12 12M18 6 6 18"/>', 12),
+    check: svg('<path d="m5 12.5 4.5 4.5L19 7"/>', 14),
     settings: svg(
       '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09A1.7 1.7 0 0 0 10.13 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/>',
       18,
@@ -955,6 +963,96 @@
   }
 
   /* ---------------------------------------------------------------- */
+  /* Locally remembered / manually marked watched episodes             */
+  /* ---------------------------------------------------------------- */
+
+  const WATCH_MARK = { WATCHED: 'watched', UNWATCHED: 'unwatched', AUTO: 'auto' };
+
+  function loadWatchedOverrides() {
+    const map = new Map();
+    try {
+      const raw = readStored(WATCHED_KEY);
+      if (!raw) return map;
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return map;
+      for (const [id, value] of Object.entries(data)) {
+        if (!id) continue;
+        if (value === WATCH_MARK.WATCHED || value === WATCH_MARK.AUTO) {
+          map.set(id, { state: value });
+        } else if (value === WATCH_MARK.UNWATCHED) {
+          map.set(id, { state: WATCH_MARK.UNWATCHED, base: null });
+        } else if (value && typeof value === 'object') {
+          const st = value.state;
+          if (st === WATCH_MARK.WATCHED || st === WATCH_MARK.AUTO) {
+            map.set(id, { state: st });
+          } else if (st === WATCH_MARK.UNWATCHED) {
+            const base = value.base == null ? null : Number(value.base);
+            map.set(id, { state: st, base: Number.isFinite(base) ? base : null });
+          }
+        }
+      }
+    } catch (e) {}
+    return map;
+  }
+
+  function persistWatchedOverrides() {
+    const out = {};
+    for (const [id, value] of state.watched) {
+      out[id] = {
+        state: value.state,
+        base: value.state === WATCH_MARK.UNWATCHED && value.base != null ? value.base : null,
+      };
+    }
+    storeValue(WATCHED_KEY, JSON.stringify(out));
+  }
+
+  // Warhammer TV's bookmarks feed only carries active "Continue watching" items:
+  // once an episode is completed it can disappear (or lag behind the player).
+  // Remember watched episodes locally so the "Watched" badge stays, and keep
+  // manual marks stable across feed refreshes.
+  function syncWatchedOverrides() {
+    let dirty = false;
+    for (const [id, p] of state.baseProgress) {
+      if (!state.epIndex.has(id)) continue;
+      const ov = state.watched.get(id);
+      if (ov && ov.state === WATCH_MARK.WATCHED) continue;
+      if (ov && ov.state === WATCH_MARK.UNWATCHED) {
+        if (p > 0 && p < 0.98) {
+          const base = ov.base;
+          if (base == null || Math.abs(p - base) > 0.05) {
+            state.watched.delete(id);
+            dirty = true;
+          }
+        }
+        continue;
+      }
+      if (p >= 0.98) {
+        if (!ov || ov.state !== WATCH_MARK.AUTO) {
+          state.watched.set(id, { state: WATCH_MARK.AUTO });
+          dirty = true;
+        }
+      } else if (p > 0 && p < 0.9 && ov && ov.state === WATCH_MARK.AUTO) {
+        state.watched.delete(id);
+        dirty = true;
+      }
+    }
+    if (dirty) persistWatchedOverrides();
+  }
+
+  function setEpisodeWatched(id, watched) {
+    if (!id) return;
+    if (watched) {
+      state.watched.set(id, { state: WATCH_MARK.WATCHED });
+    } else {
+      const base = state.baseProgress.has(id) ? state.baseProgress.get(id) : null;
+      state.watched.set(id, { state: WATCH_MARK.UNWATCHED, base });
+    }
+    persistWatchedOverrides();
+    hydrate();
+    renderViewContent();
+  }
+
+  /* ---------------------------------------------------------------- */
   /* State                                                             */
   /* ---------------------------------------------------------------- */
 
@@ -967,6 +1065,8 @@
     episodesBySeries: new Map(),
     epIndex: new Map(),
     progress: new Map(),
+    baseProgress: new Map(),
+    watched: loadWatchedOverrides(),
     cw: [],
     seriesResume: new Map(),
     fav: [],
@@ -987,7 +1087,9 @@
   let searchInputEl = null;
   let userRefreshPromise = null;
   let userRefreshAt = 0;
+  let userRefreshTimer = null;
   const USER_REFRESH_MIN_MS = 5000;
+  const USER_REFRESH_RETRY_MS = 3500;
 
   // Persistent SPA lifecycle controller (survives React hydration and route changes).
   const ui = { host: null, earlyStyle: null, active: false, mounted: false };
@@ -1201,6 +1303,18 @@
     return userRefreshPromise;
   }
 
+  // Returning from the official player can race the server-side progress update.
+  // Refresh now and once more a few seconds later so completion events land.
+  function refreshUserDataWithRetry() {
+    refreshUserData();
+    clearTimeout(userRefreshTimer);
+    userRefreshTimer = setTimeout(() => {
+      userRefreshTimer = null;
+      if (state.dead || !state.ready || !ui.active) return;
+      refreshUserData({ force: true });
+    }, USER_REFRESH_RETRY_MS);
+  }
+
   /* ---------------------------------------------------------------- */
   /* Hydrate derived data                                              */
   /* ---------------------------------------------------------------- */
@@ -1251,21 +1365,39 @@
     }
     state.seriesList.sort((a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' }));
 
-    // Progress from continue-watching
-    state.progress = new Map();
+    // Progress from continue-watching bookmarks feed (server source of truth)
+    state.baseProgress = new Map();
     for (const e of (cat.user && cat.user.cw) || []) {
-      if (e.type === 'episodes' && e.progress > 0) state.progress.set(e.id, e);
+      if (e.type === 'episodes' && e.progress > 0) state.baseProgress.set(e.id, e.progress);
+    }
+    syncWatchedOverrides();
+
+    // Effective progress: live bookmarks + locally remembered/manual watched state
+    state.progress = new Map();
+    for (const [id, p] of state.baseProgress) {
+      if (p > 0) state.progress.set(id, { id, type: 'episodes', progress: p });
+    }
+    for (const [id, ov] of state.watched) {
+      if (ov.state === WATCH_MARK.WATCHED || ov.state === WATCH_MARK.AUTO) {
+        const existing = state.progress.get(id);
+        state.progress.set(id, existing ? Object.assign({}, existing, { progress: 1 }) : { id, type: 'episodes', progress: 1 });
+      } else if (ov.state === WATCH_MARK.UNWATCHED) {
+        state.progress.delete(id);
+      }
     }
 
-    // Resolve continue watching entries
+    // Resolve continue watching entries (only episodes still in progress)
     state.cw = [];
     for (const e of (cat.user && cat.user.cw) || []) {
-      if (e.type !== 'episodes' || !(e.progress > 0)) continue;
+      if (e.type !== 'episodes') continue;
+      const pr = state.progress.get(e.id);
+      const progress = pr ? clamp(pr.progress, 0, 1) : 0;
+      if (!(progress > 0) || progress >= 0.98) continue;
       const hit = state.epIndex.get(e.id);
       if (hit) {
-        state.cw.push({ entry: e, series: hit.series, season: hit.season, ep: hit.ep, progress: clamp(e.progress, 0, 1) });
+        state.cw.push({ entry: e, series: hit.series, season: hit.season, ep: hit.ep, progress });
       } else {
-        state.cw.push({ entry: e, series: null, season: null, ep: null, progress: clamp(e.progress, 0, 1) });
+        state.cw.push({ entry: e, series: null, season: null, ep: null, progress });
       }
     }
 
@@ -1291,6 +1423,7 @@
     state.catCounts = {};
     state.episodesBySeries = new Map();
     state.epIndex = new Map();
+    state.baseProgress = new Map();
     state.cw = [];
     state.seriesResume = new Map();
     state.fav = [];
@@ -1577,6 +1710,24 @@
         ? '<span class="ep-badge ep-badge--done">' + esc(t('status.watched')) + '</span>'
         : '';
     const cta = inProgress ? t('common.resume') : t('common.play');
+    const watchAria = isDone ? t('watch.mark_unwatched') : t('watch.mark_watched');
+    const watchLabel = isDone ? t('status.watched') : t('watch.mark_short');
+    const watchBtn =
+      '<button class="ep-watch' +
+      (isDone ? ' is-active' : '') +
+      '" type="button" data-watch-toggle="' +
+      esc(ep.id) +
+      '" aria-pressed="' +
+      (isDone ? 'true' : 'false') +
+      '" aria-label="' +
+      esc(watchAria) +
+      '" title="' +
+      esc(watchAria) +
+      '">' +
+      ICONS.check +
+      '<span class="ep-watch-label">' +
+      esc(watchLabel) +
+      '</span></button>';
     const inner =
       (o.compact ? '' : '<span class="ep-num">' + pad2(ep._pos) + '</span>') +
       '<div class="ep-thumb">' +
@@ -1599,14 +1750,23 @@
       metaHtml +
       '</div>' +
       (ep.summary ? '<p class="ep-desc">' + esc(ep.summary) + '</p>' : '') +
+      '</div>';
+    const main = url ? '<a class="ep-main" href="' + esc(url) + '">' + inner + '</a>' : '<div class="ep-main">' + inner + '</div>';
+    const ctaHtml = url
+      ? '<a class="ep-cta" href="' + esc(url) + '">' + esc(cta) + ' ' + ICONS.playSmall + '</a>'
+      : '<span class="ep-cta">' + esc(cta) + ' ' + ICONS.playSmall + '</span>';
+    return (
+      '<div class="ep-row ' +
+      (o.compact ? 'ep-row--compact' : '') +
+      (url ? '' : ' is-static') +
+      '">' +
+      main +
+      '<div class="ep-actions">' +
+      watchBtn +
+      ctaHtml +
       '</div>' +
-      '<span class="ep-cta">' +
-      cta +
-      ' ' +
-      ICONS.playSmall +
-      '</span>';
-    if (!url) return '<div class="ep-row is-static ' + (o.compact ? 'ep-row--compact' : '') + '">' + inner + '</div>';
-    return '<a class="ep-row ' + (o.compact ? 'ep-row--compact' : '') + '" href="' + esc(url) + '">' + inner + '</a>';
+      '</div>'
+    );
   }
 
   /* ---------------------------------------------------------------- */
@@ -1644,7 +1804,7 @@
         (catLabel ? ' · ' + esc(catLabel) : '') +
         '</div>' +
         '<h1 class="hero-title">' +
-        esc(title) +
+        (s ? '<a class="hero-title-link" href="#/show/' + esc(s.id) + '">' + esc(title) + '</a>' : esc(title)) +
         '</h1>' +
         (sub ? '<p class="hero-sub">' + esc(sub) + '</p>' : '') +
         (chips.length ? '<div class="hero-meta">' + chips.join('') + '</div>' : '') +
@@ -1696,8 +1856,11 @@
       (cat ? ' · ' + esc(cat.label) : '') +
       '</div>' +
       '<h1 class="hero-title">' +
+      '<a class="hero-title-link" href="#/show/' +
+      esc(feat.id) +
+      '">' +
       esc(feat.title) +
-      '</h1>' +
+      '</a></h1>' +
       (feat.summary ? '<p class="hero-sub">' + esc(feat.summary) + '</p>' : '') +
       '<div class="hero-meta">' +
       chips.join('') +
@@ -2418,6 +2581,19 @@
       }
     }
 
+    const watchEl = t.closest('[data-watch-toggle]');
+    if (watchEl) {
+      e.preventDefault();
+      const epId = watchEl.getAttribute('data-watch-toggle');
+      if (!epId) return;
+      const cur = state.progress.get(epId);
+      const markWatched = !(cur && cur.progress >= 0.98);
+      setEpisodeWatched(epId, markWatched);
+      const fresh = sh && sh.querySelector('[data-watch-toggle="' + epId.replace(/["\\]/g, '') + '"]');
+      if (fresh && typeof fresh.focus === 'function') fresh.focus();
+      return;
+    }
+
     const playEl = t.closest('[data-play]');
     if (playEl) {
       e.preventDefault();
@@ -2462,9 +2638,7 @@
     if (state.dead || !state.ready || !ui.active) return;
     if (location.hash === state.lastHash) return;
     renderRoute();
-    if (state.route.name === 'continue' || state.route.name === 'list' || state.route.name === 'home') {
-      refreshUserData();
-    }
+    refreshUserData();
   }
 
   function onKeyDown(e) {
@@ -2577,11 +2751,11 @@
     window.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('languagechange', onLanguageChange);
     const onVisibilityChange = () => {
-      if (!document.hidden) refreshUserData();
+      if (!document.hidden) refreshUserDataWithRetry();
     };
-    const onWindowFocus = () => refreshUserData();
+    const onWindowFocus = () => refreshUserDataWithRetry();
     const onPageShow = (e) => {
-      if (e && e.persisted) refreshUserData();
+      if (e && e.persisted) refreshUserDataWithRetry();
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('focus', onWindowFocus);
@@ -2609,6 +2783,8 @@
         searchInputEl = null;
       }
       clearTimeout(searchTimer);
+      clearTimeout(userRefreshTimer);
+      userRefreshTimer = null;
     });
   }
 
@@ -2990,7 +3166,7 @@
       renderRoute();
       const age = Date.now() - (cached.builtAt || 0);
       if (age > QUICK_REFRESH) backgroundRefresh();
-      else refreshUserData();
+      else refreshUserDataWithRetry();
       return;
     }
 

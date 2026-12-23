@@ -58,7 +58,9 @@ Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](st
   first series; `Esc` clears).
 - **Series page**: synopsis, year, age rating, number of seasons/episodes, poster, backdrop,
   "Resume S·E" or "Play" button, season tabs, episode list with thumbnail, duration, age rating,
-  description, progress ("In progress · 84%", "Watched") and a "More from <category>" row.
+  description, progress ("In progress · 84%", "Watched"), a "Mark watched" toggle per episode and
+  a "More from <category>" row. Watched status is remembered locally so it stays even after an
+  episode leaves the Continue watching feed.
 - **Continue watching / My list**: reads your real Warhammer TV bookmarks and favorites.
   "Resume" opens the official player at the saved point.
 - **Player**: the original player is kept; only two discreet floating buttons are added,
@@ -81,7 +83,8 @@ Opera Add-ons and Safari are not published for now; see [`store/browsers.md`](st
 - It does not send data to its own servers: everything runs in your browser and requests go to
   `warhammertv.com` (internal `/api/client-feed` proxy).
 - It does not touch account settings, subscription, favorites or progress except for what the
-  official player itself does when you watch an episode.
+  official player itself does when you watch an episode. Manual "Mark watched" / "Mark unwatched"
+  toggles are stored locally in your browser and are not sent to Warhammer TV.
 
 ## Installation
 
@@ -465,8 +468,10 @@ in a way that suggests endorsement or affiliation.
 - "Battle Report ...Report?" and "Blacktalon Original Score" exist as pages on the website but
   their API returns no episodes; they are hidden from the catalog until they have content.
 - "Continue watching" depends on what Warhammer TV returns in `bookmarks`; after finishing an
-  episode it may take a few minutes to update (the official player updates progress and the app
-  reads it on the next sync).
+  episode it may take a few minutes to update, and completed episodes can drop out of that feed.
+  The app remembers watched episodes locally (and offers a manual toggle on each episode) so
+  watched status does not disappear, but those local marks are only stored in this browser and
+  are not synced to your Warhammer TV account.
 - The app does not implement adding/removing favorites; "My list" shows the favorites you already
   have marked on Warhammer TV.
 - Personal/local project, unrelated to Games Workshop. Use it only with your subscription and
