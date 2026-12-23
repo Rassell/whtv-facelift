@@ -79,6 +79,7 @@
 
   const LANG_KEY = 'whtvfx:lang';
   const THEME_KEY = 'whtvfx:theme';
+  const SIDEBAR_KEY = 'whtvfx:sidebar';
   const WATCHED_KEY = 'whtvfx:watched';
   const SUPPORTED_LANGS = ['es', 'en'];
   const THEME_MODES = ['system', 'dark', 'light'];
@@ -136,6 +137,8 @@
       'nav.native': 'Ver la web original',
       'nav.label': 'Navegación principal',
       'nav.open_menu': 'Abrir menú',
+      'nav.collapse': 'Contraer menú lateral',
+      'nav.expand': 'Expandir menú lateral',
       'nav.brand_home': 'WHTV Facelift, inicio',
       'native.reactivate': 'Activar Facelift',
       'topbar.search_placeholder': 'Buscar series, episodios, temas…',
@@ -293,6 +296,8 @@
       'nav.native': 'View original site',
       'nav.label': 'Main navigation',
       'nav.open_menu': 'Open menu',
+      'nav.collapse': 'Collapse sidebar',
+      'nav.expand': 'Expand sidebar',
       'nav.brand_home': 'WHTV Facelift, home',
       'native.reactivate': 'Enable Facelift',
       'topbar.search_placeholder': 'Search series, episodes, topics…',
@@ -1077,6 +1082,7 @@
     syncMeta: { label: '', done: 0, total: 0, phase: '', pct: 0 },
     showsUI: { q: '', sort: 'az' },
     navOpen: false,
+    sidebarCollapsed: readStored(SIDEBAR_KEY) === 'collapsed',
     bootActive: true,
     onBootProgress: null,
   };
@@ -1484,6 +1490,10 @@
     esc(key) +
     '" href="' +
     href +
+    '" title="' +
+    esc(label) +
+    '" aria-label="' +
+    esc(label) +
     '">' +
     icon +
     '<span>' +
@@ -2521,6 +2531,27 @@
     if (shell) shell.classList.add('nav-open');
   }
 
+  function updateSidebarUI() {
+    if (!sh) return;
+    const collapsed = !!state.sidebarCollapsed;
+    const shell = $id('shell');
+    if (shell) shell.classList.toggle('sidebar-collapsed', collapsed);
+    const btn = $id('sidebar-toggle');
+    if (btn) {
+      const label = t(collapsed ? 'nav.expand' : 'nav.collapse');
+      btn.innerHTML = collapsed ? ICONS.chevronRight : ICONS.chevronLeft;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-expanded', String(!collapsed));
+    }
+  }
+
+  function toggleSidebar() {
+    state.sidebarCollapsed = !state.sidebarCollapsed;
+    storeValue(SIDEBAR_KEY, state.sidebarCollapsed ? 'collapsed' : 'expanded');
+    updateSidebarUI();
+  }
+
   /* ---------------------------------------------------------------- */
   /* Event handlers                                                    */
   /* ---------------------------------------------------------------- */
@@ -2555,6 +2586,11 @@
         e.preventDefault();
         if (state.navOpen) closeNav();
         else openNav();
+        return;
+      }
+      if (action === 'toggle-sidebar') {
+        e.preventDefault();
+        toggleSidebar();
         return;
       }
       if (action === 'close-nav') {
@@ -2910,22 +2946,37 @@
   }
 
   function shellHTML() {
+    const collapsed = state.sidebarCollapsed;
+    const toggleLabel = t(collapsed ? 'nav.expand' : 'nav.collapse');
     return (
       '<div class="whtvfx-root" lang="' +
       esc(LANG) +
       '" data-theme="' +
       esc(resolvedTheme()) +
       '">' +
-      '<div class="shell" id="shell">' +
-      '<aside class="sidebar" aria-label="' +
+      '<div class="shell' +
+      (collapsed ? ' sidebar-collapsed' : '') +
+      '" id="shell">' +
+      '<aside class="sidebar" id="sidebar" aria-label="' +
       esc(t('nav.label')) +
       '">' +
+      '<div class="sidebar-head">' +
       '<a class="brand" href="#/home" aria-label="' +
       esc(t('nav.brand_home')) +
       '">' +
       '<span class="brand-mark" aria-hidden="true">W</span>' +
       '<span class="brand-text"><span class="brand-kicker">WHTV</span><span class="brand-name">Facelift</span></span>' +
       '</a>' +
+      '<button class="sidebar-toggle" id="sidebar-toggle" type="button" data-action="toggle-sidebar" aria-controls="sidebar" aria-expanded="' +
+      String(!collapsed) +
+      '" aria-label="' +
+      esc(toggleLabel) +
+      '" title="' +
+      esc(toggleLabel) +
+      '">' +
+      (collapsed ? ICONS.chevronRight : ICONS.chevronLeft) +
+      '</button>' +
+      '</div>' +
       '<nav class="nav">' +
       '<div class="nav-section"><div class="nav-label">' +
       esc(t('nav.explore')) +
@@ -2950,7 +3001,11 @@
       '</div>' +
       '</nav>' +
       '<div class="sidebar-foot">' +
-      '<button class="sync-btn" id="sync-btn" type="button" data-action="sync">' +
+      '<button class="sync-btn" id="sync-btn" type="button" data-action="sync" aria-label="' +
+      esc(t('nav.sync')) +
+      '" title="' +
+      esc(t('nav.sync')) +
+      '">' +
       ICONS.refresh +
       '<span>' +
       esc(t('nav.sync')) +
@@ -3094,6 +3149,7 @@
       if (actions) actions.hidden = true;
     }
     applyTheme();
+    updateSidebarUI();
     attachSearchInput();
     updateSyncMeta();
   }

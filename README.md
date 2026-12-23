@@ -154,8 +154,9 @@ code detects if another instance is already active).
 
 ## Usage
 
-- **Navigation**: sidebar (Home, Series, Continue watching, My list and the 6 categories). On
-  narrow screens it becomes a slide-out side menu.
+- **Navigation**: collapsible sidebar (Home, Series, Continue watching, My list and the 6
+  categories); the collapsed state is saved in `localStorage`. On narrow screens it becomes a
+  slide-out side menu.
 - **Search**: type in the top bar (or press `/`). Results are split into Series and Episodes;
   `Enter` opens the first series; `Esc` leaves the search.
 - **Watch something**: click a series to open its page; the gold button plays or resumes. Inside

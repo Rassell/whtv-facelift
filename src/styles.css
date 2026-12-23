@@ -196,13 +196,119 @@
   background: var(--sidebar-bg);
   border-right: 1px solid var(--line);
   z-index: 40;
+  transition:
+    width 0.22s ease,
+    flex-basis 0.22s ease,
+    padding 0.22s ease;
+}
+
+.whtvfx-root .sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 20px 10px;
 }
 
 .whtvfx-root .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 4px 10px 20px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+
+.whtvfx-root .sidebar-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+  color: var(--muted);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.whtvfx-root .sidebar-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+@media (min-width: 1041px) {
+  .whtvfx-root .shell.sidebar-collapsed .sidebar {
+    flex-basis: 78px;
+    width: 78px;
+    padding: 22px 10px 16px;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .sidebar-head {
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 0 18px;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .brand {
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .brand-text {
+    display: none;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .nav {
+    padding: 2px 0 10px;
+    overflow-x: hidden;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .nav-label {
+    display: none;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .nav-section + .nav-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .nav-item {
+    justify-content: center;
+    gap: 0;
+    padding: 10px 0;
+    border-left-width: 0;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .nav-item > span {
+    display: none;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .sidebar-foot {
+    align-items: center;
+    padding: 14px 0 2px;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .sync-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .sync-btn span {
+    display: none;
+  }
+
+  .whtvfx-root .shell.sidebar-collapsed .sync-meta,
+  .whtvfx-root .shell.sidebar-collapsed .native-link {
+    display: none;
+  }
 }
 
 .whtvfx-root .brand-mark {
@@ -2139,6 +2245,10 @@
 
   .whtvfx-root .menu-btn {
     display: grid;
+  }
+
+  .whtvfx-root .sidebar-toggle {
+    display: none;
   }
 
   .whtvfx-root .mobile-brand {
