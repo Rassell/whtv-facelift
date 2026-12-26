@@ -4,6 +4,14 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [1.2.0](https://github.com/Rassell/whtv-facelift/compare/v1.1.2...v1.2.0) (2026-12-23)
+
+
+### Added
+
+* **ui:** add persistent watched toggle and link home hero title ([6a66c32](https://github.com/Rassell/whtv-facelift/commit/6a66c328b3380ea85e9400a6f5f0204f30c4ead1))
+* **ui:** make sidebar collapsible ([2c9ec9f](https://github.com/Rassell/whtv-facelift/commit/2c9ec9f99b9699d0dbcc43b8f448fe725b5036fa))
+
 ## [1.1.2](https://github.com/Rassell/whtv-facelift/compare/v1.1.1...v1.1.2) (2026-12-20)
 
 
