@@ -20,6 +20,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      actions: write
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -30,6 +31,24 @@ jobs:
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      - name: Auto-merge release pull request and dispatch release
+        if: steps.release.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_JSON: ${{ steps.release.outputs.pr }}
+        run: |
+          NUMBER="$(printf '%s' "$PR_JSON" | jq -r '.number // empty')"
+          if [ -z "$NUMBER" ]; then
+            NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("release-please--branches--main")) | .number' | head -n1)"
+          fi
+          if [ -z "$NUMBER" ]; then
+            echo "Could not determine the release-please pull request number." >&2
+            exit 1
+          fi
+          gh pr merge "$NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   assets:
     name: Attach release assets

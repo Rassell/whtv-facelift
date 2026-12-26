@@ -112,7 +112,8 @@ ci(commits): enforce conventional commits with commitlint and husky
 5. Commit con Conventional Commits (el hook de commit-msg lo valida):
    `git commit -m "fix(sync): ..."`.
 6. `git push` a `main`. release-please abrirá o actualizará la Release PR cuando haya cambios
-   `feat:`, `fix:` o breaking changes.
+   `feat:`, `fix:` o breaking changes; el workflow la mergea automáticamente y publica la release
+   sin merge manual.
 
 ## Changelog y versionado (automatizado con release-please)
 
@@ -128,8 +129,8 @@ ci(commits): enforce conventional commits with commitlint and husky
   - release-please mantiene una **Release PR** con el bump de versión en `package.json`,
     `package-lock.json` y `extension/manifest.json` (vía `extra-files`) y la sección nueva del
     CHANGELOG.
-  - Al mergear la Release PR se crea el tag `vX.Y.Z` y el GitHub Release; el mismo workflow
-    construye el zip y el userscript, los adjunta al release y envía la actualización a Microsoft
-    Edge Add-ons.
+  - El workflow mergea automáticamente la Release PR (squash), se relanza y crea el tag
+    `vX.Y.Z` y el GitHub Release; construye el zip y el userscript, los adjunta al release y
+    envía la actualización a Microsoft Edge Add-ons y Chrome Web Store sin merge manual.
 - No edites a mano las versiones ni las cabeceras de versión del changelog. Para forzar una
   versión concreta, añade el footer `Release-As: x.y.z` a un commit vacío en `main`.

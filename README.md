@@ -247,9 +247,10 @@ Publish API):
 - Every push to `main` runs **release-please**, which opens or updates a **Release PR**
   (`chore(main): release x.y.z`) that bumps `package.json`, `package-lock.json`,
   `extension/manifest.json` and updates `CHANGELOG.md` from Conventional Commits.
-- Merging the Release PR creates the `vX.Y.Z` tag and GitHub release. The same workflow then
-  builds the zip and userscript, attaches them to the release, and uploads + submits the package
-  to Edge Add-ons for certification.
+- The same workflow automatically merges that Release PR (squash, deleting the branch) and
+  dispatches `Release` again on `main`; no manual merge is needed. The follow-up run creates the
+  `vX.Y.Z` tag and GitHub release, builds the zip and userscript, attaches them to the release,
+  and uploads + submits the package to Edge Add-ons and Chrome Web Store for certification.
 - The **Publish Edge Add-on** workflow can also be run manually (`workflow_dispatch`) with a tag
   to resubmit an existing release.
 - Required repository secrets (generated in Partner Center → Microsoft Edge → Publish API):
@@ -261,11 +262,13 @@ Release flow:
    change (`feat!:`, `fix!:`, or a `BREAKING CHANGE:` footer) bumps major. Types such as `docs`,
    `ci`, `chore`, `refactor`, `test`, `build` and `style` are hidden from the changelog and do not
    trigger a version bump.
-2. Review the release-please PR (version bump, changelog and `.release-please-manifest.json`).
-3. Merge the Release PR. GitHub release, assets and Edge Add-ons / Chrome Web Store submissions
-   run automatically (Edge accepts an update while an earlier version is in review; for Chrome
-   the script withdraws an in-review submission first). To force a specific version, add a
-   `Release-As: x.y.z` footer to an empty commit on `main`.
+2. The `Release` workflow reviews nothing manually: release-please opens/updates the Release PR
+   (version bump, changelog and `.release-please-manifest.json`) and the same workflow auto-merges
+   it, then dispatches `Release` again to publish.
+3. The follow-up run creates the GitHub release and assets and submits to Edge Add-ons and
+   Chrome Web Store automatically (Edge accepts an update while an earlier version is in review;
+   for Chrome the script withdraws an in-review submission first). To force a specific version,
+   add a `Release-As: x.y.z` footer to an empty commit on `main`.
 
 Details and copy-paste texts for the store listing: [`store/partner-center.md`](store/partner-center.md).
 
@@ -324,10 +327,11 @@ Opera, Safari, Chromium-based browsers): [`store/browsers.md`](store/browsers.md
 - **Deploy website** (`.github/workflows/pages.yml`): deploys `docs/` to GitHub Pages with the
   official Pages actions on `docs/**` changes or manual dispatch.
 - **Release** (`.github/workflows/release.yml`): runs on pushes to `main` and manual dispatch.
-  release-please maintains the Release PR; when a release is created, a job checks out the tag,
-  runs `npm run check`, builds the package, formats the release notes from `CHANGELOG.md`,
-  attaches `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js` to the release and
-  calls the Edge and Chrome publishing workflows.
+  release-please opens/updates the Release PR and the workflow auto-merges it (squash), then
+  dispatches `Release` again; the follow-up run creates the release, checks out the tag, runs
+  `npm run check`, builds the package, formats the release notes from `CHANGELOG.md`, attaches
+  `whtv-facelift-extension-<version>.zip` and `whtv-facelift.user.js` to the release and calls the
+  Edge and Chrome publishing workflows.
 - **Publish Edge Add-on** (`.github/workflows/publish-edge.yml`): reusable and manually
   dispatchable workflow that checks out the tag, rebuilds the package and submits it to Microsoft
   Edge Add-ons via `tools/publish-edge.mjs`, polling the upload and publish operations until they
@@ -430,7 +434,8 @@ python3 tools/make_icon.py     # regenerates PNG icons and 300×300 logo
     `git config commit.template .gitmessage`.
 - **Changelog and versioning**: [`CHANGELOG.md`](CHANGELOG.md) follows Keep a Changelog + SemVer
   and is maintained automatically by release-please from Conventional Commits. Do not bump the
-  version files or edit release headings by hand: merge a Release PR to publish.
+  version files or edit release headings by hand: the Release workflow auto-merges the Release PR
+  and publishes the release without manual intervention.
   `extension/manifest.json` is the single source of truth for the version (`build.mjs` injects it
   into the userscript header; `npm run check:version` verifies `package.json`,
   `package-lock.json` and the manifest).
