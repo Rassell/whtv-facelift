@@ -33,18 +33,18 @@ jobs:
           manifest-file: .release-please-manifest.json
 
       - name: Auto-merge release pull request and dispatch release
-        if: steps.release.outputs.prs_created == 'true'
+        if: steps.release.outputs.release_created != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_JSON: ${{ steps.release.outputs.pr }}
         run: |
-          NUMBER="$(printf '%s' "$PR_JSON" | jq -r '.number // empty')"
+          NUMBER="$(printf '%s' "$PR_JSON" | jq -r '.number // empty' 2>/dev/null || true)"
           if [ -z "$NUMBER" ]; then
             NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("release-please--branches--main")) | .number' | head -n1)"
           fi
           if [ -z "$NUMBER" ]; then
-            echo "Could not determine the release-please pull request number." >&2
-            exit 1
+            echo "No open release pull request to auto-merge."
+            exit 0
           fi
           gh pr merge "$NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
           gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main
